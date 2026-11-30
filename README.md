@@ -92,9 +92,9 @@ Gunakan data dummy yang sudah diinsert:
 FLOSSLOOP/
 ├── Controllers/        # Business logic untuk login
 ├── Database/          # Konfigurasi database
-├── Models/            # Model User dan role (Pemilik, Pegawai)
+├── Models/            # Model User, role (Pemilik, Pegawai), HasilPanen, LaporanPanen
 ├── Repositories/      # Data access layer
-├── Views/             # UI forms (LoginForm, FormPencatatan, Form1)
+├── Views/             # UI forms (LoginForm, FormPencatatan, FormLaporan, Form1)
 ├── Program.cs         # Entry point aplikasi
 ├── .env.example       # Template konfigurasi (untuk di-share)
 ├── .env              # Konfigurasi lokal (private, not in Git)
@@ -106,6 +106,18 @@ FLOSSLOOP/
 
 
 
+
+## Fitur Laporan Hasil Panen
+
+- Dibuka dari menu **Laporan Hasil Panen** di sidebar form pencatatan.
+- Hanya role **Pemilik** yang bisa mengakses (`CanAccess("View_Laporan")`); Pegawai melihat menu dalam keadaan terkunci.
+- Filter **rentang tanggal** (Dari / Sampai) dan **jenis komoditas** (ComboBox, bisa "Semua").
+- Menampilkan kartu ringkasan: total panen, total distribusi, total food loss, dan persentase susut.
+- Menampilkan rekap per komoditas dengan grafik batang sederhana.
+- Alur MVC: `FormLaporan` (View) → `LaporanController` (Controller) → `HasilPanenRepository.GetRekap()` (Repository) → PostgreSQL.
+- Relasi **Aggregation**: `LaporanPanen` memuat kumpulan objek `HasilPanen` lewat method `Tambah(h)`. `HasilPanen` tetap bisa hidup tanpa laporan. Pengelompokan dan penjumlahan dilakukan di C# dengan `Dictionary` + `foreach`, bukan `GROUP BY` SQL.
+
+---
 
 ## Troubleshooting
 

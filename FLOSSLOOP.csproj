@@ -12,4 +12,13 @@
     <PackageReference Include="Npgsql" Version="10.0.3" />
   </ItemGroup>
 
+  <!-- Folder Tests/ berisi sisa build (bin/, obj/) tanpa file .csproj, sehingga
+       file AssemblyInfo.cs hasil generate di dalamnya ikut ter-compile dan
+       memicu error "Duplicate AssemblyTitleAttribute". Keluarkan dari compile. -->
+  <ItemGroup>
+    <Compile Remove="Tests/**" />
+    <EmbeddedResource Remove="Tests/**" />
+    <None Remove="Tests/**" />
+  </ItemGroup>
+
 </Project>
