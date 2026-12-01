@@ -1,3 +1,5 @@
+using System.Globalization;
+using FLOSSLOOP.Database;
 using FLOSSLOOP.Models;
 using FLOSSLOOP.Repositories;
 
@@ -5,7 +7,12 @@ namespace FLOSSLOOP.Controllers
 {
     public class HasilPanenController
     {
-        private readonly HasilPanenRepository _repo = new HasilPanenRepository();
+        private readonly HasilPanenRepository _repo;
+
+        public HasilPanenController()
+        {
+            _repo = new HasilPanenRepository(DatabaseSettings.LoadFromEnvironment().BuatKoneksi());
+        }
 
         public List<HasilPanen> GetAll(User user)
         {
@@ -15,26 +22,56 @@ namespace FLOSSLOOP.Controllers
             return _repo.GetAll();
         }
 
-        public void Simpan(User user, HasilPanen h)
+        /// <summary>Distribusi (kg) = Berat Panen - Food Loss. Bernilai 0 jika input belum valid.</summary>
+        public decimal HitungDistribusi(string beratPanenTeks, string foodLossTeks)
+        {
+            decimal panen;
+            decimal loss;
+            if (UbahKeAngka(beratPanenTeks, out panen) &&
+                UbahKeAngka(foodLossTeks, out loss) &&
+                loss >= 0 && loss <= panen)
+            {
+                return panen - loss;
+            }
+            return 0;
+        }
+
+        public void Simpan(User user, DateTime tanggal, string komoditas, string lokasi,
+            string beratPanenTeks, string foodLossTeks)
         {
             // Pemilik hanya View_, Pegawai boleh CRUD_ (lihat Models/Users.cs)
             if (!user.CanAccess("CRUD_Panen"))
                 throw new UnauthorizedAccessException("Role " + user.Role + " tidak diizinkan menyimpan data panen.");
 
-            if (string.IsNullOrWhiteSpace(h.Komoditas))
+            decimal beratPanen;
+            if (!UbahKeAngka(beratPanenTeks, out beratPanen))
+                throw new ArgumentException("Berat panen harus berupa angka.");
+            decimal foodLoss;
+            if (!UbahKeAngka(foodLossTeks, out foodLoss))
+                throw new ArgumentException("Food loss harus berupa angka.");
+            if (string.IsNullOrWhiteSpace(komoditas))
                 throw new ArgumentException("Pilih jenis komoditas terlebih dahulu.");
-            if (string.IsNullOrWhiteSpace(h.Lokasi))
+            if (string.IsNullOrWhiteSpace(lokasi))
                 throw new ArgumentException("Lokasi/Blok lahan wajib diisi.");
-            if (h.BeratPanen <= 0)
-                throw new ArgumentException("Berat panen harus lebih dari 0.");
-            if (h.FoodLossKg < 0)
-                throw new ArgumentException("Food loss tidak boleh negatif.");
+
+            HasilPanen h = new HasilPanen();
+            h.Tanggal = tanggal.Date;
+            h.Komoditas = komoditas;
+            h.Lokasi = lokasi.Trim();
+            h.BeratPanen = beratPanen;     // property menolak nilai 0 atau negatif
+            h.FoodLossKg = foodLoss;       // property menolak nilai negatif
             if (h.FoodLossKg > h.BeratPanen)
                 throw new ArgumentException("Food loss tidak boleh melebihi berat panen.");
 
-            h.Lokasi = h.Lokasi.Trim();
             h.CreatedBy = user.Id;
             _repo.Insert(h);
+        }
+
+        /// <summary>Menerima "60", "60.5" maupun "60,5".</summary>
+        private static bool UbahKeAngka(string teks, out decimal hasil)
+        {
+            string bersih = teks.Trim().Replace(',', '.');
+            return decimal.TryParse(bersih, NumberStyles.Number, CultureInfo.InvariantCulture, out hasil);
         }
     }
 }

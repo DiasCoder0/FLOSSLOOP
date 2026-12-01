@@ -36,10 +36,11 @@ CREATE TABLE IF NOT EXISTS public.users (
 );
 
 -- Insert data dummy untuk testing (aman dijalankan ulang: email duplikat dilewati)
+-- Password disimpan sebagai hash PBKDF2 (lihat Models/PasswordHasher.cs). Password dummy: 123456
 INSERT INTO public.users (nama, email, password, role)
 VALUES 
-	('Admin Pemilik', 'pemilik@gmail.com', '123456', 'Pemilik'),
-	('Karyawan', 'pegawai@gmail.com', '123456', 'Pegawai')
+	('Admin Pemilik', 'pemilik@gmail.com', 'pbkdf2$600000$fN6KhMvQpSqERCaEfnHDWw==$tSseQhsvZVVrG+1Jhsy6Kv/txWd2tfRfJ4biselM8mg=', 'Pemilik'),
+	('Karyawan', 'pegawai@gmail.com', 'pbkdf2$600000$lLEioUiA1qxYPijNsvloDw==$KNQ/ToGInUzWXNq+KNydHPd+05OZcucYaGk9p6g8jJw=', 'Pegawai')
 ON CONFLICT (email) DO NOTHING;
 
 -- =====================================================

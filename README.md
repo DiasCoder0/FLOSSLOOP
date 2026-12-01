@@ -79,6 +79,8 @@ dotnet run
 
 Gunakan data dummy yang sudah diinsert:
 
+Password disimpan di database sebagai hash PBKDF2. Data lama yang masih berupa teks biasa otomatis diubah menjadi hash saat login berhasil pertama kali.
+
 | Email | Password | Role |
 |-------|----------|------|
 | pemilik@gmail.com | 123456 | Pemilik |
@@ -94,7 +96,7 @@ FLOSSLOOP/
 ├── Database/          # Konfigurasi database
 ├── Models/            # Model User, role (Pemilik, Pegawai), HasilPanen, LaporanPanen
 ├── Repositories/      # Data access layer
-├── Views/             # UI forms (LoginForm, FormPencatatan, FormLaporan, Form1)
+├── Views/             # UI forms (FormUtama sebagai induk, LoginForm, FormPencatatan, FormLaporan)
 ├── Program.cs         # Entry point aplikasi
 ├── .env.example       # Template konfigurasi (untuk di-share)
 ├── .env              # Konfigurasi lokal (private, not in Git)
@@ -106,6 +108,8 @@ FLOSSLOOP/
 
 
 
+
+Foto latar login dan banner: [Sawah 9 sepuluh koto](https://commons.wikimedia.org/wiki/File:Sawah_9_sepuluh_koto.jpg) oleh Rikomardon, Wikimedia Commons, lisensi CC0.
 
 ## Fitur Laporan Hasil Panen
 
@@ -138,8 +142,8 @@ SELECT * FROM public.users;
 ```sql
 INSERT INTO public.users (nama, email, password, role)
 VALUES 
-    ('Admin Pemilik', 'pemilik@gmail.com', '123456', 'Pemilik'),
-    ('Karyawan', 'pegawai@gmail.com', '123456', 'Pegawai');
+    ('Admin Pemilik', 'pemilik@gmail.com', 'pbkdf2$600000$fN6KhMvQpSqERCaEfnHDWw==$tSseQhsvZVVrG+1Jhsy6Kv/txWd2tfRfJ4biselM8mg=', 'Pemilik'),
+    ('Karyawan', 'pegawai@gmail.com', 'pbkdf2$600000$lLEioUiA1qxYPijNsvloDw==$KNQ/ToGInUzWXNq+KNydHPd+05OZcucYaGk9p6g8jJw=', 'Pegawai');
 ```
 
 3. Verifikasi file `.env` sudah ada dan konfigurasi PostgreSQL benar:
