@@ -62,7 +62,9 @@ namespace FLOSSLOOP.Views
             {
                 lblManajemen.Text = "Manajemen Akun";
                 lblJudul.Text = "Manajemen Akun Pengguna";
+                lblSubJudul.Text = "Kelola akun Pemilik dan Pegawai yang dapat mengakses aplikasi FLOSSLOOP";
                 grpEditor.Text = "Detail & Kelola Akun";
+                lblDaftar.Text = "Daftar Akun Terdaftar";
                 btnTambahPegawai.Visible = true;
                 btnHapus.Visible = true;
             }
@@ -70,7 +72,9 @@ namespace FLOSSLOOP.Views
             {
                 lblManajemen.Text = "Profil Akun Saya";
                 lblJudul.Text = "Profil Akun Saya";
+                lblSubJudul.Text = "Perbarui nama, alamat email, atau password akun Anda";
                 grpEditor.Text = "Ubah Profil Saya";
+                lblDaftar.Text = "Informasi Akun Anda";
                 btnTambahPegawai.Visible = false;
                 btnHapus.Visible = false;
             }
@@ -132,6 +136,8 @@ namespace FLOSSLOOP.Views
                     dgvAkun.Rows[row].Tag = akun;
                 }
 
+                PerbaruiRingkasan(daftar);
+
                 if (dgvAkun.Rows.Count > 0)
                 {
                     dgvAkun.Rows[0].Selected = true;
@@ -157,14 +163,59 @@ namespace FLOSSLOOP.Views
             }
         }
 
+        private void PerbaruiRingkasan(List<User> daftar)
+        {
+            if (_bisaKelolaSemua)
+            {
+                int jumlahPemilik = 0;
+                int jumlahPegawai = 0;
+                foreach (User akun in daftar)
+                {
+                    if (akun.Role == "Pemilik") jumlahPemilik++;
+                    else if (akun.Role == "Pegawai") jumlahPegawai++;
+                }
+
+                lblJudulKartu0.Text = "Total Akun Terdaftar";
+                lblNilaiKartu0.Text = daftar.Count.ToString();
+                lblJudulKartu1.Text = "Akun Pemilik";
+                lblNilaiKartu1.Text = jumlahPemilik.ToString();
+                lblJudulKartu2.Text = "Akun Pegawai";
+                lblNilaiKartu2.Text = jumlahPegawai.ToString();
+            }
+            else
+            {
+                lblJudulKartu0.Text = "Akun Aktif";
+                lblNilaiKartu0.Text = _user.Nama;
+                lblJudulKartu1.Text = "Role Anda";
+                lblNilaiKartu1.Text = _user.Role;
+                lblJudulKartu2.Text = "Hak Akses";
+                lblNilaiKartu2.Text = "Pencatatan & Profil";
+            }
+        }
+
         private void PilihAkun(User akun)
         {
             _selectedAccountId = akun.Id;
             txtNama.Text = akun.Nama;
             txtEmail.Text = akun.Email;
             txtPassword.Clear();
-            lblRoleValue.Text = akun.Role;
+            AturBadgeRole(akun.Role);
             btnHapus.Enabled = _bisaKelolaSemua && akun.Id != _user.Id;
+        }
+
+        private void AturBadgeRole(string role)
+        {
+            lblRoleValue.Text = role;
+            if (role == "Pemilik")
+            {
+                lblRoleValue.BackColor = Color.FromArgb(232, 245, 233);
+                lblRoleValue.ForeColor = Color.FromArgb(46, 125, 50);
+            }
+            else
+            {
+                lblRoleValue.BackColor = Color.FromArgb(224, 242, 254);
+                lblRoleValue.ForeColor = Color.FromArgb(3, 105, 161);
+            }
         }
 
         private void btnTambahPegawai_Click(object? sender, EventArgs e)
@@ -180,7 +231,7 @@ namespace FLOSSLOOP.Views
             txtNama.Clear();
             txtEmail.Clear();
             txtPassword.Clear();
-            lblRoleValue.Text = "Pegawai (akun baru)";
+            AturBadgeRole("Pegawai (akun baru)");
             btnHapus.Enabled = false;
             txtNama.Focus();
         }
