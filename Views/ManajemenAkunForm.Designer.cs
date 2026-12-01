@@ -246,7 +246,7 @@ namespace FLOSSLOOP.Views
             //
             // panelBanner
             //
-            this.panelBanner.BackgroundImage = (System.Drawing.Image)resources.GetObject("panelBanner.BackgroundImage")!;
+            this.panelBanner.BackgroundImage = (System.Drawing.Image)resources.GetObject("panelBanner.BackgroundImage");
             this.panelBanner.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
             this.panelBanner.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelBanner.Location = new System.Drawing.Point(24, 20);
