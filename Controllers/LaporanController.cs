@@ -1,3 +1,4 @@
+using FLOSSLOOP.Database;
 using FLOSSLOOP.Models;
 using FLOSSLOOP.Repositories;
 
@@ -9,7 +10,12 @@ namespace FLOSSLOOP.Controllers
     /// </summary>
     public class LaporanController
     {
-        private readonly HasilPanenRepository _repo = new HasilPanenRepository();
+        private readonly HasilPanenRepository _repo;
+
+        public LaporanController()
+        {
+            _repo = new HasilPanenRepository(DatabaseSettings.LoadFromEnvironment().BuatKoneksi());
+        }
 
         /// <summary>
         /// Ambil rekap hasil panen tanpa filter.

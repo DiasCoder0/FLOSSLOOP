@@ -17,11 +17,20 @@ namespace FLOSSLOOP.Models
         public string Komoditas { get; private set; } = "";
 
         // Akumulasi dari objek-objek HasilPanen yang ditambahkan lewat Tambah()
-        public decimal TotalPanen => _totalPanen;
-        public decimal TotalFoodLoss => _totalFoodLoss;
+        public decimal TotalPanen
+        {
+            get { return _totalPanen; }
+        }
+        public decimal TotalFoodLoss
+        {
+            get { return _totalFoodLoss; }
+        }
 
         // Dihitung otomatis, tidak disimpan di database
-        public decimal TotalDistribusi => _totalPanen - _totalFoodLoss;
+        public decimal TotalDistribusi
+        {
+            get { return _totalPanen - _totalFoodLoss; }
+        }
 
         // Persentase susut (food loss) terhadap total panen
         public decimal PersenSusut
@@ -35,7 +44,10 @@ namespace FLOSSLOOP.Models
         }
 
         // Banyaknya transaksi HasilPanen yang membentuk rekap ini
-        public int JumlahTransaksi => _data.Count;
+        public int JumlahTransaksi
+        {
+            get { return _data.Count; }
+        }
 
         /// <summary>
         /// Tambah satu transaksi HasilPanen ke dalam rekap ini.

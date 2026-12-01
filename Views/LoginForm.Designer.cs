@@ -28,14 +28,15 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(LoginForm));
             panelCard = new Panel();
-            buttonLogin = new Button();
-            labelPassword = new Label();
-            textBoxPassword = new TextBox();
-            labelEmail = new Label();
-            textBoxEmail = new TextBox();
+            btnLogin = new Button();
+            lblPassword = new Label();
+            txtPassword = new TextBox();
+            lblEmail = new Label();
+            txtEmail = new TextBox();
             panelHeader = new Panel();
-            label1 = new Label();
+            lblJudul = new Label();
             panelCard.SuspendLayout();
             panelHeader.SuspendLayout();
             SuspendLayout();
@@ -44,11 +45,11 @@
             // 
             panelCard.Anchor = AnchorStyles.None;
             panelCard.BackColor = Color.White;
-            panelCard.Controls.Add(buttonLogin);
-            panelCard.Controls.Add(labelPassword);
-            panelCard.Controls.Add(textBoxPassword);
-            panelCard.Controls.Add(labelEmail);
-            panelCard.Controls.Add(textBoxEmail);
+            panelCard.Controls.Add(btnLogin);
+            panelCard.Controls.Add(lblPassword);
+            panelCard.Controls.Add(txtPassword);
+            panelCard.Controls.Add(lblEmail);
+            panelCard.Controls.Add(txtEmail);
             panelCard.Controls.Add(panelHeader);
             panelCard.Location = new Point(631, 167);
             panelCard.Margin = new Padding(4, 5, 4, 5);
@@ -56,63 +57,64 @@
             panelCard.Size = new Size(543, 688);
             panelCard.TabIndex = 0;
             // 
-            // buttonLogin
+            // btnLogin
             // 
-            buttonLogin.BackColor = Color.MediumSeaGreen;
-            buttonLogin.FlatAppearance.BorderSize = 0;
-            buttonLogin.FlatStyle = FlatStyle.Flat;
-            buttonLogin.ForeColor = Color.White;
-            buttonLogin.Location = new Point(219, 495);
-            buttonLogin.Margin = new Padding(4, 5, 4, 5);
-            buttonLogin.Name = "buttonLogin";
-            buttonLogin.Size = new Size(107, 38);
-            buttonLogin.TabIndex = 5;
-            buttonLogin.Text = "Login";
-            buttonLogin.UseVisualStyleBackColor = false;
-            buttonLogin.Click += buttonLogin_Click_1;
+            btnLogin.BackColor = Color.MediumSeaGreen;
+            btnLogin.FlatAppearance.BorderSize = 0;
+            btnLogin.FlatStyle = FlatStyle.Flat;
+            btnLogin.ForeColor = Color.White;
+            btnLogin.Location = new Point(219, 495);
+            btnLogin.Margin = new Padding(4, 5, 4, 5);
+            btnLogin.Name = "btnLogin";
+            btnLogin.Size = new Size(107, 38);
+            btnLogin.TabIndex = 5;
+            btnLogin.Text = "Login";
+            btnLogin.UseVisualStyleBackColor = false;
+            btnLogin.Click += btnLogin_Click;
             // 
-            // labelPassword
+            // lblPassword
             // 
-            labelPassword.AutoSize = true;
-            labelPassword.Location = new Point(50, 312);
-            labelPassword.Margin = new Padding(4, 0, 4, 0);
-            labelPassword.Name = "labelPassword";
-            labelPassword.Size = new Size(87, 25);
-            labelPassword.TabIndex = 4;
-            labelPassword.Text = "Password";
+            lblPassword.AutoSize = true;
+            lblPassword.Location = new Point(50, 312);
+            lblPassword.Margin = new Padding(4, 0, 4, 0);
+            lblPassword.Name = "lblPassword";
+            lblPassword.Size = new Size(87, 25);
+            lblPassword.TabIndex = 4;
+            lblPassword.Text = "Password";
             // 
-            // textBoxPassword
+            // txtPassword
             // 
-            textBoxPassword.BackColor = Color.LightGray;
-            textBoxPassword.Location = new Point(50, 338);
-            textBoxPassword.Margin = new Padding(4, 5, 4, 5);
-            textBoxPassword.Name = "textBoxPassword";
-            textBoxPassword.Size = new Size(441, 31);
-            textBoxPassword.TabIndex = 3;
+            txtPassword.BackColor = Color.LightGray;
+            txtPassword.Location = new Point(50, 338);
+            txtPassword.Margin = new Padding(4, 5, 4, 5);
+            txtPassword.Name = "txtPassword";
+            txtPassword.Size = new Size(441, 31);
+            txtPassword.TabIndex = 3;
+            txtPassword.UseSystemPasswordChar = true;
             // 
-            // labelEmail
+            // lblEmail
             // 
-            labelEmail.AutoSize = true;
-            labelEmail.Location = new Point(50, 185);
-            labelEmail.Margin = new Padding(4, 0, 4, 0);
-            labelEmail.Name = "labelEmail";
-            labelEmail.Size = new Size(54, 25);
-            labelEmail.TabIndex = 2;
-            labelEmail.Text = "Email";
+            lblEmail.AutoSize = true;
+            lblEmail.Location = new Point(50, 185);
+            lblEmail.Margin = new Padding(4, 0, 4, 0);
+            lblEmail.Name = "lblEmail";
+            lblEmail.Size = new Size(54, 25);
+            lblEmail.TabIndex = 2;
+            lblEmail.Text = "Email";
             // 
-            // textBoxEmail
+            // txtEmail
             // 
-            textBoxEmail.BackColor = Color.LightGray;
-            textBoxEmail.Location = new Point(50, 212);
-            textBoxEmail.Margin = new Padding(4, 5, 4, 5);
-            textBoxEmail.Name = "textBoxEmail";
-            textBoxEmail.Size = new Size(441, 31);
-            textBoxEmail.TabIndex = 1;
+            txtEmail.BackColor = Color.LightGray;
+            txtEmail.Location = new Point(50, 212);
+            txtEmail.Margin = new Padding(4, 5, 4, 5);
+            txtEmail.Name = "txtEmail";
+            txtEmail.Size = new Size(441, 31);
+            txtEmail.TabIndex = 1;
             // 
             // panelHeader
             // 
             panelHeader.BackColor = Color.MediumSeaGreen;
-            panelHeader.Controls.Add(label1);
+            panelHeader.Controls.Add(lblJudul);
             panelHeader.Dock = DockStyle.Top;
             panelHeader.Location = new Point(0, 0);
             panelHeader.Margin = new Padding(4, 5, 4, 5);
@@ -120,29 +122,33 @@
             panelHeader.Size = new Size(543, 58);
             panelHeader.TabIndex = 0;
             // 
-            // label1
+            // lblJudul
             // 
-            label1.AutoSize = true;
-            label1.ForeColor = Color.White;
-            label1.Location = new Point(199, 15);
-            label1.Margin = new Padding(4, 0, 4, 0);
-            label1.Name = "label1";
-            label1.Size = new Size(168, 25);
-            label1.TabIndex = 0;
-            label1.Text = "FLOSSLOOP • Login";
+            lblJudul.AutoSize = true;
+            lblJudul.ForeColor = Color.White;
+            lblJudul.Location = new Point(199, 15);
+            lblJudul.Margin = new Padding(4, 0, 4, 0);
+            lblJudul.Name = "lblJudul";
+            lblJudul.Size = new Size(168, 25);
+            lblJudul.TabIndex = 0;
+            lblJudul.Text = "FLOSSLOOP • Login";
             // 
             // LoginForm
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.LightGray;
+            BackgroundImage = (Image)resources.GetObject("$this.BackgroundImage");
+            BackgroundImageLayout = ImageLayout.Stretch;
             ClientSize = new Size(1806, 1135);
             Controls.Add(panelCard);
+            DoubleBuffered = true;
             Margin = new Padding(4, 5, 4, 5);
             Name = "LoginForm";
             Text = "LoginForm";
             WindowState = FormWindowState.Maximized;
             Load += LoginForm_Load;
+            Resize += LoginForm_Resize;
             panelCard.ResumeLayout(false);
             panelCard.PerformLayout();
             panelHeader.ResumeLayout(false);
@@ -154,11 +160,11 @@
 
         private Panel panelCard;
         private Panel panelHeader;
-        private Label label1;
-        private TextBox textBoxEmail;
-        private Label labelPassword;
-        private TextBox textBoxPassword;
-        private Label labelEmail;
-        private Button buttonLogin;
+        private Label lblJudul;
+        private TextBox txtEmail;
+        private Label lblPassword;
+        private TextBox txtPassword;
+        private Label lblEmail;
+        private Button btnLogin;
     }
 }

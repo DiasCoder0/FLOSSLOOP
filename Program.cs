@@ -17,7 +17,27 @@ namespace FLOSSLOOP
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
-            Application.Run(new LoginForm());
+            Application.Run(new FormUtama());
+        }
+
+        /// <summary>
+        /// Cari .env di working directory, lalu naik dari folder .exe (bin/Debug/...) ke root project.
+        /// </summary>
+        private static string? CariFileEnv()
+        {
+            if (File.Exists(".env"))
+                return ".env";
+
+            DirectoryInfo? folder = new DirectoryInfo(AppContext.BaseDirectory);
+            for (int tingkat = 0; tingkat < 5 && folder != null; tingkat++)
+            {
+                string calon = Path.Combine(folder.FullName, ".env");
+                if (File.Exists(calon))
+                    return calon;
+                folder = folder.Parent;
+            }
+
+            return null;
         }
 
         /// <summary>
@@ -25,22 +45,22 @@ namespace FLOSSLOOP
         /// </summary>
         private static void LoadEnvironmentVariables()
         {
-            string envFilePath = ".env";
+            string? envFilePath = CariFileEnv();
 
-            if (File.Exists(envFilePath))
+            if (envFilePath != null)
             {
-                var lines = File.ReadAllLines(envFilePath);
-                foreach (var line in lines)
+                string[] lines = File.ReadAllLines(envFilePath);
+                foreach (string line in lines)
                 {
                     // Skip empty lines dan comments
                     if (string.IsNullOrWhiteSpace(line) || line.StartsWith("#"))
                         continue;
 
-                    var parts = line.Split('=', 2);
+                    string[] parts = line.Split('=', 2);
                     if (parts.Length == 2)
                     {
-                        var key = parts[0].Trim();
-                        var value = parts[1].Trim();
+                        string key = parts[0].Trim();
+                        string value = parts[1].Trim();
                         Environment.SetEnvironmentVariable(key, value);
                     }
                 }

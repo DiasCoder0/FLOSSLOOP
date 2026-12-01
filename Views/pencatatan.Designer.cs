@@ -14,18 +14,20 @@ namespace FLOSSLOOP.Views
 
         private void InitializeComponent()
         {
-            this.sidebar = new System.Windows.Forms.Panel();
-            this.garis = new System.Windows.Forms.Panel();
-            this.logo = new System.Windows.Forms.Label();
-            this.menuPencatatan = new System.Windows.Forms.Label();
-            this.menuLaporan = new System.Windows.Forms.Label();
-            this.menuManajemen = new System.Windows.Forms.Label();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormPencatatan));
+            this.panelBanner = new System.Windows.Forms.Panel();
+            this.panelSidebar = new System.Windows.Forms.Panel();
+            this.panelGaris = new System.Windows.Forms.Panel();
+            this.lblLogo = new System.Windows.Forms.Label();
+            this.lblPencatatan = new System.Windows.Forms.Label();
+            this.btnLaporan = new System.Windows.Forms.Button();
+            this.lblManajemen = new System.Windows.Forms.Label();
             this.lblUser = new System.Windows.Forms.Label();
-            this.lblKeluar = new System.Windows.Forms.Label();
-            this.konten = new System.Windows.Forms.Panel();
-            this.judul = new System.Windows.Forms.Label();
+            this.btnKeluar = new System.Windows.Forms.Button();
+            this.panelKonten = new System.Windows.Forms.Panel();
+            this.lblJudul = new System.Windows.Forms.Label();
             this.grpInput = new System.Windows.Forms.GroupBox();
-            this.tbl = new System.Windows.Forms.TableLayoutPanel();
+            this.tblInput = new System.Windows.Forms.TableLayoutPanel();
             this.fieldTanggal = new System.Windows.Forms.Panel();
             this.lblTanggal = new System.Windows.Forms.Label();
             this.dtpTanggal = new System.Windows.Forms.DateTimePicker();
@@ -56,10 +58,10 @@ namespace FLOSSLOOP.Views
             this.kolPanen = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.kolDistribusi = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.kolFoodLoss = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.sidebar.SuspendLayout();
-            this.konten.SuspendLayout();
+            this.panelSidebar.SuspendLayout();
+            this.panelKonten.SuspendLayout();
             this.grpInput.SuspendLayout();
-            this.tbl.SuspendLayout();
+            this.tblInput.SuspendLayout();
             this.fieldTanggal.SuspendLayout();
             this.fieldKomoditas.SuspendLayout();
             this.fieldLokasi.SuspendLayout();
@@ -70,145 +72,169 @@ namespace FLOSSLOOP.Views
             ((System.ComponentModel.ISupportInitialize)(this.dgvPanen)).BeginInit();
             this.SuspendLayout();
             // 
-            // sidebar
+            // panelSidebar
             // 
-            this.sidebar.BackColor = System.Drawing.Color.White;
-            this.sidebar.Controls.Add(this.garis);
-            this.sidebar.Controls.Add(this.logo);
-            this.sidebar.Controls.Add(this.menuPencatatan);
-            this.sidebar.Controls.Add(this.menuLaporan);
-            this.sidebar.Controls.Add(this.menuManajemen);
-            this.sidebar.Controls.Add(this.lblUser);
-            this.sidebar.Controls.Add(this.lblKeluar);
-            this.sidebar.Dock = System.Windows.Forms.DockStyle.Left;
-            this.sidebar.Location = new System.Drawing.Point(0, 0);
-            this.sidebar.Name = "sidebar";
-            this.sidebar.Size = new System.Drawing.Size(220, 640);
-            this.sidebar.TabIndex = 0;
+            this.panelSidebar.BackColor = System.Drawing.Color.White;
+            this.panelSidebar.Controls.Add(this.panelGaris);
+            this.panelSidebar.Controls.Add(this.lblManajemen);
+            this.panelSidebar.Controls.Add(this.btnLaporan);
+            this.panelSidebar.Controls.Add(this.lblPencatatan);
+            this.panelSidebar.Controls.Add(this.lblLogo);
+            this.panelSidebar.Controls.Add(this.lblUser);
+            this.panelSidebar.Controls.Add(this.btnKeluar);
+            this.panelSidebar.Dock = System.Windows.Forms.DockStyle.Left;
+            this.panelSidebar.Location = new System.Drawing.Point(0, 0);
+            this.panelSidebar.Name = "panelSidebar";
+            this.panelSidebar.Size = new System.Drawing.Size(220, 640);
+            this.panelSidebar.TabIndex = 0;
             // 
-            // garis
+            // panelGaris
             // 
-            this.garis.BackColor = System.Drawing.Color.Silver;
-            this.garis.Dock = System.Windows.Forms.DockStyle.Right;
-            this.garis.Location = new System.Drawing.Point(219, 0);
-            this.garis.Name = "garis";
-            this.garis.Size = new System.Drawing.Size(1, 640);
-            this.garis.TabIndex = 6;
+            this.panelGaris.BackColor = System.Drawing.Color.Silver;
+            this.panelGaris.Dock = System.Windows.Forms.DockStyle.Right;
+            this.panelGaris.Location = new System.Drawing.Point(219, 0);
+            this.panelGaris.Name = "panelGaris";
+            this.panelGaris.Size = new System.Drawing.Size(1, 640);
+            this.panelGaris.TabIndex = 6;
             // 
-            // logo
+            // lblLogo
             // 
-            this.logo.Dock = System.Windows.Forms.DockStyle.Top;
-            this.logo.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold);
-            this.logo.ForeColor = System.Drawing.Color.FromArgb(46, 125, 50);
-            this.logo.Height = 60;
-            this.logo.Location = new System.Drawing.Point(0, 0);
-            this.logo.Name = "logo";
-            this.logo.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
-            this.logo.Size = new System.Drawing.Size(219, 60);
-            this.logo.TabIndex = 5;
-            this.logo.Text = "FLOSSLOOP";
-            this.logo.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblLogo.Dock = System.Windows.Forms.DockStyle.Top;
+            this.lblLogo.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold);
+            this.lblLogo.ForeColor = System.Drawing.Color.FromArgb(46, 125, 50);
+            this.lblLogo.Height = 60;
+            this.lblLogo.Location = new System.Drawing.Point(0, 0);
+            this.lblLogo.Name = "lblLogo";
+            this.lblLogo.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
+            this.lblLogo.Size = new System.Drawing.Size(219, 60);
+            this.lblLogo.TabIndex = 5;
+            this.lblLogo.Text = "FLOSSLOOP";
+            this.lblLogo.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // menuPencatatan
+            // lblPencatatan
             // 
-            this.menuPencatatan.BackColor = System.Drawing.Color.FromArgb(232, 245, 233);
-            this.menuPencatatan.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.menuPencatatan.Dock = System.Windows.Forms.DockStyle.Top;
-            this.menuPencatatan.ForeColor = System.Drawing.Color.FromArgb(46, 125, 50);
-            this.menuPencatatan.Height = 48;
-            this.menuPencatatan.Location = new System.Drawing.Point(0, 60);
-            this.menuPencatatan.Name = "menuPencatatan";
-            this.menuPencatatan.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
-            this.menuPencatatan.Size = new System.Drawing.Size(219, 48);
-            this.menuPencatatan.TabIndex = 4;
-            this.menuPencatatan.Text = "Pencatatan Hasil Panen";
-            this.menuPencatatan.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblPencatatan.BackColor = System.Drawing.Color.FromArgb(232, 245, 233);
+            this.lblPencatatan.Dock = System.Windows.Forms.DockStyle.Top;
+            this.lblPencatatan.ForeColor = System.Drawing.Color.FromArgb(46, 125, 50);
+            this.lblPencatatan.Height = 64;
+            this.lblPencatatan.Location = new System.Drawing.Point(0, 60);
+            this.lblPencatatan.Name = "lblPencatatan";
+            this.lblPencatatan.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
+            this.lblPencatatan.Size = new System.Drawing.Size(219, 64);
+            this.lblPencatatan.TabIndex = 2;
+            this.lblPencatatan.Text = "Pencatatan\nHasil Panen";
+            this.lblPencatatan.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // menuLaporan
+            // btnLaporan
             // 
-            this.menuLaporan.BackColor = System.Drawing.Color.White;
-            this.menuLaporan.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.menuLaporan.Dock = System.Windows.Forms.DockStyle.Top;
-            this.menuLaporan.ForeColor = System.Drawing.Color.Gray;
-            this.menuLaporan.Height = 48;
-            this.menuLaporan.Location = new System.Drawing.Point(0, 108);
-            this.menuLaporan.Name = "menuLaporan";
-            this.menuLaporan.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
-            this.menuLaporan.Size = new System.Drawing.Size(219, 48);
-            this.menuLaporan.TabIndex = 3;
-            this.menuLaporan.Text = "Laporan Hasil Panen";
-            this.menuLaporan.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnLaporan.BackColor = System.Drawing.Color.White;
+            this.btnLaporan.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnLaporan.Dock = System.Windows.Forms.DockStyle.Top;
+            this.btnLaporan.ForeColor = System.Drawing.Color.FromArgb(71, 85, 105);
+            this.btnLaporan.Height = 64;
+            this.btnLaporan.Location = new System.Drawing.Point(0, 124);
+            this.btnLaporan.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnLaporan.FlatAppearance.BorderSize = 0;
+            this.btnLaporan.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(46, 125, 50);
+            this.btnLaporan.Name = "btnLaporan";
+            this.btnLaporan.Click += new System.EventHandler(this.btnLaporan_Click);
+            this.btnLaporan.Enter += new System.EventHandler(this.TombolSidebar_Enter);
+            this.btnLaporan.Leave += new System.EventHandler(this.TombolSidebar_Leave);
+            this.btnLaporan.Padding = new System.Windows.Forms.Padding(8, 0, 0, 0);
+            this.btnLaporan.Size = new System.Drawing.Size(219, 64);
+            this.btnLaporan.TabIndex = 0;
+            this.btnLaporan.Text = "Laporan Hasil Panen";
+            this.btnLaporan.UseVisualStyleBackColor = false;
+            this.btnLaporan.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // menuManajemen
+            // lblManajemen
             // 
-            this.menuManajemen.BackColor = System.Drawing.Color.White;
-            this.menuManajemen.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.menuManajemen.Dock = System.Windows.Forms.DockStyle.Top;
-            this.menuManajemen.ForeColor = System.Drawing.Color.Gray;
-            this.menuManajemen.Height = 48;
-            this.menuManajemen.Location = new System.Drawing.Point(0, 156);
-            this.menuManajemen.Name = "menuManajemen";
-            this.menuManajemen.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
-            this.menuManajemen.Size = new System.Drawing.Size(219, 48);
-            this.menuManajemen.TabIndex = 2;
-            this.menuManajemen.Text = "Manajemen User (terkunci)";
-            this.menuManajemen.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblManajemen.BackColor = System.Drawing.Color.White;
+            this.lblManajemen.Dock = System.Windows.Forms.DockStyle.Top;
+            this.lblManajemen.ForeColor = System.Drawing.Color.FromArgb(71, 85, 105);
+            this.lblManajemen.Height = 64;
+            this.lblManajemen.Location = new System.Drawing.Point(0, 188);
+            this.lblManajemen.Name = "lblManajemen";
+            this.lblManajemen.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
+            this.lblManajemen.Size = new System.Drawing.Size(219, 64);
+            this.lblManajemen.TabIndex = 3;
+            this.lblManajemen.Text = "Manajemen User\n(belum tersedia)";
+            this.lblManajemen.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // lblUser
             // 
             this.lblUser.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.lblUser.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblUser.ForeColor = System.Drawing.Color.Gray;
+            this.lblUser.ForeColor = System.Drawing.Color.FromArgb(71, 85, 105);
             this.lblUser.Height = 52;
             this.lblUser.Location = new System.Drawing.Point(0, 540);
             this.lblUser.Name = "lblUser";
             this.lblUser.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
             this.lblUser.Size = new System.Drawing.Size(219, 52);
-            this.lblUser.TabIndex = 1;
+            this.lblUser.TabIndex = 4;
             this.lblUser.Text = "Nama User\n(Role)";
             this.lblUser.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // lblKeluar
+            // btnKeluar
             // 
-            this.lblKeluar.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.lblKeluar.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.lblKeluar.Location = new System.Drawing.Point(0, 592);
-            this.lblKeluar.Name = "lblKeluar";
-            this.lblKeluar.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
-            this.lblKeluar.Size = new System.Drawing.Size(219, 48);
-            this.lblKeluar.TabIndex = 0;
-            this.lblKeluar.Text = "Keluar";
-            this.lblKeluar.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnKeluar.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnKeluar.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.btnKeluar.Location = new System.Drawing.Point(0, 592);
+            this.btnKeluar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnKeluar.FlatAppearance.BorderSize = 0;
+            this.btnKeluar.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(46, 125, 50);
+            this.btnKeluar.Name = "btnKeluar";
+            this.btnKeluar.Click += new System.EventHandler(this.btnKeluar_Click);
+            this.btnKeluar.Enter += new System.EventHandler(this.TombolSidebar_Enter);
+            this.btnKeluar.Leave += new System.EventHandler(this.TombolSidebar_Leave);
+            this.btnKeluar.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
+            this.btnKeluar.Size = new System.Drawing.Size(219, 48);
+            this.btnKeluar.TabIndex = 1;
+            this.btnKeluar.Text = "Keluar";
+            this.btnKeluar.UseVisualStyleBackColor = false;
+            this.btnKeluar.BackColor = System.Drawing.Color.White;
+            this.btnKeluar.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // konten
+            // panelKonten
             // 
-            this.konten.BackColor = System.Drawing.Color.FromArgb(240, 240, 240);
-            this.konten.Controls.Add(this.dgvPanen);
-            this.konten.Controls.Add(this.lblData);
-            this.konten.Controls.Add(this.grpInput);
-            this.konten.Controls.Add(this.judul);
-            this.konten.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.konten.Location = new System.Drawing.Point(220, 0);
-            this.konten.Name = "konten";
-            this.konten.Padding = new System.Windows.Forms.Padding(24, 20, 24, 20);
-            this.konten.Size = new System.Drawing.Size(840, 640);
-            this.konten.TabIndex = 1;
+            this.panelKonten.BackColor = System.Drawing.Color.FromArgb(240, 240, 240);
+            this.panelKonten.Controls.Add(this.dgvPanen);
+            this.panelKonten.Controls.Add(this.lblData);
+            this.panelKonten.Controls.Add(this.grpInput);
+            this.panelKonten.Controls.Add(this.lblJudul);
+            this.panelKonten.Controls.Add(this.panelBanner);
+            this.panelKonten.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panelKonten.Location = new System.Drawing.Point(220, 0);
+            this.panelKonten.Name = "panelKonten";
+            this.panelKonten.Padding = new System.Windows.Forms.Padding(24, 20, 24, 20);
+            this.panelKonten.Size = new System.Drawing.Size(840, 640);
+            this.panelKonten.TabIndex = 1;
             // 
-            // judul
+            // panelBanner
             // 
-            this.judul.Dock = System.Windows.Forms.DockStyle.Top;
-            this.judul.Font = new System.Drawing.Font("Segoe UI", 16F);
-            this.judul.Height = 44;
-            this.judul.Location = new System.Drawing.Point(24, 20);
-            this.judul.Name = "judul";
-            this.judul.Size = new System.Drawing.Size(792, 44);
-            this.judul.TabIndex = 0;
-            this.judul.Text = "Pencatatan Hasil Panen";
-            this.judul.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.panelBanner.BackgroundImage = (System.Drawing.Image)resources.GetObject("panelBanner.BackgroundImage");
+            this.panelBanner.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
+            this.panelBanner.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panelBanner.Location = new System.Drawing.Point(24, 20);
+            this.panelBanner.Name = "panelBanner";
+            this.panelBanner.Size = new System.Drawing.Size(792, 72);
+            this.panelBanner.TabIndex = 7;
+            // 
+            // lblJudul
+            // 
+            this.lblJudul.Dock = System.Windows.Forms.DockStyle.Top;
+            this.lblJudul.Font = new System.Drawing.Font("Segoe UI", 16F);
+            this.lblJudul.Height = 44;
+            this.lblJudul.Location = new System.Drawing.Point(24, 20);
+            this.lblJudul.Name = "lblJudul";
+            this.lblJudul.Size = new System.Drawing.Size(792, 44);
+            this.lblJudul.TabIndex = 0;
+            this.lblJudul.Text = "Pencatatan Hasil Panen";
+            this.lblJudul.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // grpInput
             // 
-            this.grpInput.Controls.Add(this.tbl);
+            this.grpInput.Controls.Add(this.tblInput);
             this.grpInput.Dock = System.Windows.Forms.DockStyle.Top;
             this.grpInput.Height = 170;
             this.grpInput.Location = new System.Drawing.Point(24, 64);
@@ -219,28 +245,29 @@ namespace FLOSSLOOP.Views
             this.grpInput.TabStop = false;
             this.grpInput.Text = "Input Hasil Panen";
             // 
-            // tbl
+            // tblInput
             // 
-            this.tbl.ColumnCount = 4;
-            this.tbl.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
-            this.tbl.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
-            this.tbl.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
-            this.tbl.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
-            this.tbl.Controls.Add(this.fieldTanggal, 0, 0);
-            this.tbl.Controls.Add(this.fieldKomoditas, 1, 0);
-            this.tbl.Controls.Add(this.fieldLokasi, 2, 0);
-            this.tbl.Controls.Add(this.fieldBerat, 3, 0);
-            this.tbl.Controls.Add(this.fieldFoodLoss, 0, 1);
-            this.tbl.Controls.Add(this.fieldDistribusi, 1, 1);
-            this.tbl.Controls.Add(this.panelTombol, 3, 1);
-            this.tbl.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tbl.Location = new System.Drawing.Point(10, 29);
-            this.tbl.Name = "tbl";
-            this.tbl.RowCount = 2;
-            this.tbl.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tbl.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tbl.Size = new System.Drawing.Size(772, 133);
-            this.tbl.TabIndex = 0;
+            this.tblInput.ColumnCount = 4;
+            this.tblInput.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            this.tblInput.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            this.tblInput.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            this.tblInput.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            this.tblInput.Controls.Add(this.fieldTanggal, 0, 0);
+            this.tblInput.Controls.Add(this.fieldKomoditas, 1, 0);
+            this.tblInput.Controls.Add(this.fieldLokasi, 2, 0);
+            this.tblInput.Controls.Add(this.fieldBerat, 3, 0);
+            this.tblInput.Controls.Add(this.fieldFoodLoss, 0, 1);
+            this.tblInput.Controls.Add(this.fieldDistribusi, 1, 1);
+            this.tblInput.Controls.Add(this.panelTombol, 2, 1);
+            this.tblInput.SetColumnSpan(this.panelTombol, 2);
+            this.tblInput.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tblInput.Location = new System.Drawing.Point(10, 29);
+            this.tblInput.Name = "tblInput";
+            this.tblInput.RowCount = 2;
+            this.tblInput.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tblInput.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tblInput.Size = new System.Drawing.Size(772, 133);
+            this.tblInput.TabIndex = 0;
             // 
             // fieldTanggal
             // 
@@ -363,6 +390,7 @@ namespace FLOSSLOOP.Views
             this.txtBeratPanen.Dock = System.Windows.Forms.DockStyle.Top;
             this.txtBeratPanen.Location = new System.Drawing.Point(0, 26);
             this.txtBeratPanen.Name = "txtBeratPanen";
+            this.txtBeratPanen.TextChanged += new System.EventHandler(this.InputBerat_TextChanged);
             this.txtBeratPanen.Size = new System.Drawing.Size(173, 27);
             this.txtBeratPanen.TabIndex = 1;
             // 
@@ -393,6 +421,7 @@ namespace FLOSSLOOP.Views
             this.txtFoodLossKg.Dock = System.Windows.Forms.DockStyle.Top;
             this.txtFoodLossKg.Location = new System.Drawing.Point(0, 26);
             this.txtFoodLossKg.Name = "txtFoodLossKg";
+            this.txtFoodLossKg.TextChanged += new System.EventHandler(this.InputBerat_TextChanged);
             this.txtFoodLossKg.Size = new System.Drawing.Size(173, 27);
             this.txtFoodLossKg.TabIndex = 1;
             // 
@@ -415,7 +444,7 @@ namespace FLOSSLOOP.Views
             this.lblDistribusi.Name = "lblDistribusi";
             this.lblDistribusi.Size = new System.Drawing.Size(173, 26);
             this.lblDistribusi.TabIndex = 0;
-            this.lblDistribusi.Text = "Distribusi (kg), otomatis";
+            this.lblDistribusi.Text = "Distribusi (kg)";
             this.lblDistribusi.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
             // 
             // txtBeratDistribusi
@@ -434,10 +463,10 @@ namespace FLOSSLOOP.Views
             this.panelTombol.Controls.Add(this.btnSimpan);
             this.panelTombol.Controls.Add(this.btnReset);
             this.panelTombol.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelTombol.Location = new System.Drawing.Point(582, 69);
+            this.panelTombol.Location = new System.Drawing.Point(389, 69);
             this.panelTombol.Name = "panelTombol";
-            this.panelTombol.Padding = new System.Windows.Forms.Padding(0, 22, 0, 0);
-            this.panelTombol.Size = new System.Drawing.Size(187, 61);
+            this.panelTombol.Padding = new System.Windows.Forms.Padding(0, 18, 0, 0);
+            this.panelTombol.Size = new System.Drawing.Size(380, 61);
             this.panelTombol.TabIndex = 6;
             // 
             // btnSimpan
@@ -446,8 +475,9 @@ namespace FLOSSLOOP.Views
             this.btnSimpan.FlatAppearance.BorderSize = 0;
             this.btnSimpan.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSimpan.ForeColor = System.Drawing.Color.White;
-            this.btnSimpan.Location = new System.Drawing.Point(0, 22);
+            this.btnSimpan.Location = new System.Drawing.Point(0, 18);
             this.btnSimpan.Name = "btnSimpan";
+            this.btnSimpan.Click += new System.EventHandler(this.btnSimpan_Click);
             this.btnSimpan.Size = new System.Drawing.Size(100, 36);
             this.btnSimpan.TabIndex = 0;
             this.btnSimpan.Text = "Simpan";
@@ -457,8 +487,9 @@ namespace FLOSSLOOP.Views
             // 
             this.btnReset.BackColor = System.Drawing.Color.Gainsboro;
             this.btnReset.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnReset.Location = new System.Drawing.Point(100, 22);
+            this.btnReset.Location = new System.Drawing.Point(100, 18);
             this.btnReset.Name = "btnReset";
+            this.btnReset.Click += new System.EventHandler(this.btnReset_Click);
             this.btnReset.Size = new System.Drawing.Size(100, 36);
             this.btnReset.TabIndex = 1;
             this.btnReset.Text = "Reset";
@@ -489,8 +520,7 @@ namespace FLOSSLOOP.Views
             this.dgvPanen.ColumnHeadersDefaultCellStyle.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.dgvPanen.ColumnHeadersDefaultCellStyle.SelectionBackColor = System.Drawing.Color.White;
             this.dgvPanen.ColumnHeadersDefaultCellStyle.SelectionForeColor = System.Drawing.Color.Black;
-            this.dgvPanen.ColumnHeadersHeight = 36;
-            this.dgvPanen.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            this.dgvPanen.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvPanen.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.kolNo,
             this.kolTanggal,
@@ -561,17 +591,17 @@ namespace FLOSSLOOP.Views
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(240, 240, 240);
             this.ClientSize = new System.Drawing.Size(1060, 640);
-            this.Controls.Add(this.konten);
-            this.Controls.Add(this.sidebar);
+            this.Controls.Add(this.panelKonten);
+            this.Controls.Add(this.panelSidebar);
             this.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.MinimumSize = new System.Drawing.Size(900, 560);
             this.Name = "FormPencatatan";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "FLOSSLOOP - Pencatatan Hasil Panen";
-            this.sidebar.ResumeLayout(false);
-            this.konten.ResumeLayout(false);
+            this.panelSidebar.ResumeLayout(false);
+            this.panelKonten.ResumeLayout(false);
             this.grpInput.ResumeLayout(false);
-            this.tbl.ResumeLayout(false);
+            this.tblInput.ResumeLayout(false);
             this.fieldTanggal.ResumeLayout(false);
             this.fieldKomoditas.ResumeLayout(false);
             this.fieldLokasi.ResumeLayout(false);
@@ -585,18 +615,19 @@ namespace FLOSSLOOP.Views
 
         #endregion
 
-        private System.Windows.Forms.Panel sidebar;
-        private System.Windows.Forms.Panel garis;
-        private System.Windows.Forms.Label logo;
-        private System.Windows.Forms.Label menuPencatatan;
-        private System.Windows.Forms.Label menuLaporan;
-        private System.Windows.Forms.Label menuManajemen;
+        private System.Windows.Forms.Panel panelBanner;
+        private System.Windows.Forms.Panel panelSidebar;
+        private System.Windows.Forms.Panel panelGaris;
+        private System.Windows.Forms.Label lblLogo;
+        private System.Windows.Forms.Label lblPencatatan;
+        private System.Windows.Forms.Button btnLaporan;
+        private System.Windows.Forms.Label lblManajemen;
         private System.Windows.Forms.Label lblUser;
-        private System.Windows.Forms.Label lblKeluar;
-        private System.Windows.Forms.Panel konten;
-        private System.Windows.Forms.Label judul;
+        private System.Windows.Forms.Button btnKeluar;
+        private System.Windows.Forms.Panel panelKonten;
+        private System.Windows.Forms.Label lblJudul;
         private System.Windows.Forms.GroupBox grpInput;
-        private System.Windows.Forms.TableLayoutPanel tbl;
+        private System.Windows.Forms.TableLayoutPanel tblInput;
         private System.Windows.Forms.Panel fieldTanggal;
         private System.Windows.Forms.Label lblTanggal;
         private System.Windows.Forms.DateTimePicker dtpTanggal;

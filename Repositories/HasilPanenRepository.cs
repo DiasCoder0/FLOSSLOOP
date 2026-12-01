@@ -9,30 +9,31 @@ namespace FLOSSLOOP.Repositories
     {
         private readonly DatabaseConnection _db;
 
-        public HasilPanenRepository()
+        // Koneksi dikirim dari luar lewat constructor
+        public HasilPanenRepository(DatabaseConnection db)
         {
-            // Konfigurasi database dibaca dari .env (sama seperti UserRepository)
-            var s = DatabaseSettings.LoadFromEnvironment();
-            _db = new DatabaseConnection(s.Host, s.Port, s.Database, s.Username, s.Password);
+            _db = db;
         }
 
         private static HasilPanen BacaBaris(NpgsqlDataReader reader)
         {
-            return new HasilPanen
+            HasilPanen h = new HasilPanen();
+            h.Id = reader.GetInt32(0);
+            h.Tanggal = reader.GetDateTime(1);
+            h.Komoditas = reader.GetString(2);
+            h.Lokasi = reader.GetString(3);
+            h.BeratPanen = reader.GetDecimal(4);
+            h.FoodLossKg = reader.GetDecimal(5);
+            if (!reader.IsDBNull(6))
             {
-                Id = reader.GetInt32(0),
-                Tanggal = reader.GetDateTime(1),
-                Komoditas = reader.GetString(2),
-                Lokasi = reader.GetString(3),
-                BeratPanen = reader.GetDecimal(4),
-                FoodLossKg = reader.GetDecimal(5),
-                CreatedBy = reader.IsDBNull(6) ? null : reader.GetInt32(6)
-            };
+                h.CreatedBy = reader.GetInt32(6);
+            }
+            return h;
         }
 
         public List<HasilPanen> GetAll()
         {
-            var hasil = new List<HasilPanen>();
+            List<HasilPanen> hasil = new List<HasilPanen>();
 
             using var conn = _db.CreateConnection();
             conn.Open();
@@ -65,7 +66,14 @@ namespace FLOSSLOOP.Repositories
             cmd.Parameters.AddWithValue("lok", h.Lokasi);
             cmd.Parameters.AddWithValue("panen", h.BeratPanen);
             cmd.Parameters.AddWithValue("loss", h.FoodLossKg);
-            cmd.Parameters.AddWithValue("by", (object?)h.CreatedBy ?? DBNull.Value);
+            if (h.CreatedBy == null)
+            {
+                cmd.Parameters.AddWithValue("by", DBNull.Value);
+            }
+            else
+            {
+                cmd.Parameters.AddWithValue("by", h.CreatedBy.Value);
+            }
             cmd.ExecuteNonQuery();
         }
 
@@ -83,7 +91,7 @@ namespace FLOSSLOOP.Repositories
         /// </summary>
         public List<string> GetKomoditas()
         {
-            var daftar = new List<string>();
+            List<string> daftar = new List<string>();
 
             using var conn = _db.CreateConnection();
             conn.Open();
@@ -107,8 +115,8 @@ namespace FLOSSLOOP.Repositories
         /// </summary>
         public List<LaporanPanen> GetRekap(DateTime dari, DateTime sampai, bool semuaKomoditas, string komoditas)
         {
-            var grup = new Dictionary<string, LaporanPanen>();
-            var urutan = new List<string>();
+            Dictionary<string, LaporanPanen> grup = new Dictionary<string, LaporanPanen>();
+            List<string> urutan = new List<string>();
 
             using var conn = _db.CreateConnection();
             conn.Open();
@@ -123,7 +131,7 @@ namespace FLOSSLOOP.Repositories
             cmd.Parameters.AddWithValue("dari", NpgsqlDbType.Date, dari.Date);
             cmd.Parameters.AddWithValue("sampai", NpgsqlDbType.Date, sampai.Date);
             cmd.Parameters.AddWithValue("semua", NpgsqlDbType.Boolean, semuaKomoditas);
-            cmd.Parameters.AddWithValue("kom", komoditas ?? "");
+            cmd.Parameters.AddWithValue("kom", komoditas);
             using var reader = cmd.ExecuteReader();
 
             while (reader.Read())
@@ -139,7 +147,7 @@ namespace FLOSSLOOP.Repositories
                 grup[h.Komoditas].Tambah(h);
             }
 
-            var rekap = new List<LaporanPanen>();
+            List<LaporanPanen> rekap = new List<LaporanPanen>();
             foreach (string namaKomoditas in urutan)
                 rekap.Add(grup[namaKomoditas]);
 
