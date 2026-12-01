@@ -56,6 +56,10 @@ namespace FLOSSLOOP.Views
                 btnLaporan.ForeColor = Color.FromArgb(71, 85, 105);
             }
 
+            btnManajemen.Text = _user.CanAccess("CRUD_User")
+                ? "Manajemen Akun"
+                : "Profil Akun Saya";
+
             if (_bisaEdit)
             {
                 grpInput.Text = "Input Hasil Panen";
@@ -84,6 +88,11 @@ namespace FLOSSLOOP.Views
                 return;
             }
             _formUtama.BukaFormDiPanel(new FormLaporan(_user, _formUtama));
+        }
+
+        private void btnManajemen_Click(object? sender, EventArgs e)
+        {
+            _formUtama.BukaFormDiPanel(new FormManajemenAkun(_user, _formUtama));
         }
 
         private void btnKeluar_Click(object? sender, EventArgs e)

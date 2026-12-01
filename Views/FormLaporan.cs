@@ -38,6 +38,11 @@ namespace FLOSSLOOP.Views
             Kembali();
         }
 
+        private void btnManajemen_Click(object? sender, EventArgs e)
+        {
+            _formUtama.BukaFormDiPanel(new FormManajemenAkun(_user, _formUtama));
+        }
+
         private void btnKeluar_Click(object? sender, EventArgs e)
         {
             _formUtama.BukaFormDiPanel(new LoginForm(_formUtama));

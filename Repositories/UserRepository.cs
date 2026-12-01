@@ -3,7 +3,6 @@ using FLOSSLOOP.Models;
 using Npgsql;
 using System;
 using System.Collections.Generic;
-using System.Text;
 
 namespace FLOSSLOOP.Repositories
 {
@@ -19,7 +18,6 @@ namespace FLOSSLOOP.Repositories
 
         public User? GetByEmailAndPassword(string email, string password)
         {
-            // Panggil CreateConnection() dari objek _db
             using var conn = _db.CreateConnection();
             conn.Open();
 
@@ -46,23 +44,7 @@ namespace FLOSSLOOP.Repositories
                 if (!cocok)
                     return null;
 
-                string role = reader.GetString(4);
-                switch (role)
-                {
-                    case "Pemilik":
-                        user = new PemilikUser();
-                        break;
-                    case "Pegawai":
-                        user = new PegawaiUser();
-                        break;
-                    default:
-                        throw new Exception($"Role '{role}' tidak dikenali.");
-                }
-
-                user.Id = reader.GetInt32(0);
-                user.Nama = reader.GetString(1);
-                user.Email = reader.GetString(2);
-                user.Password = tersimpan;
+                user = BuatUser(reader);
             }
 
             // Password lama (teks biasa) langsung diganti hash setelah login berhasil
@@ -75,6 +57,113 @@ namespace FLOSSLOOP.Repositories
                 ubah.ExecuteNonQuery();
             }
 
+            return user;
+        }
+
+        public List<User> GetAccounts(User currentUser, bool semuaAkun)
+        {
+            using var conn = _db.CreateConnection();
+            conn.Open();
+
+            const string query = @"
+                SELECT id, nama, email, password, role
+                FROM users
+                WHERE (@semua_akun OR id = @id)
+                ORDER BY id;";
+
+            using var cmd = new NpgsqlCommand(query, conn);
+            cmd.Parameters.AddWithValue("semua_akun", semuaAkun);
+            cmd.Parameters.AddWithValue("id", currentUser.Id);
+
+            using var reader = cmd.ExecuteReader();
+            var accounts = new List<User>();
+            while (reader.Read())
+            {
+                accounts.Add(BuatUser(reader));
+            }
+
+            return accounts;
+        }
+
+        public int AddEmployee(string nama, string email, string password)
+        {
+            using var conn = _db.CreateConnection();
+            conn.Open();
+
+            string passwordHash = PasswordHasher.Hash(password);
+
+            const string query = @"
+                INSERT INTO users (nama, email, password, role)
+                VALUES (@nama, @email, @password, 'Pegawai')
+                RETURNING id;";
+
+            using var cmd = new NpgsqlCommand(query, conn);
+            cmd.Parameters.AddWithValue("nama", nama);
+            cmd.Parameters.AddWithValue("email", email);
+            cmd.Parameters.AddWithValue("password", passwordHash);
+            return Convert.ToInt32(cmd.ExecuteScalar());
+        }
+
+        public void UpdateAccount(int accountId, string nama, string email, string password)
+        {
+            using var conn = _db.CreateConnection();
+            conn.Open();
+
+            bool gantiPassword = !string.IsNullOrWhiteSpace(password);
+            string query = gantiPassword
+                ? @"UPDATE users SET nama = @nama, email = @email, password = @password WHERE id = @id;"
+                : @"UPDATE users SET nama = @nama, email = @email WHERE id = @id;";
+
+            using var cmd = new NpgsqlCommand(query, conn);
+            cmd.Parameters.AddWithValue("nama", nama);
+            cmd.Parameters.AddWithValue("email", email);
+            if (gantiPassword)
+            {
+                cmd.Parameters.AddWithValue("password", PasswordHasher.Hash(password));
+            }
+            cmd.Parameters.AddWithValue("id", accountId);
+
+            if (cmd.ExecuteNonQuery() == 0)
+            {
+                throw new InvalidOperationException("Akun tidak ditemukan.");
+            }
+        }
+
+        public void DeleteAccount(int accountId)
+        {
+            using var conn = _db.CreateConnection();
+            conn.Open();
+
+            const string query = "DELETE FROM users WHERE id = @id;";
+            using var cmd = new NpgsqlCommand(query, conn);
+            cmd.Parameters.AddWithValue("id", accountId);
+
+            if (cmd.ExecuteNonQuery() == 0)
+            {
+                throw new InvalidOperationException("Akun tidak ditemukan.");
+            }
+        }
+
+        private static User BuatUser(NpgsqlDataReader reader)
+        {
+            string role = reader.GetString(4);
+            User user;
+            switch (role)
+            {
+                case "Pemilik":
+                    user = new PemilikUser();
+                    break;
+                case "Pegawai":
+                    user = new PegawaiUser();
+                    break;
+                default:
+                    throw new InvalidOperationException($"Role '{role}' tidak dikenali.");
+            }
+
+            user.Id = reader.GetInt32(0);
+            user.Nama = reader.GetString(1);
+            user.Email = reader.GetString(2);
+            user.Password = reader.GetString(3);
             return user;
         }
     }

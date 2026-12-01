@@ -21,7 +21,7 @@ namespace FLOSSLOOP.Views
             this.lblLogo = new System.Windows.Forms.Label();
             this.lblPencatatan = new System.Windows.Forms.Label();
             this.btnLaporan = new System.Windows.Forms.Button();
-            this.lblManajemen = new System.Windows.Forms.Label();
+            this.btnManajemen = new System.Windows.Forms.Button();
             this.lblUser = new System.Windows.Forms.Label();
             this.btnKeluar = new System.Windows.Forms.Button();
             this.panelKonten = new System.Windows.Forms.Panel();
@@ -76,7 +76,7 @@ namespace FLOSSLOOP.Views
             // 
             this.panelSidebar.BackColor = System.Drawing.Color.White;
             this.panelSidebar.Controls.Add(this.panelGaris);
-            this.panelSidebar.Controls.Add(this.lblManajemen);
+            this.panelSidebar.Controls.Add(this.btnManajemen);
             this.panelSidebar.Controls.Add(this.btnLaporan);
             this.panelSidebar.Controls.Add(this.lblPencatatan);
             this.panelSidebar.Controls.Add(this.lblLogo);
@@ -147,19 +147,27 @@ namespace FLOSSLOOP.Views
             this.btnLaporan.UseVisualStyleBackColor = false;
             this.btnLaporan.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // lblManajemen
+            // btnManajemen
             // 
-            this.lblManajemen.BackColor = System.Drawing.Color.White;
-            this.lblManajemen.Dock = System.Windows.Forms.DockStyle.Top;
-            this.lblManajemen.ForeColor = System.Drawing.Color.FromArgb(71, 85, 105);
-            this.lblManajemen.Height = 64;
-            this.lblManajemen.Location = new System.Drawing.Point(0, 188);
-            this.lblManajemen.Name = "lblManajemen";
-            this.lblManajemen.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
-            this.lblManajemen.Size = new System.Drawing.Size(219, 64);
-            this.lblManajemen.TabIndex = 3;
-            this.lblManajemen.Text = "Manajemen User\n(belum tersedia)";
-            this.lblManajemen.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnManajemen.BackColor = System.Drawing.Color.White;
+            this.btnManajemen.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnManajemen.Dock = System.Windows.Forms.DockStyle.Top;
+            this.btnManajemen.ForeColor = System.Drawing.Color.Black;
+            this.btnManajemen.Height = 64;
+            this.btnManajemen.Location = new System.Drawing.Point(0, 188);
+            this.btnManajemen.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnManajemen.FlatAppearance.BorderSize = 0;
+            this.btnManajemen.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(46, 125, 50);
+            this.btnManajemen.Name = "btnManajemen";
+            this.btnManajemen.Click += new System.EventHandler(this.btnManajemen_Click);
+            this.btnManajemen.Enter += new System.EventHandler(this.TombolSidebar_Enter);
+            this.btnManajemen.Leave += new System.EventHandler(this.TombolSidebar_Leave);
+            this.btnManajemen.Padding = new System.Windows.Forms.Padding(8, 0, 0, 0);
+            this.btnManajemen.Size = new System.Drawing.Size(219, 64);
+            this.btnManajemen.TabIndex = 3;
+            this.btnManajemen.Text = "Manajemen Akun";
+            this.btnManajemen.UseVisualStyleBackColor = false;
+            this.btnManajemen.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // lblUser
             // 
@@ -621,7 +629,7 @@ namespace FLOSSLOOP.Views
         private System.Windows.Forms.Label lblLogo;
         private System.Windows.Forms.Label lblPencatatan;
         private System.Windows.Forms.Button btnLaporan;
-        private System.Windows.Forms.Label lblManajemen;
+        private System.Windows.Forms.Button btnManajemen;
         private System.Windows.Forms.Label lblUser;
         private System.Windows.Forms.Button btnKeluar;
         private System.Windows.Forms.Panel panelKonten;

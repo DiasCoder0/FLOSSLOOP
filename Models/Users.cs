@@ -23,10 +23,10 @@ namespace FLOSSLOOP.Models
         }
 
         // Pemilik melihat semua data (termasuk Laporan) secara read-only,
-        // kecuali Manajemen User yang boleh dikelola Pemilik.
+        // kecuali Manajemen User dan Edit Profil yang boleh dikelola Pemilik.
         public override bool CanAccess(string aksi)
         {
-            return aksi.StartsWith("View_") || aksi == "CRUD_User";
+            return aksi.StartsWith("View_") || aksi == "CRUD_User" || aksi == "Edit_Profil";
         }
     }
 
@@ -37,11 +37,12 @@ namespace FLOSSLOOP.Models
             get { return "Pegawai"; }
         }
 
-        // Pegawai bisa View & CRUD fitur operasional, tapi dilarang akses Laporan dan Manajemen User
+        // Pegawai bisa View & CRUD fitur operasional serta Edit_Profil sendiri,
+        // tapi dilarang akses Laporan dan CRUD_User (kelola akun lain).
         public override bool CanAccess(string aksi)
         {
             if (aksi == "View_Laporan" || aksi.EndsWith("_User")) return false;
-            return aksi.StartsWith("View_") || aksi.StartsWith("CRUD_");
+            return aksi.StartsWith("View_") || aksi.StartsWith("CRUD_") || aksi == "Edit_Profil";
         }
     }
 }

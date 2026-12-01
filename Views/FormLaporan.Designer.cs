@@ -34,7 +34,7 @@ namespace FLOSSLOOP.Views
             panelBanner = new Panel();
             panelSidebar = new Panel();
             panelGaris = new Panel();
-            lblManajemen = new Label();
+            btnManajemen = new Button();
             lblLaporan = new Label();
             btnPencatatan = new Button();
             lblLogo = new Label();
@@ -94,7 +94,7 @@ namespace FLOSSLOOP.Views
             // 
             panelSidebar.BackColor = Color.White;
             panelSidebar.Controls.Add(panelGaris);
-            panelSidebar.Controls.Add(lblManajemen);
+            panelSidebar.Controls.Add(btnManajemen);
             panelSidebar.Controls.Add(lblLaporan);
             panelSidebar.Controls.Add(btnPencatatan);
             panelSidebar.Controls.Add(lblLogo);
@@ -115,18 +115,26 @@ namespace FLOSSLOOP.Views
             panelGaris.Size = new Size(1, 265);
             panelGaris.TabIndex = 6;
             // 
-            // lblManajemen
+            // btnManajemen
             // 
-            lblManajemen.BackColor = Color.White;
-            lblManajemen.Dock = DockStyle.Top;
-            lblManajemen.ForeColor = Color.FromArgb(71, 85, 105);
-            lblManajemen.Location = new Point(0, 173);
-            lblManajemen.Name = "lblManajemen";
-            lblManajemen.Padding = new Padding(11, 0, 0, 0);
-            lblManajemen.Size = new Size(198, 59);
-            lblManajemen.TabIndex = 3;
-            lblManajemen.Text = "Manajemen User\n(belum tersedia)";
-            lblManajemen.TextAlign = ContentAlignment.MiddleLeft;
+            btnManajemen.BackColor = Color.White;
+            btnManajemen.Cursor = Cursors.Hand;
+            btnManajemen.Dock = DockStyle.Top;
+            btnManajemen.FlatAppearance.BorderColor = Color.FromArgb(46, 125, 50);
+            btnManajemen.FlatAppearance.BorderSize = 0;
+            btnManajemen.FlatStyle = FlatStyle.Flat;
+            btnManajemen.ForeColor = Color.Black;
+            btnManajemen.Location = new Point(0, 173);
+            btnManajemen.Name = "btnManajemen";
+            btnManajemen.Padding = new Padding(7, 0, 0, 0);
+            btnManajemen.Size = new Size(198, 59);
+            btnManajemen.TabIndex = 3;
+            btnManajemen.Text = "Manajemen Akun";
+            btnManajemen.TextAlign = ContentAlignment.MiddleLeft;
+            btnManajemen.UseVisualStyleBackColor = false;
+            btnManajemen.Click += btnManajemen_Click;
+            btnManajemen.Enter += TombolSidebar_Enter;
+            btnManajemen.Leave += TombolSidebar_Leave;
             // 
             // lblLaporan
             // 
@@ -695,7 +703,7 @@ namespace FLOSSLOOP.Views
         private System.Windows.Forms.Label lblLogo;
         private System.Windows.Forms.Button btnPencatatan;
         private System.Windows.Forms.Label lblLaporan;
-        private System.Windows.Forms.Label lblManajemen;
+        private System.Windows.Forms.Button btnManajemen;
         private System.Windows.Forms.Label lblUser;
         private System.Windows.Forms.Button btnKeluar;
         private System.Windows.Forms.Panel panelKonten;
