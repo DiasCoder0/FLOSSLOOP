@@ -25,7 +25,7 @@ namespace FLOSSLOOP
         /// </summary>
         private static void LoadEnvironmentVariables()
         {
-            string envFilePath = ".env";
+            string envFilePath = Path.Combine(AppContext.BaseDirectory, ".env");
 
             if (File.Exists(envFilePath))
             {

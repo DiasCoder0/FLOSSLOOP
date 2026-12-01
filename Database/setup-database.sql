@@ -2,23 +2,23 @@
 -- FLOSSLOOP Database Setup Script (All-in-One)
 -- =====================================================
 -- Jalankan script ini SEKALI untuk setup lengkap:
---   1. Buat database FLOSSLOOP_db
+--   1. Buka Query Tool pada database flossloop di pgAdmin
 --   2. Buat tabel users dengan data dummy
 --   3. Buat tabel hasil_panen dengan data dummy
 --
--- Cara jalankan:
---   psql -U postgres -f setup-database.sql
+-- Cara menjalankan di pgAdmin:
+--   Buka Query Tool pada database flossloop, lalu jalankan seluruh isi file ini.
 -- =====================================================
 
 -- =====================================================
--- STEP 1: Buat Database
+-- STEP 1: Database
 -- =====================================================
-CREATE DATABASE IF NOT EXISTS FLOSSLOOP_db;
+-- Database flossloop harus sudah dibuat terlebih dahulu di pgAdmin.
 
 -- =====================================================
--- STEP 2: Hubungkan ke database FLOSSLOOP_db
+-- STEP 2: Gunakan database flossloop
 -- =====================================================
-\connect FLOSSLOOP_db
+-- Query Tool harus terhubung ke database flossloop.
 
 -- =====================================================
 -- STEP 3: Buat Tabel Users (dengan data dummy)
@@ -35,7 +35,8 @@ CREATE TABLE IF NOT EXISTS public.users (
 INSERT INTO public.users (nama, email, password, role)
 VALUES 
 	('Admin Pemilik', 'pemilik@gmail.com', '123456', 'Pemilik'),
-	('Karyawan', 'pegawai@gmail.com', '123456', 'Pegawai');
+	('Karyawan', 'pegawai@gmail.com', '123456', 'Pegawai')
+ON CONFLICT (email) DO NOTHING;
 
 -- =====================================================
 -- STEP 4: Buat Tabel Hasil Panen (dengan data dummy)
@@ -62,7 +63,7 @@ INSERT INTO public.hasil_panen (tanggal, komoditas, lokasi, berat_panen, food_lo
 -- =====================================================
 -- SETUP COMPLETE
 -- =====================================================
--- Database FLOSSLOOP_db sudah siap!
+-- Database flossloop sudah siap!
 -- Login dengan:
 --   Email: pemilik@gmail.com / Password: 123456
 --   Email: pegawai@gmail.com / Password: 123456

@@ -23,7 +23,7 @@ psql -U postgres -f Database/setup-database.sql
 ```
 
 **Apa yang terjadi:**
--  Database `FLOSSLOOP_db` dibuat
+-  Database `flossloop_db` dibuat
 -  Tabel `users` dibuat + 2 data dummy
 -  Tabel `hasil_panen` dibuat + 4 data contoh
 -  Selesai!
@@ -48,7 +48,7 @@ Buka file `.env` dan sesuaikan konfigurasi PostgreSQL:
 ```
 DB_HOST=localhost
 DB_PORT=5432
-DB_NAME=FLOSSLOOP_db
+DB_NAME=flossloop_db
 DB_USERNAME=postgres
 DB_PASSWORD=password_postgresql_anda
 ```
@@ -139,7 +139,7 @@ VALUES
 
 ### Error: "relation 'users' does not exist"
 
-**Solusi:** Pastikan tabel `users` sudah dibuat di database `FLOSSLOOP_db`.
+**Solusi:** Pastikan tabel `users` sudah dibuat di database `flossloop_db`.
 
 ```sql
 SELECT * FROM information_schema.tables WHERE table_name = 'users';
@@ -149,7 +149,7 @@ SELECT * FROM information_schema.tables WHERE table_name = 'users';
 
 **Kemungkinan penyebab:**
 1. PostgreSQL tidak berjalan → Jalankan PostgreSQL service
-2. Database `FLOSSLOOP_db` tidak ada → Buat database baru (lihat langkah 1)
+2. Database `flossloop_db` tidak ada → Buat database baru (lihat langkah 1)
 3. Kredensial salah di `.env` → Verifikasi `DB_USERNAME` dan `DB_PASSWORD`
 4. Port PostgreSQL berbeda → Default port adalah `5432`, ubah `DB_PORT` jika berbeda
 

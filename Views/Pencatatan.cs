@@ -15,6 +15,8 @@ namespace FLOSSLOOP.Views
         private readonly User _user;
         private readonly HasilPanenController _controller = new HasilPanenController();
         private readonly bool _bisaEdit;
+        private Panel _konten = null!;
+        private Panel _panenView = null!;
 
         // ====== Kontrol input ======
         private DateTimePicker dtpTanggal = null!;
@@ -86,10 +88,12 @@ namespace FLOSSLOOP.Views
                 Font = new Font("Segoe UI", 9F)
             };
 
-            // Manajemen User belum dibuat -> selalu terkunci
-            Label menuManajemen = BuatMenu("Manajemen User (terkunci)", Color.Gray, false);
-            menuManajemen.Click += (s, e) => MessageBox.Show("Menu ini terkunci.", "Informasi",
-                MessageBoxButtons.OK, MessageBoxIcon.Information);
+            Label menuManajemen = BuatMenu("Manajemen Akun", Color.Black, false);
+            menuManajemen.Click += (s, e) =>
+            {
+                _konten.Controls.Clear();
+                _konten.Controls.Add(new ManajemenAkunControl(_user));
+            };
 
             // Laporan: terkunci untuk Pegawai (lihat User.CanAccess("View_Laporan"))
             bool laporanBuka = _user.CanAccess("View_Laporan");
@@ -105,6 +109,11 @@ namespace FLOSSLOOP.Views
             };
 
             Label menuPencatatan = BuatMenu("Pencatatan Hasil Panen", hijau, true);
+            menuPencatatan.Click += (s, e) =>
+            {
+                _konten.Controls.Clear();
+                _konten.Controls.Add(_panenView);
+            };
 
             Label logo = new Label
             {
@@ -152,12 +161,13 @@ namespace FLOSSLOOP.Views
         // =====================================================
         private void BuatKonten()
         {
-            Panel konten = new Panel
+            _konten = new Panel
             {
                 Dock = DockStyle.Fill,
                 Padding = new Padding(24, 20, 24, 20),
                 BackColor = latar
             };
+            _panenView = new Panel { Dock = DockStyle.Fill, BackColor = latar };
 
             // ---- Judul halaman ----
             Label judul = new Label
@@ -275,13 +285,14 @@ namespace FLOSSLOOP.Views
             BuatGrid();
 
             // Urutan Add: Fill dulu, lalu Top dari bawah ke atas
-            konten.Controls.Add(dgvPanen);
-            konten.Controls.Add(lblData);
-            konten.Controls.Add(grpInput);
-            konten.Controls.Add(judul);
+            _panenView.Controls.Add(dgvPanen);
+            _panenView.Controls.Add(lblData);
+            _panenView.Controls.Add(grpInput);
+            _panenView.Controls.Add(judul);
 
-            Controls.Add(konten);
-            konten.BringToFront();
+            _konten.Controls.Add(_panenView);
+            Controls.Add(_konten);
+            _konten.BringToFront();
 
             // ---- Event ----
             txtBeratPanen.TextChanged += HitungDistribusi;
