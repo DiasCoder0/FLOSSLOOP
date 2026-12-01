@@ -13,7 +13,11 @@
 -- =====================================================
 -- STEP 1: Buat Database
 -- =====================================================
-CREATE DATABASE IF NOT EXISTS FLOSSLOOP_db;
+-- PostgreSQL tidak punya CREATE DATABASE IF NOT EXISTS.
+-- Trik: buat perintah CREATE DATABASE lewat SELECT, lalu jalankan dengan \gexec.
+-- Jika database sudah ada, hasil SELECT kosong sehingga perintah tidak dijalankan.
+SELECT 'CREATE DATABASE FLOSSLOOP_db'
+WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'FLOSSLOOP_db')\gexec
 
 -- =====================================================
 -- STEP 2: Hubungkan ke database FLOSSLOOP_db
@@ -31,11 +35,12 @@ CREATE TABLE IF NOT EXISTS public.users (
 	role VARCHAR(20) NOT NULL
 );
 
--- Insert data dummy untuk testing
+-- Insert data dummy untuk testing (aman dijalankan ulang: email duplikat dilewati)
 INSERT INTO public.users (nama, email, password, role)
 VALUES 
 	('Admin Pemilik', 'pemilik@gmail.com', '123456', 'Pemilik'),
-	('Karyawan', 'pegawai@gmail.com', '123456', 'Pegawai');
+	('Karyawan', 'pegawai@gmail.com', '123456', 'Pegawai')
+ON CONFLICT (email) DO NOTHING;
 
 -- =====================================================
 -- STEP 4: Buat Tabel Hasil Panen (dengan data dummy)
@@ -52,12 +57,15 @@ CREATE TABLE IF NOT EXISTS public.hasil_panen (
 	CHECK (food_loss_kg <= berat_panen)
 );
 
--- Insert data contoh
-INSERT INTO public.hasil_panen (tanggal, komoditas, lokasi, berat_panen, food_loss_kg, created_by) VALUES
-	('2026-11-10', 'Bayam',    'Blok A1', 120.0, 12.0, 2),
-	('2026-11-11', 'Kangkung', 'Blok B2',  85.0,  8.5, 2),
-	('2026-11-12', 'Tomat',    'Blok C1', 200.0, 22.0, 2),
-	('2026-11-13', 'Cabai',    'Blok D3',  60.0,  6.0, 2);
+-- Insert data contoh (hanya jika tabel masih kosong, supaya tidak dobel saat dijalankan ulang)
+INSERT INTO public.hasil_panen (tanggal, komoditas, lokasi, berat_panen, food_loss_kg, created_by)
+SELECT * FROM (VALUES
+	(DATE '2026-11-10', 'Bayam',    'Blok A1', 120.0, 12.0, 2),
+	(DATE '2026-11-11', 'Kangkung', 'Blok B2',  85.0,  8.5, 2),
+	(DATE '2026-11-12', 'Tomat',    'Blok C1', 200.0, 22.0, 2),
+	(DATE '2026-11-13', 'Cabai',    'Blok D3',  60.0,  6.0, 2)
+) AS contoh(tanggal, komoditas, lokasi, berat_panen, food_loss_kg, created_by)
+WHERE NOT EXISTS (SELECT 1 FROM public.hasil_panen);
 
 -- =====================================================
 -- SETUP COMPLETE
