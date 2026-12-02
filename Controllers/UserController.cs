@@ -36,16 +36,21 @@ namespace FLOSSLOOP.Controllers
             }
 
             nama = nama.Trim();
-            email = email.Trim();
+            email = email.Trim().ToLowerInvariant();
 
             if (string.IsNullOrWhiteSpace(nama) || string.IsNullOrWhiteSpace(email))
             {
                 throw new ArgumentException("Nama dan email wajib diisi.");
             }
 
-            if (string.IsNullOrWhiteSpace(password))
+            if (!System.Net.Mail.MailAddress.TryCreate(email, out _))
             {
-                throw new ArgumentException("Password wajib diisi untuk akun baru.");
+                throw new ArgumentException("Format email tidak valid.");
+            }
+
+            if (string.IsNullOrWhiteSpace(password) || password.Length < 6)
+            {
+                throw new ArgumentException("Password minimal 6 karakter untuk akun baru.");
             }
 
             try
@@ -73,11 +78,21 @@ namespace FLOSSLOOP.Controllers
             }
 
             nama = nama.Trim();
-            email = email.Trim();
+            email = email.Trim().ToLowerInvariant();
 
             if (string.IsNullOrWhiteSpace(nama) || string.IsNullOrWhiteSpace(email))
             {
                 throw new ArgumentException("Nama dan email wajib diisi.");
+            }
+
+            if (!System.Net.Mail.MailAddress.TryCreate(email, out _))
+            {
+                throw new ArgumentException("Format email tidak valid.");
+            }
+
+            if (!string.IsNullOrWhiteSpace(password) && password.Length < 6)
+            {
+                throw new ArgumentException("Password baru minimal 6 karakter.");
             }
 
             try

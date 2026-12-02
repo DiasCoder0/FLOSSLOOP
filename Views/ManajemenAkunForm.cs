@@ -140,7 +140,7 @@ namespace FLOSSLOOP.Views
                 lblJudulKartu1.Text = "Role Anda";
                 lblNilaiKartu1.Text = _user.Role;
                 lblJudulKartu2.Text = "Hak Akses";
-                lblNilaiKartu2.Text = "Pencatatan & Profil";
+                lblNilaiKartu2.Text = "Pencatatan, Alokasi & Profil";
             }
         }
 

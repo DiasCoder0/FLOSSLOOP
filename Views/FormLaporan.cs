@@ -20,7 +20,6 @@ namespace FLOSSLOOP.Views
         private readonly Color _merah = Color.FromArgb(198, 40, 40);
         private readonly Color _kuning = Color.FromArgb(180, 83, 9);
         private List<LaporanPanen> _rekapTerakhir = new List<LaporanPanen>();
-        private decimal _maksPanen = 0;
 
         // Constructor untuk WinForms Designer (mode [Design] butuh tanpa parameter).
         public FormLaporan()
@@ -122,12 +121,6 @@ namespace FLOSSLOOP.Views
                 decimal totalRugiRp = 0;
                 decimal totalSelamatRp = 0;
                 int no = 1;
-
-                // Skala grafik batang: nilai tertinggi dipakai sebagai 100%
-                decimal maks = 0;
-                foreach (LaporanPanen r in rekap)
-                    if (r.TotalPanen > maks) maks = r.TotalPanen;
-                _maksPanen = maks;
 
                 foreach (LaporanPanen r in rekap)
                 {
@@ -307,36 +300,27 @@ namespace FLOSSLOOP.Views
 
             e.Paint(e.ClipBounds, DataGridViewPaintParts.Background | DataGridViewPaintParts.Border | DataGridViewPaintParts.SelectionBackground);
 
-            if (dgvRekap.Rows[e.RowIndex].Tag is LaporanPanen r && _maksPanen > 0 && e.Graphics != null)
+            if (dgvRekap.Rows[e.RowIndex].Tag is LaporanPanen r && r.TotalPanen > 0 && e.Graphics != null)
             {
                 int padX = 8;
                 int barH = 14;
                 int availW = Math.Max(10, e.CellBounds.Width - padX * 2);
                 int barY = e.CellBounds.Y + (e.CellBounds.Height - barH) / 2;
 
-                using (SolidBrush bgTrack = new SolidBrush(Color.FromArgb(226, 232, 240)))
+                int lossW = (int)Math.Round(r.TotalFoodLoss / r.TotalPanen * availW);
+                if (lossW == 0 && r.TotalFoodLoss > 0) lossW = 1;
+                if (lossW > availW) lossW = availW;
+                int distW = availW - lossW;
+
+                if (distW > 0)
                 {
-                    e.Graphics.FillRectangle(bgTrack, e.CellBounds.X + padX, barY, availW, barH);
+                    using (SolidBrush bDist = new SolidBrush(Color.FromArgb(46, 125, 50)))
+                        e.Graphics.FillRectangle(bDist, e.CellBounds.X + padX, barY, distW, barH);
                 }
-
-                int totalW = (int)Math.Round(r.TotalPanen / _maksPanen * availW);
-                if (totalW > 0)
+                if (lossW > 0)
                 {
-                    int lossW = r.TotalPanen > 0
-                        ? (int)Math.Round(r.TotalFoodLoss / r.TotalPanen * totalW)
-                        : 0;
-                    int distW = Math.Max(0, totalW - lossW);
-
-                    if (distW > 0)
-                    {
-                        using (SolidBrush bDist = new SolidBrush(Color.FromArgb(46, 125, 50)))
-                            e.Graphics.FillRectangle(bDist, e.CellBounds.X + padX, barY, distW, barH);
-                    }
-                    if (lossW > 0)
-                    {
-                        using (SolidBrush bLoss = new SolidBrush(Color.FromArgb(220, 38, 38)))
-                            e.Graphics.FillRectangle(bLoss, e.CellBounds.X + padX + distW, barY, lossW, barH);
-                    }
+                    using (SolidBrush bLoss = new SolidBrush(Color.FromArgb(220, 38, 38)))
+                        e.Graphics.FillRectangle(bLoss, e.CellBounds.X + padX + distW, barY, lossW, barH);
                 }
             }
 

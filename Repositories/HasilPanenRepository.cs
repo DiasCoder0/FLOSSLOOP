@@ -94,7 +94,7 @@ namespace FLOSSLOOP.Repositories
             return BacaBaris(reader);
         }
 
-        public void Insert(HasilPanen h)
+        public int Insert(HasilPanen h)
         {
             using var conn = _db.CreateConnection();
             conn.Open();
@@ -102,7 +102,8 @@ namespace FLOSSLOOP.Repositories
 
             const string query = @"INSERT INTO hasil_panen
                                        (tanggal, komoditas, lokasi, berat_panen, food_loss_kg, penyebab_loss, harga_per_kg, created_by)
-                                   VALUES (@tgl, @kom, @lok, @panen, @loss, @penyebab, @harga, @by)";
+                                   VALUES (@tgl, @kom, @lok, @panen, @loss, @penyebab, @harga, @by)
+                                   RETURNING id";
             using var cmd = new NpgsqlCommand(query, conn);
             cmd.Parameters.AddWithValue("tgl", NpgsqlDbType.Date, h.Tanggal.Date);
             cmd.Parameters.AddWithValue("kom", h.Komoditas);
@@ -119,7 +120,7 @@ namespace FLOSSLOOP.Repositories
             {
                 cmd.Parameters.AddWithValue("by", h.CreatedBy.Value);
             }
-            cmd.ExecuteNonQuery();
+            return Convert.ToInt32(cmd.ExecuteScalar());
         }
 
         public void Update(HasilPanen h)

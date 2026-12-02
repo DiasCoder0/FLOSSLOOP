@@ -93,19 +93,19 @@ namespace FLOSSLOOP.Views
         private void btnSimpan_Click(object? sender, EventArgs e)
         {
             bool modeEdit = _selectedId > 0;
-            int idDiubah = _selectedId;
+            int idTarget = _selectedId;
 
             try
             {
                 // validasi bisnis + simpan/ubah ke PostgreSQL ada di Controller
                 if (modeEdit)
                 {
-                    _controller.Ubah(_user, idDiubah, dtpTanggal.Value, cmbKomoditas.Text, txtLokasi.Text,
+                    _controller.Ubah(_user, idTarget, dtpTanggal.Value, cmbKomoditas.Text, txtLokasi.Text,
                         txtBeratPanen.Text, txtFoodLossKg.Text, cmbPenyebab.Text, txtHargaPerKg.Text);
                 }
                 else
                 {
-                    _controller.Simpan(_user, dtpTanggal.Value, cmbKomoditas.Text, txtLokasi.Text,
+                    idTarget = _controller.Simpan(_user, dtpTanggal.Value, cmbKomoditas.Text, txtLokasi.Text,
                         txtBeratPanen.Text, txtFoodLossKg.Text, cmbPenyebab.Text, txtHargaPerKg.Text);
                 }
             }
@@ -133,19 +133,12 @@ namespace FLOSSLOOP.Views
             if (dgvPanen.Rows.Count > 0)
             {
                 int targetIndex = dgvPanen.Rows.Count - 1;
-                if (modeEdit)
+                for (int i = 0; i < dgvPanen.Rows.Count; i++)
                 {
-                    for (int i = 0; i < dgvPanen.Rows.Count; i++)
+                    if (dgvPanen.Rows[i].Tag is HasilPanen item && item.Id == idTarget)
                     {
-                        if (dgvPanen.Rows[i].Tag != null)
-                        {
-                            HasilPanen item = (HasilPanen)dgvPanen.Rows[i].Tag!;
-                            if (item.Id == idDiubah)
-                            {
-                                targetIndex = i;
-                                break;
-                            }
-                        }
+                        targetIndex = i;
+                        break;
                     }
                 }
                 dgvPanen.Rows[targetIndex].Selected = true;

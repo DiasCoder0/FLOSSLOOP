@@ -36,7 +36,7 @@ namespace FLOSSLOOP.Controllers
             return 0;
         }
 
-        public void Simpan(User user, DateTime tanggal, string komoditas, string lokasi,
+        public int Simpan(User user, DateTime tanggal, string komoditas, string lokasi,
             string beratPanenTeks, string foodLossTeks, string penyebabLoss = "", string hargaPerKgTeks = "0")
         {
             // Pemilik hanya View_, Pegawai boleh CRUD_ (lihat Models/Users.cs)
@@ -45,7 +45,7 @@ namespace FLOSSLOOP.Controllers
 
             HasilPanen h = BuatDanValidasi(tanggal, komoditas, lokasi, beratPanenTeks, foodLossTeks, penyebabLoss, hargaPerKgTeks);
             h.CreatedBy = user.Id;
-            _repo.Insert(h);
+            return _repo.Insert(h);
         }
 
         public void Ubah(User user, int id, DateTime tanggal, string komoditas, string lokasi,
