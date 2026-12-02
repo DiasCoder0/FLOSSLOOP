@@ -105,7 +105,14 @@ namespace FLOSSLOOP.Controllers
                 throw new ArgumentException("Tidak dapat menghapus akun yang sedang digunakan.");
             }
 
-            _repo.DeleteAccount(accountId);
+            try
+            {
+                _repo.DeleteAccount(accountId);
+            }
+            catch (PostgresException ex) when (ex.SqlState == "23503")
+            {
+                throw new InvalidOperationException("Akun tidak dapat dihapus karena masih terhubung dengan data lain.");
+            }
         }
     }
 }

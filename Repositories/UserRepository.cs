@@ -134,14 +134,25 @@ namespace FLOSSLOOP.Repositories
             using var conn = _db.CreateConnection();
             conn.Open();
 
+            using var tx = conn.BeginTransaction();
+
+            const string clearPanenFk = "UPDATE hasil_panen SET created_by = NULL WHERE created_by = @id;";
+            using (var clearCmd = new NpgsqlCommand(clearPanenFk, conn, tx))
+            {
+                clearCmd.Parameters.AddWithValue("id", accountId);
+                clearCmd.ExecuteNonQuery();
+            }
+
             const string query = "DELETE FROM users WHERE id = @id;";
-            using var cmd = new NpgsqlCommand(query, conn);
+            using var cmd = new NpgsqlCommand(query, conn, tx);
             cmd.Parameters.AddWithValue("id", accountId);
 
             if (cmd.ExecuteNonQuery() == 0)
             {
                 throw new InvalidOperationException("Akun tidak ditemukan.");
             }
+
+            tx.Commit();
         }
 
         private static User BuatUser(NpgsqlDataReader reader)

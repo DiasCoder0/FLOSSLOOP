@@ -53,7 +53,7 @@ CREATE TABLE IF NOT EXISTS public.hasil_panen (
 	lokasi         VARCHAR(100)   NOT NULL,
 	berat_panen    NUMERIC(10,2)  NOT NULL CHECK (berat_panen > 0),
 	food_loss_kg   NUMERIC(10,2)  NOT NULL CHECK (food_loss_kg >= 0),
-	created_by     INT REFERENCES public.users(id),
+	created_by     INT REFERENCES public.users(id) ON DELETE SET NULL,
 	created_at     TIMESTAMP      NOT NULL DEFAULT NOW(),
 	CHECK (food_loss_kg <= berat_panen)
 );
