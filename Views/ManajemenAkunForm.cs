@@ -101,8 +101,9 @@ namespace FLOSSLOOP.Views
 
         private void dgvAkun_CellClick(object? sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0 && dgvAkun.Rows[e.RowIndex].Tag is User akun)
+            if (e.RowIndex >= 0 && dgvAkun.Rows[e.RowIndex].Tag != null)
             {
+                User akun = (User)dgvAkun.Rows[e.RowIndex].Tag!;
                 PilihAkun(akun);
             }
         }

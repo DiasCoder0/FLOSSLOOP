@@ -144,8 +144,9 @@ namespace FLOSSLOOP.Views
 
         private void dgvAlokasi_CellClick(object? sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0 && dgvAlokasi.Rows[e.RowIndex].Tag is HasilPanen h)
+            if (e.RowIndex >= 0 && dgvAlokasi.Rows[e.RowIndex].Tag != null)
             {
+                HasilPanen h = (HasilPanen)dgvAlokasi.Rows[e.RowIndex].Tag!;
                 PilihBaris(h);
             }
         }

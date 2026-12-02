@@ -52,9 +52,13 @@ namespace FLOSSLOOP.Controllers
             {
                 return _repo.AddEmployee(nama, email, password);
             }
-            catch (PostgresException ex) when (ex.SqlState == "23505")
+            catch (PostgresException ex)
             {
-                throw new ArgumentException("Email sudah terdaftar. Gunakan email lain.");
+                if (ex.SqlState == "23505")
+                {
+                    throw new ArgumentException("Email sudah terdaftar. Gunakan email lain.");
+                }
+                throw;
             }
         }
 
@@ -80,9 +84,13 @@ namespace FLOSSLOOP.Controllers
             {
                 _repo.UpdateAccount(accountId, nama, email, password);
             }
-            catch (PostgresException ex) when (ex.SqlState == "23505")
+            catch (PostgresException ex)
             {
-                throw new ArgumentException("Email sudah digunakan oleh akun lain.");
+                if (ex.SqlState == "23505")
+                {
+                    throw new ArgumentException("Email sudah digunakan oleh akun lain.");
+                }
+                throw;
             }
 
             // Sinkronkan data objek user yang sedang login jika mengubah akun sendiri
@@ -109,9 +117,13 @@ namespace FLOSSLOOP.Controllers
             {
                 _repo.DeleteAccount(accountId);
             }
-            catch (PostgresException ex) when (ex.SqlState == "23503")
+            catch (PostgresException ex)
             {
-                throw new InvalidOperationException("Akun tidak dapat dihapus karena masih terhubung dengan data lain.");
+                if (ex.SqlState == "23503")
+                {
+                    throw new InvalidOperationException("Akun tidak dapat dihapus karena masih terhubung dengan data lain.");
+                }
+                throw;
             }
         }
     }

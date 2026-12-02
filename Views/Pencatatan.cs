@@ -117,10 +117,14 @@ namespace FLOSSLOOP.Views
                 {
                     for (int i = 0; i < dgvPanen.Rows.Count; i++)
                     {
-                        if (dgvPanen.Rows[i].Tag is HasilPanen item && item.Id == idDiubah)
+                        if (dgvPanen.Rows[i].Tag != null)
                         {
-                            targetIndex = i;
-                            break;
+                            HasilPanen item = (HasilPanen)dgvPanen.Rows[i].Tag!;
+                            if (item.Id == idDiubah)
+                            {
+                                targetIndex = i;
+                                break;
+                            }
                         }
                     }
                 }
@@ -186,8 +190,9 @@ namespace FLOSSLOOP.Views
                 return;
             }
 
-            if (dgvPanen.Rows[e.RowIndex].Tag is HasilPanen h)
+            if (dgvPanen.Rows[e.RowIndex].Tag != null)
             {
+                HasilPanen h = (HasilPanen)dgvPanen.Rows[e.RowIndex].Tag!;
                 _selectedId = h.Id;
                 dtpTanggal.Value = h.Tanggal;
                 if (!cmbKomoditas.Items.Contains(h.Komoditas))
