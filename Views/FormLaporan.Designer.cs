@@ -32,15 +32,6 @@ namespace FLOSSLOOP.Views
             DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormLaporan));
             panelBanner = new Panel();
-            panelSidebar = new Panel();
-            panelGaris = new Panel();
-            btnManajemen = new Button();
-            lblLaporan = new Label();
-            btnAlokasi = new Button();
-            btnPencatatan = new Button();
-            lblLogo = new Label();
-            lblUser = new Label();
-            btnKeluar = new Button();
             panelKonten = new Panel();
             dgvRekap = new DataGridView();
             kolNo = new DataGridViewTextBoxColumn();
@@ -80,7 +71,6 @@ namespace FLOSSLOOP.Views
             btnResetFilter = new Button();
             lblSubJudul = new Label();
             lblJudul = new Label();
-            panelSidebar.SuspendLayout();
             panelKonten.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvRekap).BeginInit();
             panelRingkasan.SuspendLayout();
@@ -93,154 +83,6 @@ namespace FLOSSLOOP.Views
             flpFilter.SuspendLayout();
             SuspendLayout();
             // 
-            // panelSidebar
-            // 
-            panelSidebar.BackColor = Color.White;
-            panelSidebar.Controls.Add(panelGaris);
-            panelSidebar.Controls.Add(btnManajemen);
-            panelSidebar.Controls.Add(lblLaporan);
-            panelSidebar.Controls.Add(btnAlokasi);
-            panelSidebar.Controls.Add(btnPencatatan);
-            panelSidebar.Controls.Add(lblLogo);
-            panelSidebar.Controls.Add(lblUser);
-            panelSidebar.Controls.Add(btnKeluar);
-            panelSidebar.Dock = DockStyle.Left;
-            panelSidebar.Location = new Point(0, 0);
-            panelSidebar.Name = "panelSidebar";
-            panelSidebar.Size = new Size(198, 589);
-            panelSidebar.TabIndex = 0;
-            // 
-            // panelGaris
-            // 
-            panelGaris.BackColor = Color.Silver;
-            panelGaris.Dock = DockStyle.Right;
-            panelGaris.Location = new Point(197, 232);
-            panelGaris.Name = "panelGaris";
-            panelGaris.Size = new Size(1, 265);
-            panelGaris.TabIndex = 6;
-            // 
-            // btnManajemen
-            // 
-            btnManajemen.BackColor = Color.White;
-            btnManajemen.Cursor = Cursors.Hand;
-            btnManajemen.Dock = DockStyle.Top;
-            btnManajemen.FlatAppearance.BorderColor = Color.FromArgb(46, 125, 50);
-            btnManajemen.FlatAppearance.BorderSize = 0;
-            btnManajemen.FlatStyle = FlatStyle.Flat;
-            btnManajemen.ForeColor = Color.Black;
-            btnManajemen.Location = new Point(0, 173);
-            btnManajemen.Name = "btnManajemen";
-            btnManajemen.Padding = new Padding(7, 0, 0, 0);
-            btnManajemen.Size = new Size(198, 59);
-            btnManajemen.TabIndex = 3;
-            btnManajemen.Text = "Manajemen Akun";
-            btnManajemen.TextAlign = ContentAlignment.MiddleLeft;
-            btnManajemen.UseVisualStyleBackColor = false;
-            btnManajemen.Click += btnManajemen_Click;
-            btnManajemen.Enter += TombolSidebar_Enter;
-            btnManajemen.Leave += TombolSidebar_Leave;
-            // 
-            // lblLaporan
-            // 
-            lblLaporan.BackColor = Color.FromArgb(232, 245, 233);
-            lblLaporan.Dock = DockStyle.Top;
-            lblLaporan.ForeColor = Color.FromArgb(46, 125, 50);
-            lblLaporan.Location = new Point(0, 114);
-            lblLaporan.Name = "lblLaporan";
-            lblLaporan.Padding = new Padding(11, 0, 0, 0);
-            lblLaporan.Size = new Size(198, 59);
-            lblLaporan.TabIndex = 2;
-            lblLaporan.Text = "Laporan Hasil Panen";
-            lblLaporan.TextAlign = ContentAlignment.MiddleLeft;
-            // 
-            // btnPencatatan
-            // 
-            btnPencatatan.BackColor = Color.White;
-            btnPencatatan.Cursor = Cursors.Hand;
-            btnPencatatan.Dock = DockStyle.Top;
-            btnPencatatan.FlatAppearance.BorderColor = Color.FromArgb(46, 125, 50);
-            btnPencatatan.FlatAppearance.BorderSize = 0;
-            btnPencatatan.FlatStyle = FlatStyle.Flat;
-            btnPencatatan.ForeColor = Color.Black;
-            btnPencatatan.Location = new Point(0, 55);
-            btnPencatatan.Name = "btnPencatatan";
-            btnPencatatan.Padding = new Padding(7, 0, 0, 0);
-            btnPencatatan.Size = new Size(198, 59);
-            btnPencatatan.TabIndex = 0;
-            btnPencatatan.Text = "Pencatatan\nHasil Panen";
-            btnPencatatan.TextAlign = ContentAlignment.MiddleLeft;
-            btnPencatatan.UseVisualStyleBackColor = false;
-            btnPencatatan.Click += btnPencatatan_Click;
-            btnPencatatan.Enter += TombolSidebar_Enter;
-            btnPencatatan.Leave += TombolSidebar_Leave;
-            // 
-            // btnAlokasi
-            // 
-            btnAlokasi.BackColor = Color.White;
-            btnAlokasi.Cursor = Cursors.Hand;
-            btnAlokasi.Dock = DockStyle.Top;
-            btnAlokasi.FlatAppearance.BorderColor = Color.FromArgb(46, 125, 50);
-            btnAlokasi.FlatAppearance.BorderSize = 0;
-            btnAlokasi.FlatStyle = FlatStyle.Flat;
-            btnAlokasi.ForeColor = Color.Black;
-            btnAlokasi.Location = new Point(0, 114);
-            btnAlokasi.Name = "btnAlokasi";
-            btnAlokasi.Padding = new Padding(7, 0, 0, 0);
-            btnAlokasi.Size = new Size(198, 59);
-            btnAlokasi.TabIndex = 7;
-            btnAlokasi.Text = "Alokasi\nFood Loss";
-            btnAlokasi.TextAlign = ContentAlignment.MiddleLeft;
-            btnAlokasi.UseVisualStyleBackColor = false;
-            btnAlokasi.Click += btnAlokasi_Click;
-            btnAlokasi.Enter += TombolSidebar_Enter;
-            btnAlokasi.Leave += TombolSidebar_Leave;
-            // 
-            // lblLogo
-            // 
-            lblLogo.Dock = DockStyle.Top;
-            lblLogo.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
-            lblLogo.ForeColor = Color.FromArgb(46, 125, 50);
-            lblLogo.Location = new Point(0, 0);
-            lblLogo.Name = "lblLogo";
-            lblLogo.Padding = new Padding(11, 0, 0, 0);
-            lblLogo.Size = new Size(198, 55);
-            lblLogo.TabIndex = 5;
-            lblLogo.Text = "FLOSSLOOP";
-            lblLogo.TextAlign = ContentAlignment.MiddleLeft;
-            // 
-            // lblUser
-            // 
-            lblUser.Dock = DockStyle.Bottom;
-            lblUser.Font = new Font("Segoe UI", 9F);
-            lblUser.ForeColor = Color.FromArgb(71, 85, 105);
-            lblUser.Location = new Point(0, 497);
-            lblUser.Name = "lblUser";
-            lblUser.Padding = new Padding(11, 0, 0, 0);
-            lblUser.Size = new Size(198, 48);
-            lblUser.TabIndex = 4;
-            lblUser.Text = "Nama User\n(Role)";
-            lblUser.TextAlign = ContentAlignment.MiddleLeft;
-            // 
-            // btnKeluar
-            // 
-            btnKeluar.BackColor = Color.White;
-            btnKeluar.Cursor = Cursors.Hand;
-            btnKeluar.Dock = DockStyle.Bottom;
-            btnKeluar.FlatAppearance.BorderColor = Color.FromArgb(46, 125, 50);
-            btnKeluar.FlatAppearance.BorderSize = 0;
-            btnKeluar.FlatStyle = FlatStyle.Flat;
-            btnKeluar.Location = new Point(0, 545);
-            btnKeluar.Name = "btnKeluar";
-            btnKeluar.Padding = new Padding(11, 0, 0, 0);
-            btnKeluar.Size = new Size(198, 44);
-            btnKeluar.TabIndex = 1;
-            btnKeluar.Text = "Keluar";
-            btnKeluar.TextAlign = ContentAlignment.MiddleLeft;
-            btnKeluar.UseVisualStyleBackColor = false;
-            btnKeluar.Click += btnKeluar_Click;
-            btnKeluar.Enter += TombolSidebar_Enter;
-            btnKeluar.Leave += TombolSidebar_Leave;
-            // 
             // panelKonten
             // 
             panelKonten.BackColor = Color.FromArgb(240, 240, 240);
@@ -252,7 +94,7 @@ namespace FLOSSLOOP.Views
             panelKonten.Controls.Add(lblJudul);
             panelKonten.Controls.Add(panelBanner);
             panelKonten.Dock = DockStyle.Fill;
-            panelKonten.Location = new Point(198, 0);
+            panelKonten.Location = new Point(0, 0);
             panelKonten.Name = "panelKonten";
             panelKonten.Padding = new Padding(24, 20, 24, 20);
             panelKonten.Size = new Size(756, 589);
@@ -711,15 +553,13 @@ namespace FLOSSLOOP.Views
             AutoScaleDimensions = new SizeF(9F, 23F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(240, 240, 240);
-            ClientSize = new Size(954, 589);
+            ClientSize = new Size(840, 589);
             Controls.Add(panelKonten);
-            Controls.Add(panelSidebar);
             Font = new Font("Segoe UI", 10F);
-            MinimumSize = new Size(810, 515);
+            MinimumSize = new Size(680, 515);
             Name = "FormLaporan";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "FLOSSLOOP - Laporan Hasil Panen";
-            panelSidebar.ResumeLayout(false);
             panelKonten.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dgvRekap).EndInit();
             panelRingkasan.ResumeLayout(false);
@@ -737,15 +577,6 @@ namespace FLOSSLOOP.Views
         #endregion
 
         private System.Windows.Forms.Panel panelBanner;
-        private System.Windows.Forms.Panel panelSidebar;
-        private System.Windows.Forms.Panel panelGaris;
-        private System.Windows.Forms.Label lblLogo;
-        private System.Windows.Forms.Button btnPencatatan;
-        private System.Windows.Forms.Button btnAlokasi;
-        private System.Windows.Forms.Label lblLaporan;
-        private System.Windows.Forms.Button btnManajemen;
-        private System.Windows.Forms.Label lblUser;
-        private System.Windows.Forms.Button btnKeluar;
         private System.Windows.Forms.Panel panelKonten;
         private System.Windows.Forms.Label lblJudul;
         private System.Windows.Forms.Label lblSubJudul;

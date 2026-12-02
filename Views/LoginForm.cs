@@ -40,8 +40,8 @@ namespace FLOSSLOOP.Views
                 {
                     MessageBox.Show($"Selamat datang, {user.Nama} ({user.Role})!", "Login Berhasil", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                    // Pindah ke Pencatatan Hasil Panen di panel utama, bawa data user (untuk pengecekan role)
-                    _formUtama.BukaFormDiPanel(new FormPencatatan(user, _formUtama));
+                    // Pindah ke Pencatatan Hasil Panen dan aktifkan sidebar di FormUtama
+                    _formUtama.MulaiSesi(user);
                 }
                 else
                 {

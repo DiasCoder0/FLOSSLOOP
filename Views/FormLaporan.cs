@@ -29,46 +29,12 @@ namespace FLOSSLOOP.Views
             _user = user;
             _formUtama = formUtama;
             _controller = new LaporanController();
-            lblUser.Text = _user.Nama + Environment.NewLine + "(" + _user.Role + ")";
             this.Load += FormLaporan_Load;
-        }
-
-        private void btnPencatatan_Click(object? sender, EventArgs e)
-        {
-            Kembali();
-        }
-
-        private void btnAlokasi_Click(object? sender, EventArgs e)
-        {
-            _formUtama.BukaFormDiPanel(new FormAlokasiFoodLoss(_user, _formUtama));
-        }
-
-        private void btnManajemen_Click(object? sender, EventArgs e)
-        {
-            _formUtama.BukaFormDiPanel(new FormManajemenAkun(_user, _formUtama));
-        }
-
-        private void btnKeluar_Click(object? sender, EventArgs e)
-        {
-            _formUtama.BukaFormDiPanel(new LoginForm(_formUtama));
-        }
-
-        /// <summary>Garis hijau saat tombol sidebar mendapat fokus, supaya terlihat saat pakai keyboard.</summary>
-        private void TombolSidebar_Enter(object? sender, EventArgs e)
-        {
-            Button tombol = (Button)sender!;
-            tombol.FlatAppearance.BorderSize = 2;
-        }
-
-        private void TombolSidebar_Leave(object? sender, EventArgs e)
-        {
-            Button tombol = (Button)sender!;
-            tombol.FlatAppearance.BorderSize = 0;
         }
 
         private void Kembali()
         {
-            _formUtama.BukaFormDiPanel(new FormPencatatan(_user, _formUtama));
+            _formUtama.BukaPencatatan();
         }
 
         private void FormLaporan_Load(object? sender, EventArgs e)

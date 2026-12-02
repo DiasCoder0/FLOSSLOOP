@@ -45,22 +45,8 @@ namespace FLOSSLOOP.Views
 
         private void TerapkanHakAkses()
         {
-            PerbaruiLabelUser();
-
-            if (_user.CanAccess("View_Laporan"))
-            {
-                btnLaporan.Text = "Laporan Hasil Panen";
-                btnLaporan.ForeColor = Color.Black;
-            }
-            else
-            {
-                btnLaporan.Text = "Laporan Hasil Panen\n(terkunci)";
-                btnLaporan.ForeColor = Color.FromArgb(71, 85, 105);
-            }
-
             if (_bisaKelolaSemua)
             {
-                lblManajemen.Text = "Manajemen Akun";
                 lblJudul.Text = "Manajemen Akun Pengguna";
                 lblSubJudul.Text = "Kelola akun Pemilik dan Pegawai yang dapat mengakses aplikasi FLOSSLOOP";
                 grpEditor.Text = "Detail & Kelola Akun";
@@ -70,7 +56,6 @@ namespace FLOSSLOOP.Views
             }
             else
             {
-                lblManajemen.Text = "Profil Akun Saya";
                 lblJudul.Text = "Profil Akun Saya";
                 lblSubJudul.Text = "Perbarui nama, alamat email, atau password akun Anda";
                 grpEditor.Text = "Ubah Profil Saya";
@@ -78,52 +63,6 @@ namespace FLOSSLOOP.Views
                 btnTambahPegawai.Visible = false;
                 btnHapus.Visible = false;
             }
-        }
-
-        private void PerbaruiLabelUser()
-        {
-            lblUser.Text = _user.Nama + Environment.NewLine + "(" + _user.Role + ")";
-        }
-
-        // =====================================================
-        //  NAVIGASI SIDEBAR
-        // =====================================================
-        private void btnPencatatan_Click(object? sender, EventArgs e)
-        {
-            _formUtama.BukaFormDiPanel(new FormPencatatan(_user, _formUtama));
-        }
-
-        private void btnAlokasi_Click(object? sender, EventArgs e)
-        {
-            _formUtama.BukaFormDiPanel(new FormAlokasiFoodLoss(_user, _formUtama));
-        }
-
-        private void btnLaporan_Click(object? sender, EventArgs e)
-        {
-            if (!_user.CanAccess("View_Laporan"))
-            {
-                MessageBox.Show("Menu ini terkunci untuk role " + _user.Role + ".", "Informasi",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-                return;
-            }
-            _formUtama.BukaFormDiPanel(new FormLaporan(_user, _formUtama));
-        }
-
-        private void btnKeluar_Click(object? sender, EventArgs e)
-        {
-            _formUtama.BukaFormDiPanel(new LoginForm(_formUtama));
-        }
-
-        private void TombolSidebar_Enter(object? sender, EventArgs e)
-        {
-            Button tombol = (Button)sender!;
-            tombol.FlatAppearance.BorderSize = 2;
-        }
-
-        private void TombolSidebar_Leave(object? sender, EventArgs e)
-        {
-            Button tombol = (Button)sender!;
-            tombol.FlatAppearance.BorderSize = 0;
         }
 
         // =====================================================
@@ -254,7 +193,7 @@ namespace FLOSSLOOP.Views
                 else
                 {
                     _controller.UbahAkun(_user, _selectedAccountId, txtNama.Text, txtEmail.Text, txtPassword.Text);
-                    PerbaruiLabelUser();
+                    _formUtama.PerbaruiInfoUser();
                     MessageBox.Show("Akun berhasil diperbarui.", "Berhasil",
                         MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }

@@ -46,23 +46,6 @@ namespace FLOSSLOOP.Views
 
         private void TerapkanHakAkses()
         {
-            lblUser.Text = _user.Nama + Environment.NewLine + "(" + _user.Role + ")";
-
-            if (_user.CanAccess("View_Laporan"))
-            {
-                btnLaporan.Text = "Laporan Hasil Panen";
-                btnLaporan.ForeColor = Color.Black;
-            }
-            else
-            {
-                btnLaporan.Text = "Laporan Hasil Panen\n(terkunci)";
-                btnLaporan.ForeColor = Color.FromArgb(71, 85, 105);
-            }
-
-            btnManajemen.Text = _user.CanAccess("CRUD_User")
-                ? "Manajemen Akun"
-                : "Profil Akun Saya";
-
             if (_bisaEdit)
             {
                 grpAlokasi.Text = "Kalkulasi Alokasi Food Loss";
@@ -74,47 +57,6 @@ namespace FLOSSLOOP.Views
             txtPersenPakan.ReadOnly = true;
             btnSimpanAlokasi.Enabled = false;
             btnResetAlokasi.Enabled = false;
-        }
-
-        // =====================================================
-        //  NAVIGASI SIDEBAR
-        // =====================================================
-        private void btnPencatatan_Click(object? sender, EventArgs e)
-        {
-            _formUtama.BukaFormDiPanel(new FormPencatatan(_user, _formUtama));
-        }
-
-        private void btnLaporan_Click(object? sender, EventArgs e)
-        {
-            if (!_user.CanAccess("View_Laporan"))
-            {
-                MessageBox.Show("Menu ini terkunci untuk role " + _user.Role + ".", "Informasi",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-                return;
-            }
-            _formUtama.BukaFormDiPanel(new FormLaporan(_user, _formUtama));
-        }
-
-        private void btnManajemen_Click(object? sender, EventArgs e)
-        {
-            _formUtama.BukaFormDiPanel(new FormManajemenAkun(_user, _formUtama));
-        }
-
-        private void btnKeluar_Click(object? sender, EventArgs e)
-        {
-            _formUtama.BukaFormDiPanel(new LoginForm(_formUtama));
-        }
-
-        private void TombolSidebar_Enter(object? sender, EventArgs e)
-        {
-            Button tombol = (Button)sender!;
-            tombol.FlatAppearance.BorderSize = 2;
-        }
-
-        private void TombolSidebar_Leave(object? sender, EventArgs e)
-        {
-            Button tombol = (Button)sender!;
-            tombol.FlatAppearance.BorderSize = 0;
         }
 
         // =====================================================
