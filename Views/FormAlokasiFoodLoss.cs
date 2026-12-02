@@ -38,6 +38,7 @@ namespace FLOSSLOOP.Views
             btnResetAlokasi.ForeColor = Color.FromArgb(51, 65, 85);
             UiHelper.TerapkanPill(btnSimpanAlokasi, Color.FromArgb(46, 125, 50));
             UiHelper.TerapkanPill(btnResetAlokasi, Color.FromArgb(148, 163, 184));
+            UiHelper.TerapkanPill(btnSaran, Color.FromArgb(30, 64, 175));
             UiHelper.TerapkanGayaTabelFlat(dgvAlokasi);
 
             TerapkanHakAkses();
@@ -63,6 +64,7 @@ namespace FLOSSLOOP.Views
             txtPersenPakan.ReadOnly = true;
             btnSimpanAlokasi.Enabled = false;
             btnResetAlokasi.Enabled = false;
+            btnSaran.Enabled = false;
         }
 
         // =====================================================
@@ -161,9 +163,25 @@ namespace FLOSSLOOP.Views
         {
             _selectedPanen = h;
             lblInfoPanen.Text = $"{h.Komoditas} - {h.Lokasi} ({h.Tanggal:dd/MM/yyyy}) | Food Loss: {Fmt(h.FoodLossKg)} kg";
+            var saran = RekomendasiEngine.SaranAlokasi(h);
+            lblSaranAlokasi.Text = $"Saran Rule-Based: {saran.Alasan}";
             txtPersenKompos.Text = h.PersenKompos.ToString("F1", CultureInfo.InvariantCulture);
             txtPersenPakan.Text = h.PersenPakan.ToString("F1", CultureInfo.InvariantCulture);
             PerbaruiPreview();
+        }
+
+        private void btnSaran_Click(object? sender, EventArgs e)
+        {
+            if (_selectedPanen == null)
+            {
+                MessageBox.Show("Pilih data hasil panen pada tabel terlebih dahulu.", "Informasi",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            var saran = RekomendasiEngine.SaranAlokasi(_selectedPanen);
+            txtPersenKompos.Text = saran.PersenKompos.ToString("F1", CultureInfo.InvariantCulture);
+            txtPersenPakan.Text = saran.PersenPakan.ToString("F1", CultureInfo.InvariantCulture);
         }
 
         private void InputPersen_TextChanged(object? sender, EventArgs e)

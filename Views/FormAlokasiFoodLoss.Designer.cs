@@ -61,6 +61,8 @@ namespace FLOSSLOOP.Views
             this.flpAksi = new System.Windows.Forms.FlowLayoutPanel();
             this.btnSimpanAlokasi = new System.Windows.Forms.Button();
             this.btnResetAlokasi = new System.Windows.Forms.Button();
+            this.btnSaran = new System.Windows.Forms.Button();
+            this.lblSaranAlokasi = new System.Windows.Forms.Label();
 
             this.lblDaftar = new System.Windows.Forms.Label();
             this.dgvAlokasi = new System.Windows.Forms.DataGridView();
@@ -246,12 +248,13 @@ namespace FLOSSLOOP.Views
             //
             this.grpAlokasi.BackColor = System.Drawing.Color.White;
             this.grpAlokasi.Controls.Add(this.tblInput);
+            this.grpAlokasi.Controls.Add(this.lblSaranAlokasi);
             this.grpAlokasi.Controls.Add(this.lblInfoPanen);
             this.grpAlokasi.Dock = System.Windows.Forms.DockStyle.Top;
             this.grpAlokasi.Location = new System.Drawing.Point(24, 240);
             this.grpAlokasi.Name = "grpAlokasi";
             this.grpAlokasi.Padding = new System.Windows.Forms.Padding(12, 8, 12, 10);
-            this.grpAlokasi.Size = new System.Drawing.Size(792, 224);
+            this.grpAlokasi.Size = new System.Drawing.Size(792, 248);
             this.grpAlokasi.TabIndex = 4;
             this.grpAlokasi.TabStop = false;
             this.grpAlokasi.Text = "Kalkulasi Alokasi Food Loss";
@@ -263,9 +266,20 @@ namespace FLOSSLOOP.Views
             this.lblInfoPanen.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.lblInfoPanen.ForeColor = System.Drawing.Color.FromArgb(46, 125, 50);
             this.lblInfoPanen.Name = "lblInfoPanen";
-            this.lblInfoPanen.Size = new System.Drawing.Size(768, 26);
+            this.lblInfoPanen.Size = new System.Drawing.Size(768, 24);
             this.lblInfoPanen.Text = "Pilih salah satu baris data panen di bawah untuk menghitung alokasi.";
             this.lblInfoPanen.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+
+            //
+            // lblSaranAlokasi
+            //
+            this.lblSaranAlokasi.Dock = System.Windows.Forms.DockStyle.Top;
+            this.lblSaranAlokasi.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Italic);
+            this.lblSaranAlokasi.ForeColor = System.Drawing.Color.FromArgb(30, 64, 175);
+            this.lblSaranAlokasi.Name = "lblSaranAlokasi";
+            this.lblSaranAlokasi.Size = new System.Drawing.Size(768, 24);
+            this.lblSaranAlokasi.Text = "Saran Rule-Based akan muncul sesuai komoditas dan penyebab food loss.";
+            this.lblSaranAlokasi.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
 
             //
             // tblInput
@@ -437,6 +451,7 @@ namespace FLOSSLOOP.Views
             //
             this.flpAksi.Controls.Add(this.btnSimpanAlokasi);
             this.flpAksi.Controls.Add(this.btnResetAlokasi);
+            this.flpAksi.Controls.Add(this.btnSaran);
             this.flpAksi.Dock = System.Windows.Forms.DockStyle.Fill;
             this.flpAksi.Name = "flpAksi";
             this.flpAksi.Padding = new System.Windows.Forms.Padding(0, 6, 0, 0);
@@ -466,13 +481,30 @@ namespace FLOSSLOOP.Views
             this.btnResetAlokasi.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnResetAlokasi.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnResetAlokasi.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.btnResetAlokasi.Margin = new System.Windows.Forms.Padding(0);
+            this.btnResetAlokasi.Margin = new System.Windows.Forms.Padding(0, 0, 8, 0);
             this.btnResetAlokasi.Name = "btnResetAlokasi";
             this.btnResetAlokasi.Size = new System.Drawing.Size(120, 36);
             this.btnResetAlokasi.TabIndex = 1;
             this.btnResetAlokasi.Text = "Reset ke 0%";
             this.btnResetAlokasi.UseVisualStyleBackColor = false;
             this.btnResetAlokasi.Click += new System.EventHandler(this.btnResetAlokasi_Click);
+
+            //
+            // btnSaran
+            //
+            this.btnSaran.BackColor = System.Drawing.Color.FromArgb(239, 246, 255);
+            this.btnSaran.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnSaran.FlatAppearance.BorderSize = 0;
+            this.btnSaran.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSaran.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btnSaran.ForeColor = System.Drawing.Color.FromArgb(30, 64, 175);
+            this.btnSaran.Margin = new System.Windows.Forms.Padding(0);
+            this.btnSaran.Name = "btnSaran";
+            this.btnSaran.Size = new System.Drawing.Size(145, 36);
+            this.btnSaran.TabIndex = 2;
+            this.btnSaran.Text = "Terapkan Saran";
+            this.btnSaran.UseVisualStyleBackColor = false;
+            this.btnSaran.Click += new System.EventHandler(this.btnSaran_Click);
 
             //
             // lblDaftar
@@ -637,6 +669,7 @@ namespace FLOSSLOOP.Views
         private System.Windows.Forms.Label lblTotalPakan;
         private System.Windows.Forms.GroupBox grpAlokasi;
         private System.Windows.Forms.Label lblInfoPanen;
+        private System.Windows.Forms.Label lblSaranAlokasi;
         private System.Windows.Forms.TableLayoutPanel tblInput;
         private System.Windows.Forms.Panel fieldPersenKompos;
         private System.Windows.Forms.Label lblPersenKompos;
@@ -659,6 +692,7 @@ namespace FLOSSLOOP.Views
         private System.Windows.Forms.FlowLayoutPanel flpAksi;
         private System.Windows.Forms.Button btnSimpanAlokasi;
         private System.Windows.Forms.Button btnResetAlokasi;
+        private System.Windows.Forms.Button btnSaran;
         private System.Windows.Forms.Label lblDaftar;
         private System.Windows.Forms.DataGridView dgvAlokasi;
         private System.Windows.Forms.DataGridViewTextBoxColumn kolNo;
