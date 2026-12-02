@@ -29,7 +29,6 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(LoginForm));
-            this.tblSplit = new System.Windows.Forms.TableLayoutPanel();
             this.panelKiri = new System.Windows.Forms.Panel();
             this.lblWelcome = new System.Windows.Forms.Label();
             this.panelKanan = new System.Windows.Forms.Panel();
@@ -45,42 +44,23 @@
             this.btnLogin = new System.Windows.Forms.Button();
             this.lblFooter = new System.Windows.Forms.Label();
 
-            this.tblSplit.SuspendLayout();
             this.panelKiri.SuspendLayout();
             this.panelKanan.SuspendLayout();
             this.panelCard.SuspendLayout();
             this.SuspendLayout();
 
             //
-            // tblSplit
-            //
-            this.tblSplit.ColumnCount = 2;
-            this.tblSplit.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tblSplit.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tblSplit.Controls.Add(this.panelKanan, 0, 0);
-            this.tblSplit.Controls.Add(this.panelKiri, 1, 0);
-            this.tblSplit.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tblSplit.Location = new System.Drawing.Point(0, 0);
-            this.tblSplit.Margin = new System.Windows.Forms.Padding(0);
-            this.tblSplit.Name = "tblSplit";
-            this.tblSplit.Padding = new System.Windows.Forms.Padding(0);
-            this.tblSplit.RowCount = 1;
-            this.tblSplit.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tblSplit.Size = new System.Drawing.Size(1060, 640);
-            this.tblSplit.TabIndex = 0;
-
-            //
-            // panelKiri
+            // panelKiri (background penuh 100% di layer belakang)
             //
             this.panelKiri.BackColor = System.Drawing.Color.FromArgb(199, 217, 169);
             this.panelKiri.BackgroundImage = (System.Drawing.Image)resources.GetObject("panelKiri.BackgroundImage");
             this.panelKiri.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.panelKiri.Controls.Add(this.lblWelcome);
             this.panelKiri.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelKiri.Location = new System.Drawing.Point(530, 0);
+            this.panelKiri.Location = new System.Drawing.Point(0, 0);
             this.panelKiri.Margin = new System.Windows.Forms.Padding(0);
             this.panelKiri.Name = "panelKiri";
-            this.panelKiri.Size = new System.Drawing.Size(530, 640);
+            this.panelKiri.Size = new System.Drawing.Size(1060, 640);
             this.panelKiri.TabIndex = 1;
 
             //
@@ -90,19 +70,19 @@
             this.lblWelcome.BackColor = System.Drawing.Color.Transparent;
             this.lblWelcome.Font = new System.Drawing.Font("Georgia", 24F, System.Drawing.FontStyle.Regular);
             this.lblWelcome.ForeColor = System.Drawing.Color.FromArgb(42, 74, 34);
-            this.lblWelcome.Location = new System.Drawing.Point(130, 125);
+            this.lblWelcome.Location = new System.Drawing.Point(660, 125);
             this.lblWelcome.Name = "lblWelcome";
             this.lblWelcome.Size = new System.Drawing.Size(270, 38);
             this.lblWelcome.TabIndex = 0;
             this.lblWelcome.Text = "W E L C O M E";
 
             //
-            // panelKanan
+            // panelKanan (panel login putih 50% kiri di layer depan)
             //
+            this.panelKanan.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left)));
             this.panelKanan.BackColor = System.Drawing.Color.White;
             this.panelKanan.Controls.Add(this.panelCard);
             this.panelKanan.Controls.Add(this.lblFooter);
-            this.panelKanan.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelKanan.Location = new System.Drawing.Point(0, 0);
             this.panelKanan.Margin = new System.Windows.Forms.Padding(0);
             this.panelKanan.Name = "panelKanan";
@@ -255,14 +235,14 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
             this.ClientSize = new System.Drawing.Size(1060, 640);
-            this.Controls.Add(this.tblSplit);
+            this.Controls.Add(this.panelKanan);
+            this.Controls.Add(this.panelKiri);
             this.DoubleBuffered = true;
             this.Name = "LoginForm";
             this.Text = "FLOSSLOOP - Login";
             this.Load += new System.EventHandler(this.LoginForm_Load);
             this.Resize += new System.EventHandler(this.LoginForm_Resize);
 
-            this.tblSplit.ResumeLayout(false);
             this.panelKiri.ResumeLayout(false);
             this.panelKiri.PerformLayout();
             this.panelKanan.ResumeLayout(false);
@@ -273,7 +253,6 @@
 
         #endregion
 
-        private System.Windows.Forms.TableLayoutPanel tblSplit;
         private System.Windows.Forms.Panel panelKiri;
         private System.Windows.Forms.Label lblWelcome;
         private System.Windows.Forms.Panel panelKanan;

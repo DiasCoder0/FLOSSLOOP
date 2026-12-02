@@ -96,16 +96,22 @@ namespace FLOSSLOOP.Views
 
         private void PusatkanKartu()
         {
+            panelKanan.Width = Math.Max(380, ClientSize.Width / 2);
+            panelKanan.Height = ClientSize.Height;
+            panelKanan.BringToFront();
+
             panelCard.Left = Math.Max(0, (panelKanan.ClientSize.Width - panelCard.Width) / 2);
             panelCard.Top = Math.Max(0, (panelKanan.ClientSize.Height - panelCard.Height) / 2);
 
-            lblWelcome.Left = Math.Max(0, (panelKiri.ClientSize.Width - lblWelcome.Width) / 2);
-            lblWelcome.Top = Math.Max(20, (int)(panelKiri.ClientSize.Height * 0.20));
+            int mulaiKanan = panelKanan.Width;
+            int lebarKanan = Math.Max(0, ClientSize.Width - mulaiKanan);
+            lblWelcome.Left = mulaiKanan + Math.Max(0, (lebarKanan - lblWelcome.Width) / 2);
+            lblWelcome.Top = Math.Max(20, (int)(ClientSize.Height * 0.20));
 
             panelKiri.Invalidate();
         }
 
-        /// <summary>Gambar ilustrasi di panelKiri secara proporsional penuh dan ter-crop di sisi kanan.</summary>
+        /// <summary>Gambar ilustrasi memenuhi 100% panelKiri secara proporsional; setengah kiri tertutup panel login.</summary>
         private void panelKiri_Paint(object? sender, PaintEventArgs e)
         {
             Image? img = panelKiri.BackgroundImage;
@@ -117,7 +123,7 @@ namespace FLOSSLOOP.Views
 
             int drawW = (int)Math.Ceiling(img.Width * scale);
             int drawH = (int)Math.Ceiling(img.Height * scale);
-            int drawX = panelKiri.Width - drawW;
+            int drawX = (panelKiri.Width - drawW) / 2;
             int drawY = (panelKiri.Height - drawH) / 2;
 
             e.Graphics.InterpolationMode = InterpolationMode.HighQualityBicubic;
