@@ -48,6 +48,7 @@ namespace FLOSSLOOP.Views
             this.txtBeratDistribusi = new System.Windows.Forms.TextBox();
             this.panelTombol = new System.Windows.Forms.FlowLayoutPanel();
             this.btnSimpan = new System.Windows.Forms.Button();
+            this.btnHapus = new System.Windows.Forms.Button();
             this.btnReset = new System.Windows.Forms.Button();
             this.lblData = new System.Windows.Forms.Label();
             this.dgvPanen = new System.Windows.Forms.DataGridView();
@@ -469,6 +470,7 @@ namespace FLOSSLOOP.Views
             // panelTombol
             // 
             this.panelTombol.Controls.Add(this.btnSimpan);
+            this.panelTombol.Controls.Add(this.btnHapus);
             this.panelTombol.Controls.Add(this.btnReset);
             this.panelTombol.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelTombol.Location = new System.Drawing.Point(389, 69);
@@ -480,10 +482,12 @@ namespace FLOSSLOOP.Views
             // btnSimpan
             // 
             this.btnSimpan.BackColor = System.Drawing.Color.FromArgb(46, 125, 50);
+            this.btnSimpan.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnSimpan.FlatAppearance.BorderSize = 0;
             this.btnSimpan.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSimpan.ForeColor = System.Drawing.Color.White;
             this.btnSimpan.Location = new System.Drawing.Point(0, 18);
+            this.btnSimpan.Margin = new System.Windows.Forms.Padding(0, 0, 8, 0);
             this.btnSimpan.Name = "btnSimpan";
             this.btnSimpan.Click += new System.EventHandler(this.btnSimpan_Click);
             this.btnSimpan.Size = new System.Drawing.Size(100, 36);
@@ -491,15 +495,33 @@ namespace FLOSSLOOP.Views
             this.btnSimpan.Text = "Simpan";
             this.btnSimpan.UseVisualStyleBackColor = false;
             // 
+            // btnHapus
+            // 
+            this.btnHapus.BackColor = System.Drawing.Color.FromArgb(254, 226, 226);
+            this.btnHapus.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnHapus.Enabled = false;
+            this.btnHapus.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(185, 28, 28);
+            this.btnHapus.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnHapus.ForeColor = System.Drawing.Color.FromArgb(185, 28, 28);
+            this.btnHapus.Location = new System.Drawing.Point(108, 18);
+            this.btnHapus.Margin = new System.Windows.Forms.Padding(0, 0, 8, 0);
+            this.btnHapus.Name = "btnHapus";
+            this.btnHapus.Size = new System.Drawing.Size(95, 36);
+            this.btnHapus.TabIndex = 1;
+            this.btnHapus.Text = "Hapus";
+            this.btnHapus.UseVisualStyleBackColor = false;
+            this.btnHapus.Click += new System.EventHandler(this.btnHapus_Click);
+            // 
             // btnReset
             // 
             this.btnReset.BackColor = System.Drawing.Color.Gainsboro;
+            this.btnReset.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnReset.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnReset.Location = new System.Drawing.Point(100, 18);
+            this.btnReset.Location = new System.Drawing.Point(211, 18);
             this.btnReset.Name = "btnReset";
             this.btnReset.Click += new System.EventHandler(this.btnReset_Click);
             this.btnReset.Size = new System.Drawing.Size(100, 36);
-            this.btnReset.TabIndex = 1;
+            this.btnReset.TabIndex = 2;
             this.btnReset.Text = "Reset";
             this.btnReset.UseVisualStyleBackColor = false;
             // 
@@ -550,6 +572,7 @@ namespace FLOSSLOOP.Views
             this.dgvPanen.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvPanen.Size = new System.Drawing.Size(792, 346);
             this.dgvPanen.TabIndex = 3;
+            this.dgvPanen.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvPanen_CellClick);
             // 
             // kolNo
             // 
@@ -656,6 +679,7 @@ namespace FLOSSLOOP.Views
         private System.Windows.Forms.TextBox txtBeratDistribusi;
         private System.Windows.Forms.FlowLayoutPanel panelTombol;
         private System.Windows.Forms.Button btnSimpan;
+        private System.Windows.Forms.Button btnHapus;
         private System.Windows.Forms.Button btnReset;
         private System.Windows.Forms.Label lblData;
         private System.Windows.Forms.DataGridView dgvPanen;

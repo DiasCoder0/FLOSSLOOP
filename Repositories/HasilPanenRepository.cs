@@ -77,6 +77,47 @@ namespace FLOSSLOOP.Repositories
             cmd.ExecuteNonQuery();
         }
 
+        public void Update(HasilPanen h)
+        {
+            using var conn = _db.CreateConnection();
+            conn.Open();
+
+            const string query = @"UPDATE hasil_panen
+                                   SET tanggal = @tgl,
+                                       komoditas = @kom,
+                                       lokasi = @lok,
+                                       berat_panen = @panen,
+                                       food_loss_kg = @loss
+                                   WHERE id = @id";
+            using var cmd = new NpgsqlCommand(query, conn);
+            cmd.Parameters.AddWithValue("tgl", NpgsqlDbType.Date, h.Tanggal.Date);
+            cmd.Parameters.AddWithValue("kom", h.Komoditas);
+            cmd.Parameters.AddWithValue("lok", h.Lokasi);
+            cmd.Parameters.AddWithValue("panen", h.BeratPanen);
+            cmd.Parameters.AddWithValue("loss", h.FoodLossKg);
+            cmd.Parameters.AddWithValue("id", h.Id);
+
+            if (cmd.ExecuteNonQuery() == 0)
+            {
+                throw new InvalidOperationException("Data hasil panen tidak ditemukan.");
+            }
+        }
+
+        public void Delete(int id)
+        {
+            using var conn = _db.CreateConnection();
+            conn.Open();
+
+            const string query = "DELETE FROM hasil_panen WHERE id = @id";
+            using var cmd = new NpgsqlCommand(query, conn);
+            cmd.Parameters.AddWithValue("id", id);
+
+            if (cmd.ExecuteNonQuery() == 0)
+            {
+                throw new InvalidOperationException("Data hasil panen tidak ditemukan.");
+            }
+        }
+
         /// <summary>
         /// Rekap seluruh hasil panen (tanpa filter).
         /// Ini overloading: memanggil versi berfilter dengan rentang tanggap lebar.

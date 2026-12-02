@@ -43,6 +43,37 @@ namespace FLOSSLOOP.Controllers
             if (!user.CanAccess("CRUD_Panen"))
                 throw new UnauthorizedAccessException("Role " + user.Role + " tidak diizinkan menyimpan data panen.");
 
+            HasilPanen h = BuatDanValidasi(tanggal, komoditas, lokasi, beratPanenTeks, foodLossTeks);
+            h.CreatedBy = user.Id;
+            _repo.Insert(h);
+        }
+
+        public void Ubah(User user, int id, DateTime tanggal, string komoditas, string lokasi,
+            string beratPanenTeks, string foodLossTeks)
+        {
+            if (!user.CanAccess("CRUD_Panen"))
+                throw new UnauthorizedAccessException("Role " + user.Role + " tidak diizinkan mengubah data panen.");
+            if (id <= 0)
+                throw new ArgumentException("Pilih data hasil panen yang ingin diubah terlebih dahulu.");
+
+            HasilPanen h = BuatDanValidasi(tanggal, komoditas, lokasi, beratPanenTeks, foodLossTeks);
+            h.Id = id;
+            _repo.Update(h);
+        }
+
+        public void Hapus(User user, int id)
+        {
+            if (!user.CanAccess("CRUD_Panen"))
+                throw new UnauthorizedAccessException("Role " + user.Role + " tidak diizinkan menghapus data panen.");
+            if (id <= 0)
+                throw new ArgumentException("Pilih data hasil panen yang ingin dihapus terlebih dahulu.");
+
+            _repo.Delete(id);
+        }
+
+        private static HasilPanen BuatDanValidasi(DateTime tanggal, string komoditas, string lokasi,
+            string beratPanenTeks, string foodLossTeks)
+        {
             decimal beratPanen;
             if (!UbahKeAngka(beratPanenTeks, out beratPanen))
                 throw new ArgumentException("Berat panen harus berupa angka.");
@@ -63,8 +94,7 @@ namespace FLOSSLOOP.Controllers
             if (h.FoodLossKg > h.BeratPanen)
                 throw new ArgumentException("Food loss tidak boleh melebihi berat panen.");
 
-            h.CreatedBy = user.Id;
-            _repo.Insert(h);
+            return h;
         }
 
         /// <summary>Menerima "60", "60.5" maupun "60,5".</summary>

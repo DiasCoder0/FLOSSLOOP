@@ -14,6 +14,7 @@ namespace FLOSSLOOP.Views
         private readonly FormUtama _formUtama = null!;
         private readonly HasilPanenController _controller = null!;
         private readonly bool _bisaEdit;
+        private int _selectedId = 0;
 
         // Constructor untuk WinForms Designer (mode [Design] butuh tanpa parameter).
         public FormPencatatan()
@@ -63,6 +64,7 @@ namespace FLOSSLOOP.Views
             if (_bisaEdit)
             {
                 grpInput.Text = "Input Hasil Panen";
+                btnHapus.Enabled = false;
                 return;
             }
 
@@ -73,6 +75,7 @@ namespace FLOSSLOOP.Views
             txtBeratPanen.ReadOnly = true;
             txtFoodLossKg.ReadOnly = true;
             btnSimpan.Enabled = false;
+            btnHapus.Enabled = false;
             btnReset.Enabled = false;
         }
 
@@ -120,11 +123,22 @@ namespace FLOSSLOOP.Views
 
         private void btnSimpan_Click(object? sender, EventArgs e)
         {
+            bool modeEdit = _selectedId > 0;
+            int idDiubah = _selectedId;
+
             try
             {
-                // validasi bisnis + insert ke PostgreSQL ada di Controller
-                _controller.Simpan(_user, dtpTanggal.Value, cmbKomoditas.Text, txtLokasi.Text,
-                    txtBeratPanen.Text, txtFoodLossKg.Text);
+                // validasi bisnis + simpan/ubah ke PostgreSQL ada di Controller
+                if (modeEdit)
+                {
+                    _controller.Ubah(_user, idDiubah, dtpTanggal.Value, cmbKomoditas.Text, txtLokasi.Text,
+                        txtBeratPanen.Text, txtFoodLossKg.Text);
+                }
+                else
+                {
+                    _controller.Simpan(_user, dtpTanggal.Value, cmbKomoditas.Text, txtLokasi.Text,
+                        txtBeratPanen.Text, txtFoodLossKg.Text);
+                }
             }
             catch (ArgumentException ex)
             {
@@ -144,21 +158,104 @@ namespace FLOSSLOOP.Views
             }
 
             MuatData();
+            ResetForm();
 
-            // Pilih baris terbaru
+            // Sorot baris yang baru ditambah atau diubah
             if (dgvPanen.Rows.Count > 0)
             {
-                int terakhir = dgvPanen.Rows.Count - 1;
-                dgvPanen.Rows[terakhir].Selected = true;
-                dgvPanen.FirstDisplayedScrollingRowIndex = terakhir;
+                int targetIndex = dgvPanen.Rows.Count - 1;
+                if (modeEdit)
+                {
+                    for (int i = 0; i < dgvPanen.Rows.Count; i++)
+                    {
+                        if (dgvPanen.Rows[i].Tag is HasilPanen item && item.Id == idDiubah)
+                        {
+                            targetIndex = i;
+                            break;
+                        }
+                    }
+                }
+                dgvPanen.Rows[targetIndex].Selected = true;
+                dgvPanen.FirstDisplayedScrollingRowIndex = targetIndex;
+            }
+        }
+
+        private void btnHapus_Click(object? sender, EventArgs e)
+        {
+            if (_selectedId <= 0)
+            {
+                MessageBox.Show("Pilih data hasil panen yang ingin dihapus terlebih dahulu.", "Informasi",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
             }
 
+            DialogResult konfirmasi = MessageBox.Show(
+                $"Yakin ingin menghapus data panen '{cmbKomoditas.Text}' tanggal {dtpTanggal.Value:dd/MM/yyyy}?",
+                "Konfirmasi Hapus",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+
+            if (konfirmasi != DialogResult.Yes)
+            {
+                return;
+            }
+
+            try
+            {
+                _controller.Hapus(_user, _selectedId);
+            }
+            catch (ArgumentException ex)
+            {
+                MessageBox.Show(ex.Message, "Validasi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                MessageBox.Show(ex.Message, "Akses ditolak", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Gagal menghapus dari database: {ex.Message}", "Error Database",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            MuatData();
             ResetForm();
         }
 
         private void btnReset_Click(object? sender, EventArgs e)
         {
             ResetForm();
+        }
+
+        private void dgvPanen_CellClick(object? sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0 || !_bisaEdit)
+            {
+                return;
+            }
+
+            if (dgvPanen.Rows[e.RowIndex].Tag is HasilPanen h)
+            {
+                _selectedId = h.Id;
+                dtpTanggal.Value = h.Tanggal;
+                if (!cmbKomoditas.Items.Contains(h.Komoditas))
+                {
+                    cmbKomoditas.Items.Add(h.Komoditas);
+                }
+                cmbKomoditas.SelectedItem = h.Komoditas;
+                txtLokasi.Text = h.Lokasi;
+                txtBeratPanen.Text = Fmt(h.BeratPanen);
+                txtFoodLossKg.Text = Fmt(h.FoodLossKg);
+                txtBeratDistribusi.Text = Fmt(h.BeratDistribusi);
+
+                grpInput.Text = "Edit Hasil Panen (ID #" + h.Id + ")";
+                btnSimpan.Text = "Update";
+                btnReset.Text = "Batal";
+                btnHapus.Enabled = true;
+            }
         }
 
         // =====================================================
@@ -176,7 +273,7 @@ namespace FLOSSLOOP.Views
                 int no = 1;
                 foreach (HasilPanen h in data)
                 {
-                    dgvPanen.Rows.Add(
+                    int idx = dgvPanen.Rows.Add(
                         no++,
                         h.Tanggal.ToString("dd/MM/yyyy"),
                         h.Komoditas,
@@ -184,6 +281,7 @@ namespace FLOSSLOOP.Views
                         Fmt(h.BeratPanen),
                         Fmt(h.BeratDistribusi),
                         Fmt(h.FoodLossKg));
+                    dgvPanen.Rows[idx].Tag = h;
                 }
                 dgvPanen.ClearSelection();
             }
@@ -200,12 +298,22 @@ namespace FLOSSLOOP.Views
 
         private void ResetForm()
         {
+            _selectedId = 0;
+            if (_bisaEdit)
+            {
+                grpInput.Text = "Input Hasil Panen";
+            }
+            btnSimpan.Text = "Simpan";
+            btnReset.Text = "Reset";
+            btnHapus.Enabled = false;
+
             dtpTanggal.Value = DateTime.Today;
             cmbKomoditas.SelectedIndex = 0;
             txtLokasi.Clear();
             txtBeratPanen.Clear();
             txtFoodLossKg.Clear();
             txtBeratDistribusi.Text = "0.0";
+            dgvPanen.ClearSelection();
             dtpTanggal.Focus();
         }
 
