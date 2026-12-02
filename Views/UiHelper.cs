@@ -67,6 +67,16 @@ namespace FLOSSLOOP.Views
             PerbaruiRegionRounded(tombol, radius);
         }
 
+        public static void TerapkanRoundedKiri(Panel panel, int radius)
+        {
+            panel.Resize += delegate
+            {
+                PerbaruiRegionRoundedKiri(panel, radius);
+            };
+
+            PerbaruiRegionRoundedKiri(panel, radius);
+        }
+
         public static void TerapkanGayaTabelFlat(DataGridView dgv)
         {
             dgv.BackgroundColor = Color.White;
@@ -143,6 +153,35 @@ namespace FLOSSLOOP.Views
             path.AddArc(rect.X, rect.Y, diameter, diameter, 180, 90);
             path.AddArc(rect.Right - diameter, rect.Y, diameter, diameter, 270, 90);
             path.AddArc(rect.Right - diameter, rect.Bottom - diameter, diameter, diameter, 0, 90);
+            path.AddArc(rect.X, rect.Bottom - diameter, diameter, diameter, 90, 90);
+            path.CloseFigure();
+            return path;
+        }
+
+        private static void PerbaruiRegionRoundedKiri(Panel panel, int radius)
+        {
+            if (panel.Width <= 2 || panel.Height <= 2) return;
+
+            Region? regionLama = panel.Region;
+            Rectangle rect = new Rectangle(0, 0, panel.Width, panel.Height);
+            using (GraphicsPath path = BuatPathRoundedKiri(rect, radius))
+            {
+                panel.Region = new Region(path);
+            }
+            if (regionLama != null)
+            {
+                regionLama.Dispose();
+            }
+        }
+
+        private static GraphicsPath BuatPathRoundedKiri(Rectangle rect, int radius)
+        {
+            int diameter = Math.Min(radius * 2, Math.Min(rect.Width, rect.Height));
+            if (diameter < 2) diameter = 2;
+
+            GraphicsPath path = new GraphicsPath();
+            path.AddArc(rect.X, rect.Y, diameter, diameter, 180, 90);
+            path.AddLine(rect.Right, rect.Y, rect.Right, rect.Bottom);
             path.AddArc(rect.X, rect.Bottom - diameter, diameter, diameter, 90, 90);
             path.CloseFigure();
             return path;

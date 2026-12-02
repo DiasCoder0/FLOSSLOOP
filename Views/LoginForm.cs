@@ -11,8 +11,8 @@ namespace FLOSSLOOP.Views
     {
         private readonly LoginController _loginController = null!;
         private readonly FormUtama _formUtama = null!;
-        private readonly Color _garisNormal = Color.FromArgb(203, 213, 225);
-        private readonly Color _garisFokus = Color.FromArgb(62, 102, 42);
+        private readonly Color _garisNormal = Color.FromArgb(75, 85, 99);
+        private readonly Color _garisFokus = Color.FromArgb(78, 102, 62);
 
         // Constructor untuk WinForms Designer (mode [Design] butuh tanpa parameter).
         public LoginForm()
@@ -20,7 +20,8 @@ namespace FLOSSLOOP.Views
             InitializeComponent();
             this.AcceptButton = btnLogin;
 
-            UiHelper.TerapkanRounded(btnLogin, _garisFokus, 10);
+            UiHelper.TerapkanRounded(btnLogin, _garisFokus, 8);
+            UiHelper.TerapkanRoundedKiri(panelKanan, 28);
 
             txtEmail.Enter += delegate
             {
@@ -96,35 +97,40 @@ namespace FLOSSLOOP.Views
 
         private void PusatkanKartu()
         {
-            panelKanan.Width = Math.Max(380, ClientSize.Width / 2);
+            int lebarKanan = Math.Max(400, ClientSize.Width / 2);
+            panelKanan.Width = lebarKanan;
             panelKanan.Height = ClientSize.Height;
+            panelKanan.Left = Math.Max(0, ClientSize.Width - lebarKanan);
+            panelKanan.Top = 0;
             panelKanan.BringToFront();
+
+            lblBrand.Left = panelKanan.ClientSize.Width - lblBrand.Width - 28;
+            lblBrand.Top = 22;
 
             panelCard.Left = Math.Max(0, (panelKanan.ClientSize.Width - panelCard.Width) / 2);
             panelCard.Top = Math.Max(0, (panelKanan.ClientSize.Height - panelCard.Height) / 2);
 
-            int mulaiKanan = panelKanan.Width;
-            int lebarKanan = Math.Max(0, ClientSize.Width - mulaiKanan);
-            lblWelcome.Left = mulaiKanan + Math.Max(0, (lebarKanan - lblWelcome.Width) / 2);
-            lblWelcome.Top = Math.Max(20, (int)(ClientSize.Height * 0.20));
-
             panelKiri.Invalidate();
         }
 
-        /// <summary>Gambar ilustrasi memenuhi 100% panelKiri secara proporsional; setengah kiri tertutup panel login.</summary>
+        /// <summary>Gambar ilustrasi di area kiri secara proporsional (cover) termasuk di balik lengkungan kiri panelKanan.</summary>
         private void panelKiri_Paint(object? sender, PaintEventArgs e)
         {
             Image? img = panelKiri.BackgroundImage;
             if (img == null || panelKiri.Width <= 0 || panelKiri.Height <= 0) return;
 
-            float scaleX = (float)panelKiri.Width / img.Width;
-            float scaleY = (float)panelKiri.Height / img.Height;
+            int targetW = Math.Min(panelKiri.Width, panelKanan.Left + 36);
+            int targetH = panelKiri.Height;
+            if (targetW <= 0 || targetH <= 0) return;
+
+            float scaleX = (float)targetW / img.Width;
+            float scaleY = (float)targetH / img.Height;
             float scale = Math.Max(scaleX, scaleY);
 
             int drawW = (int)Math.Ceiling(img.Width * scale);
             int drawH = (int)Math.Ceiling(img.Height * scale);
-            int drawX = (panelKiri.Width - drawW) / 2;
-            int drawY = (panelKiri.Height - drawH) / 2;
+            int drawX = (targetW - drawW) / 2;
+            int drawY = (targetH - drawH) / 2;
 
             e.Graphics.InterpolationMode = InterpolationMode.HighQualityBicubic;
             e.Graphics.DrawImage(img, drawX, drawY, drawW, drawH);

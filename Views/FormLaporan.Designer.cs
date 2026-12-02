@@ -30,8 +30,6 @@ namespace FLOSSLOOP.Views
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormLaporan));
-            panelBanner = new Panel();
             panelKonten = new Panel();
             dgvRekap = new DataGridView();
             kolNo = new DataGridViewTextBoxColumn();
@@ -92,7 +90,6 @@ namespace FLOSSLOOP.Views
             panelKonten.Controls.Add(grpFilter);
             panelKonten.Controls.Add(lblSubJudul);
             panelKonten.Controls.Add(lblJudul);
-            panelKonten.Controls.Add(panelBanner);
             panelKonten.Dock = DockStyle.Fill;
             panelKonten.Location = new Point(0, 0);
             panelKonten.Name = "panelKonten";
@@ -528,16 +525,6 @@ namespace FLOSSLOOP.Views
             lblSubJudul.Text = "Rekap total panen, distribusi, dan susut per komoditas";
             lblSubJudul.TextAlign = ContentAlignment.MiddleLeft;
             // 
-            // panelBanner
-            // 
-            panelBanner.BackgroundImage = (Image)resources.GetObject("panelBanner.BackgroundImage");
-            panelBanner.BackgroundImageLayout = ImageLayout.Center;
-            panelBanner.Dock = DockStyle.Top;
-            panelBanner.Location = new Point(24, 20);
-            panelBanner.Name = "panelBanner";
-            panelBanner.Size = new Size(708, 66);
-            panelBanner.TabIndex = 7;
-            // 
             // lblJudul
             // 
             lblJudul.Dock = DockStyle.Top;
@@ -577,7 +564,6 @@ namespace FLOSSLOOP.Views
 
         #endregion
 
-        private System.Windows.Forms.Panel panelBanner;
         private System.Windows.Forms.Panel panelKonten;
         private System.Windows.Forms.Label lblJudul;
         private System.Windows.Forms.Label lblSubJudul;

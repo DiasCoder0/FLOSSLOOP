@@ -17,13 +17,11 @@ namespace FLOSSLOOP.Views
 
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormAlokasiFoodLoss));
             System.Windows.Forms.DataGridViewCellStyle headerStyle = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle altRowStyle = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle cellStyle = new System.Windows.Forms.DataGridViewCellStyle();
 
             this.panelKonten = new System.Windows.Forms.Panel();
-            this.panelBanner = new System.Windows.Forms.Panel();
             this.lblJudul = new System.Windows.Forms.Label();
             this.lblSubJudul = new System.Windows.Forms.Label();
 
@@ -104,24 +102,12 @@ namespace FLOSSLOOP.Views
             this.panelKonten.Controls.Add(this.panelRingkasan);
             this.panelKonten.Controls.Add(this.lblSubJudul);
             this.panelKonten.Controls.Add(this.lblJudul);
-            this.panelKonten.Controls.Add(this.panelBanner);
             this.panelKonten.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelKonten.Location = new System.Drawing.Point(0, 0);
             this.panelKonten.Name = "panelKonten";
             this.panelKonten.Padding = new System.Windows.Forms.Padding(24, 20, 24, 20);
             this.panelKonten.Size = new System.Drawing.Size(840, 640);
             this.panelKonten.TabIndex = 1;
-
-            //
-            // panelBanner
-            //
-            this.panelBanner.BackgroundImage = (System.Drawing.Image)resources.GetObject("panelBanner.BackgroundImage");
-            this.panelBanner.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
-            this.panelBanner.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panelBanner.Location = new System.Drawing.Point(24, 20);
-            this.panelBanner.Name = "panelBanner";
-            this.panelBanner.Size = new System.Drawing.Size(792, 72);
-            this.panelBanner.TabIndex = 0;
 
             //
             // lblJudul
@@ -636,7 +622,6 @@ namespace FLOSSLOOP.Views
         #endregion
 
         private System.Windows.Forms.Panel panelKonten;
-        private System.Windows.Forms.Panel panelBanner;
         private System.Windows.Forms.Label lblJudul;
         private System.Windows.Forms.Label lblSubJudul;
         private System.Windows.Forms.Panel panelRingkasan;
