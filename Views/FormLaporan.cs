@@ -38,6 +38,11 @@ namespace FLOSSLOOP.Views
             Kembali();
         }
 
+        private void btnAlokasi_Click(object? sender, EventArgs e)
+        {
+            _formUtama.BukaFormDiPanel(new FormAlokasiFoodLoss(_user, _formUtama));
+        }
+
         private void btnManajemen_Click(object? sender, EventArgs e)
         {
             _formUtama.BukaFormDiPanel(new FormManajemenAkun(_user, _formUtama));
@@ -149,6 +154,8 @@ namespace FLOSSLOOP.Views
                         Fmt(r.TotalPanen),
                         Fmt(r.TotalDistribusi),
                         Fmt(r.TotalFoodLoss),
+                        Fmt(r.TotalKompos),
+                        Fmt(r.TotalPakan),
                         r.PersenSusut.ToString("F1", CultureInfo.InvariantCulture),
                         r.JumlahTransaksi,
                         BuatBaris(r.TotalPanen, maks));

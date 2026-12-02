@@ -93,6 +93,11 @@ namespace FLOSSLOOP.Views
             _formUtama.BukaFormDiPanel(new FormLaporan(_user, _formUtama));
         }
 
+        private void btnAlokasi_Click(object? sender, EventArgs e)
+        {
+            _formUtama.BukaFormDiPanel(new FormAlokasiFoodLoss(_user, _formUtama));
+        }
+
         private void btnManajemen_Click(object? sender, EventArgs e)
         {
             _formUtama.BukaFormDiPanel(new FormManajemenAkun(_user, _formUtama));

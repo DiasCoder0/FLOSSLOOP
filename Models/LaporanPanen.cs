@@ -13,6 +13,8 @@ namespace FLOSSLOOP.Models
         private readonly List<HasilPanen> _data = new List<HasilPanen>();
         private decimal _totalPanen;
         private decimal _totalFoodLoss;
+        private decimal _totalKompos;
+        private decimal _totalPakan;
 
         public string Komoditas { get; private set; } = "";
 
@@ -24,6 +26,22 @@ namespace FLOSSLOOP.Models
         public decimal TotalFoodLoss
         {
             get { return _totalFoodLoss; }
+        }
+        public decimal TotalKompos
+        {
+            get { return _totalKompos; }
+        }
+        public decimal TotalPakan
+        {
+            get { return _totalPakan; }
+        }
+        public decimal TotalSisaFoodLoss
+        {
+            get
+            {
+                decimal sisa = _totalFoodLoss - _totalKompos - _totalPakan;
+                return sisa < 0 ? 0 : sisa;
+            }
         }
 
         // Dihitung otomatis, tidak disimpan di database
@@ -71,6 +89,8 @@ namespace FLOSSLOOP.Models
             _data.Add(h);
             _totalPanen += h.BeratPanen;
             _totalFoodLoss += h.FoodLossKg;
+            _totalKompos += h.AlokasiKomposKg;
+            _totalPakan += h.AlokasiPakanKg;
         }
     }
 }

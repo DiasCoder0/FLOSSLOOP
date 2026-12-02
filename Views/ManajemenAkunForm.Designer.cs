@@ -26,6 +26,7 @@ namespace FLOSSLOOP.Views
             this.panelGaris = new System.Windows.Forms.Panel();
             this.lblLogo = new System.Windows.Forms.Label();
             this.btnPencatatan = new System.Windows.Forms.Button();
+            this.btnAlokasi = new System.Windows.Forms.Button();
             this.btnLaporan = new System.Windows.Forms.Button();
             this.lblManajemen = new System.Windows.Forms.Label();
             this.lblUser = new System.Windows.Forms.Label();
@@ -98,6 +99,7 @@ namespace FLOSSLOOP.Views
             this.panelSidebar.Controls.Add(this.panelGaris);
             this.panelSidebar.Controls.Add(this.lblManajemen);
             this.panelSidebar.Controls.Add(this.btnLaporan);
+            this.panelSidebar.Controls.Add(this.btnAlokasi);
             this.panelSidebar.Controls.Add(this.btnPencatatan);
             this.panelSidebar.Controls.Add(this.lblLogo);
             this.panelSidebar.Controls.Add(this.lblUser);
@@ -153,6 +155,28 @@ namespace FLOSSLOOP.Views
             this.btnPencatatan.Click += new System.EventHandler(this.btnPencatatan_Click);
             this.btnPencatatan.Enter += new System.EventHandler(this.TombolSidebar_Enter);
             this.btnPencatatan.Leave += new System.EventHandler(this.TombolSidebar_Leave);
+
+            //
+            // btnAlokasi
+            //
+            this.btnAlokasi.BackColor = System.Drawing.Color.White;
+            this.btnAlokasi.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnAlokasi.Dock = System.Windows.Forms.DockStyle.Top;
+            this.btnAlokasi.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(46, 125, 50);
+            this.btnAlokasi.FlatAppearance.BorderSize = 0;
+            this.btnAlokasi.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnAlokasi.ForeColor = System.Drawing.Color.Black;
+            this.btnAlokasi.Location = new System.Drawing.Point(0, 124);
+            this.btnAlokasi.Name = "btnAlokasi";
+            this.btnAlokasi.Padding = new System.Windows.Forms.Padding(8, 0, 0, 0);
+            this.btnAlokasi.Size = new System.Drawing.Size(219, 64);
+            this.btnAlokasi.TabIndex = 7;
+            this.btnAlokasi.Text = "Alokasi\nFood Loss";
+            this.btnAlokasi.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnAlokasi.UseVisualStyleBackColor = false;
+            this.btnAlokasi.Click += new System.EventHandler(this.btnAlokasi_Click);
+            this.btnAlokasi.Enter += new System.EventHandler(this.TombolSidebar_Enter);
+            this.btnAlokasi.Leave += new System.EventHandler(this.TombolSidebar_Leave);
 
             //
             // btnLaporan
@@ -692,6 +716,7 @@ namespace FLOSSLOOP.Views
         private System.Windows.Forms.Panel panelGaris;
         private System.Windows.Forms.Label lblLogo;
         private System.Windows.Forms.Button btnPencatatan;
+        private System.Windows.Forms.Button btnAlokasi;
         private System.Windows.Forms.Button btnLaporan;
         private System.Windows.Forms.Label lblManajemen;
         private System.Windows.Forms.Label lblUser;

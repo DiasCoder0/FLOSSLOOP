@@ -8,11 +8,23 @@ namespace FLOSSLOOP.Repositories
     public class HasilPanenRepository
     {
         private readonly DatabaseConnection _db;
+        private static bool _kolomAlokasiSiap = false;
 
         // Koneksi dikirim dari luar lewat constructor
         public HasilPanenRepository(DatabaseConnection db)
         {
             _db = db;
+        }
+
+        private static void PastikanKolomAlokasi(NpgsqlConnection conn)
+        {
+            if (_kolomAlokasiSiap) return;
+            const string alter = @"ALTER TABLE public.hasil_panen
+                                       ADD COLUMN IF NOT EXISTS alokasi_kompos_kg NUMERIC(10,2) NOT NULL DEFAULT 0,
+                                       ADD COLUMN IF NOT EXISTS alokasi_pakan_kg  NUMERIC(10,2) NOT NULL DEFAULT 0;";
+            using var cmd = new NpgsqlCommand(alter, conn);
+            cmd.ExecuteNonQuery();
+            _kolomAlokasiSiap = true;
         }
 
         private static HasilPanen BacaBaris(NpgsqlDataReader reader)
@@ -28,6 +40,8 @@ namespace FLOSSLOOP.Repositories
             {
                 h.CreatedBy = reader.GetInt32(6);
             }
+            h.AlokasiKomposKg = reader.GetDecimal(7);
+            h.AlokasiPakanKg = reader.GetDecimal(8);
             return h;
         }
 
@@ -37,8 +51,10 @@ namespace FLOSSLOOP.Repositories
 
             using var conn = _db.CreateConnection();
             conn.Open();
+            PastikanKolomAlokasi(conn);
 
-            const string query = @"SELECT id, tanggal, komoditas, lokasi, berat_panen, food_loss_kg, created_by
+            const string query = @"SELECT id, tanggal, komoditas, lokasi, berat_panen, food_loss_kg, created_by,
+                                          alokasi_kompos_kg, alokasi_pakan_kg
                                    FROM hasil_panen
                                    ORDER BY tanggal, id";
             using var cmd = new NpgsqlCommand(query, conn);
@@ -50,6 +66,28 @@ namespace FLOSSLOOP.Repositories
             }
 
             return hasil;
+        }
+
+        public HasilPanen? GetById(int id)
+        {
+            using var conn = _db.CreateConnection();
+            conn.Open();
+            PastikanKolomAlokasi(conn);
+
+            const string query = @"SELECT id, tanggal, komoditas, lokasi, berat_panen, food_loss_kg, created_by,
+                                          alokasi_kompos_kg, alokasi_pakan_kg
+                                   FROM hasil_panen
+                                   WHERE id = @id";
+            using var cmd = new NpgsqlCommand(query, conn);
+            cmd.Parameters.AddWithValue("id", id);
+            using var reader = cmd.ExecuteReader();
+
+            if (!reader.Read())
+            {
+                return null;
+            }
+
+            return BacaBaris(reader);
         }
 
         public void Insert(HasilPanen h)
@@ -81,13 +119,16 @@ namespace FLOSSLOOP.Repositories
         {
             using var conn = _db.CreateConnection();
             conn.Open();
+            PastikanKolomAlokasi(conn);
 
             const string query = @"UPDATE hasil_panen
                                    SET tanggal = @tgl,
                                        komoditas = @kom,
                                        lokasi = @lok,
                                        berat_panen = @panen,
-                                       food_loss_kg = @loss
+                                       food_loss_kg = @loss,
+                                       alokasi_kompos_kg = CASE WHEN alokasi_kompos_kg + alokasi_pakan_kg > @loss THEN 0 ELSE alokasi_kompos_kg END,
+                                       alokasi_pakan_kg  = CASE WHEN alokasi_kompos_kg + alokasi_pakan_kg > @loss THEN 0 ELSE alokasi_pakan_kg END
                                    WHERE id = @id";
             using var cmd = new NpgsqlCommand(query, conn);
             cmd.Parameters.AddWithValue("tgl", NpgsqlDbType.Date, h.Tanggal.Date);
@@ -96,6 +137,27 @@ namespace FLOSSLOOP.Repositories
             cmd.Parameters.AddWithValue("panen", h.BeratPanen);
             cmd.Parameters.AddWithValue("loss", h.FoodLossKg);
             cmd.Parameters.AddWithValue("id", h.Id);
+
+            if (cmd.ExecuteNonQuery() == 0)
+            {
+                throw new InvalidOperationException("Data hasil panen tidak ditemukan.");
+            }
+        }
+
+        public void UpdateAlokasi(int id, decimal alokasiKomposKg, decimal alokasiPakanKg)
+        {
+            using var conn = _db.CreateConnection();
+            conn.Open();
+            PastikanKolomAlokasi(conn);
+
+            const string query = @"UPDATE hasil_panen
+                                   SET alokasi_kompos_kg = @kompos,
+                                       alokasi_pakan_kg = @pakan
+                                   WHERE id = @id";
+            using var cmd = new NpgsqlCommand(query, conn);
+            cmd.Parameters.AddWithValue("kompos", alokasiKomposKg);
+            cmd.Parameters.AddWithValue("pakan", alokasiPakanKg);
+            cmd.Parameters.AddWithValue("id", id);
 
             if (cmd.ExecuteNonQuery() == 0)
             {
@@ -161,8 +223,10 @@ namespace FLOSSLOOP.Repositories
 
             using var conn = _db.CreateConnection();
             conn.Open();
+            PastikanKolomAlokasi(conn);
 
-            const string query = @"SELECT id, tanggal, komoditas, lokasi, berat_panen, food_loss_kg, created_by
+            const string query = @"SELECT id, tanggal, komoditas, lokasi, berat_panen, food_loss_kg, created_by,
+                                          alokasi_kompos_kg, alokasi_pakan_kg
                                    FROM hasil_panen
                                    WHERE tanggal >= @dari
                                      AND tanggal <= @sampai

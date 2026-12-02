@@ -36,6 +36,7 @@ namespace FLOSSLOOP.Views
             panelGaris = new Panel();
             btnManajemen = new Button();
             lblLaporan = new Label();
+            btnAlokasi = new Button();
             btnPencatatan = new Button();
             lblLogo = new Label();
             lblUser = new Label();
@@ -47,6 +48,8 @@ namespace FLOSSLOOP.Views
             kolTotalPanen = new DataGridViewTextBoxColumn();
             kolTotalDistribusi = new DataGridViewTextBoxColumn();
             kolTotalFoodLoss = new DataGridViewTextBoxColumn();
+            kolTotalKompos = new DataGridViewTextBoxColumn();
+            kolTotalPakan = new DataGridViewTextBoxColumn();
             kolPersenSusut = new DataGridViewTextBoxColumn();
             kolJumlahTransaksi = new DataGridViewTextBoxColumn();
             kolBaris = new DataGridViewTextBoxColumn();
@@ -96,6 +99,7 @@ namespace FLOSSLOOP.Views
             panelSidebar.Controls.Add(panelGaris);
             panelSidebar.Controls.Add(btnManajemen);
             panelSidebar.Controls.Add(lblLaporan);
+            panelSidebar.Controls.Add(btnAlokasi);
             panelSidebar.Controls.Add(btnPencatatan);
             panelSidebar.Controls.Add(lblLogo);
             panelSidebar.Controls.Add(lblUser);
@@ -169,6 +173,27 @@ namespace FLOSSLOOP.Views
             btnPencatatan.Click += btnPencatatan_Click;
             btnPencatatan.Enter += TombolSidebar_Enter;
             btnPencatatan.Leave += TombolSidebar_Leave;
+            // 
+            // btnAlokasi
+            // 
+            btnAlokasi.BackColor = Color.White;
+            btnAlokasi.Cursor = Cursors.Hand;
+            btnAlokasi.Dock = DockStyle.Top;
+            btnAlokasi.FlatAppearance.BorderColor = Color.FromArgb(46, 125, 50);
+            btnAlokasi.FlatAppearance.BorderSize = 0;
+            btnAlokasi.FlatStyle = FlatStyle.Flat;
+            btnAlokasi.ForeColor = Color.Black;
+            btnAlokasi.Location = new Point(0, 114);
+            btnAlokasi.Name = "btnAlokasi";
+            btnAlokasi.Padding = new Padding(7, 0, 0, 0);
+            btnAlokasi.Size = new Size(198, 59);
+            btnAlokasi.TabIndex = 7;
+            btnAlokasi.Text = "Alokasi\nFood Loss";
+            btnAlokasi.TextAlign = ContentAlignment.MiddleLeft;
+            btnAlokasi.UseVisualStyleBackColor = false;
+            btnAlokasi.Click += btnAlokasi_Click;
+            btnAlokasi.Enter += TombolSidebar_Enter;
+            btnAlokasi.Leave += TombolSidebar_Leave;
             // 
             // lblLogo
             // 
@@ -250,7 +275,7 @@ namespace FLOSSLOOP.Views
             dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
             dgvRekap.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvRekap.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvRekap.Columns.AddRange(new DataGridViewColumn[] { kolNo, kolKomoditas, kolTotalPanen, kolTotalDistribusi, kolTotalFoodLoss, kolPersenSusut, kolJumlahTransaksi, kolBaris });
+            dgvRekap.Columns.AddRange(new DataGridViewColumn[] { kolNo, kolKomoditas, kolTotalPanen, kolTotalDistribusi, kolTotalFoodLoss, kolTotalKompos, kolTotalPakan, kolPersenSusut, kolJumlahTransaksi, kolBaris });
             dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle3.BackColor = SystemColors.Window;
             dataGridViewCellStyle3.Font = new Font("Segoe UI", 10F);
@@ -303,14 +328,28 @@ namespace FLOSSLOOP.Views
             // kolTotalFoodLoss
             // 
             kolTotalFoodLoss.HeaderText = "Food Loss (kg)";
-            kolTotalFoodLoss.MinimumWidth = 110;
+            kolTotalFoodLoss.MinimumWidth = 100;
             kolTotalFoodLoss.Name = "kolTotalFoodLoss";
             kolTotalFoodLoss.ReadOnly = true;
+            // 
+            // kolTotalKompos
+            // 
+            kolTotalKompos.HeaderText = "Kompos (kg)";
+            kolTotalKompos.MinimumWidth = 95;
+            kolTotalKompos.Name = "kolTotalKompos";
+            kolTotalKompos.ReadOnly = true;
+            // 
+            // kolTotalPakan
+            // 
+            kolTotalPakan.HeaderText = "Pakan (kg)";
+            kolTotalPakan.MinimumWidth = 95;
+            kolTotalPakan.Name = "kolTotalPakan";
+            kolTotalPakan.ReadOnly = true;
             // 
             // kolPersenSusut
             // 
             kolPersenSusut.HeaderText = "Susut (%)";
-            kolPersenSusut.MinimumWidth = 90;
+            kolPersenSusut.MinimumWidth = 85;
             kolPersenSusut.Name = "kolPersenSusut";
             kolPersenSusut.ReadOnly = true;
             // 
@@ -323,9 +362,9 @@ namespace FLOSSLOOP.Views
             // 
             // kolBaris
             // 
-            kolBaris.FillWeight = 220F;
+            kolBaris.FillWeight = 140F;
             kolBaris.HeaderText = "";
-            kolBaris.MinimumWidth = 250;
+            kolBaris.MinimumWidth = 150;
             kolBaris.Name = "kolBaris";
             kolBaris.ReadOnly = true;
             // 
@@ -702,6 +741,7 @@ namespace FLOSSLOOP.Views
         private System.Windows.Forms.Panel panelGaris;
         private System.Windows.Forms.Label lblLogo;
         private System.Windows.Forms.Button btnPencatatan;
+        private System.Windows.Forms.Button btnAlokasi;
         private System.Windows.Forms.Label lblLaporan;
         private System.Windows.Forms.Button btnManajemen;
         private System.Windows.Forms.Label lblUser;
@@ -740,6 +780,8 @@ namespace FLOSSLOOP.Views
         private System.Windows.Forms.DataGridViewTextBoxColumn kolTotalPanen;
         private System.Windows.Forms.DataGridViewTextBoxColumn kolTotalDistribusi;
         private System.Windows.Forms.DataGridViewTextBoxColumn kolTotalFoodLoss;
+        private System.Windows.Forms.DataGridViewTextBoxColumn kolTotalKompos;
+        private System.Windows.Forms.DataGridViewTextBoxColumn kolTotalPakan;
         private System.Windows.Forms.DataGridViewTextBoxColumn kolPersenSusut;
         private System.Windows.Forms.DataGridViewTextBoxColumn kolJumlahTransaksi;
         private System.Windows.Forms.DataGridViewTextBoxColumn kolBaris;
