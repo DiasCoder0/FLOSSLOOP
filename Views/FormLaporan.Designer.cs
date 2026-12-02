@@ -39,10 +39,16 @@ namespace FLOSSLOOP.Views
             kolTotalFoodLoss = new DataGridViewTextBoxColumn();
             kolTotalKompos = new DataGridViewTextBoxColumn();
             kolTotalPakan = new DataGridViewTextBoxColumn();
+            kolSisa = new DataGridViewTextBoxColumn();
             kolPersenSusut = new DataGridViewTextBoxColumn();
+            kolPenyebab = new DataGridViewTextBoxColumn();
+            kolRugiRp = new DataGridViewTextBoxColumn();
+            kolSelamatRp = new DataGridViewTextBoxColumn();
             kolJumlahTransaksi = new DataGridViewTextBoxColumn();
             kolBaris = new DataGridViewTextBoxColumn();
             lblTabel = new Label();
+            panelInsight = new Panel();
+            lblInsight = new Label();
             panelRingkasan = new Panel();
             tblKartu = new TableLayoutPanel();
             panelKartu0 = new Panel();
@@ -57,6 +63,9 @@ namespace FLOSSLOOP.Views
             panelKartu3 = new Panel();
             lblPersenSusut = new Label();
             lblJudulKartu3 = new Label();
+            panelKartu4 = new Panel();
+            lblPersenSelamat = new Label();
+            lblJudulKartu4 = new Label();
             grpFilter = new GroupBox();
             flpFilter = new FlowLayoutPanel();
             lblDari = new Label();
@@ -67,16 +76,19 @@ namespace FLOSSLOOP.Views
             cmbFilterKomoditas = new ComboBox();
             btnTerapkan = new Button();
             btnResetFilter = new Button();
+            btnExportCsv = new Button();
             lblSubJudul = new Label();
             lblJudul = new Label();
             panelKonten.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvRekap).BeginInit();
+            panelInsight.SuspendLayout();
             panelRingkasan.SuspendLayout();
             tblKartu.SuspendLayout();
             panelKartu0.SuspendLayout();
             panelKartu1.SuspendLayout();
             panelKartu2.SuspendLayout();
             panelKartu3.SuspendLayout();
+            panelKartu4.SuspendLayout();
             grpFilter.SuspendLayout();
             flpFilter.SuspendLayout();
             SuspendLayout();
@@ -86,6 +98,7 @@ namespace FLOSSLOOP.Views
             panelKonten.BackColor = Color.FromArgb(244, 245, 247);
             panelKonten.Controls.Add(dgvRekap);
             panelKonten.Controls.Add(lblTabel);
+            panelKonten.Controls.Add(panelInsight);
             panelKonten.Controls.Add(panelRingkasan);
             panelKonten.Controls.Add(grpFilter);
             panelKonten.Controls.Add(lblSubJudul);
@@ -114,7 +127,7 @@ namespace FLOSSLOOP.Views
             dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
             dgvRekap.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvRekap.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvRekap.Columns.AddRange(new DataGridViewColumn[] { kolNo, kolKomoditas, kolTotalPanen, kolTotalDistribusi, kolTotalFoodLoss, kolTotalKompos, kolTotalPakan, kolPersenSusut, kolJumlahTransaksi, kolBaris });
+            dgvRekap.Columns.AddRange(new DataGridViewColumn[] { kolNo, kolKomoditas, kolTotalPanen, kolTotalDistribusi, kolTotalFoodLoss, kolTotalKompos, kolTotalPakan, kolSisa, kolPersenSusut, kolPenyebab, kolRugiRp, kolSelamatRp, kolJumlahTransaksi, kolBaris });
             dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle3.BackColor = SystemColors.Window;
             dataGridViewCellStyle3.Font = new Font("Segoe UI", 10F);
@@ -138,72 +151,103 @@ namespace FLOSSLOOP.Views
             // 
             // kolNo
             // 
+            kolNo.FillWeight = 45F;
             kolNo.HeaderText = "No";
-            kolNo.MinimumWidth = 40;
+            kolNo.MinimumWidth = 36;
             kolNo.Name = "kolNo";
             kolNo.ReadOnly = true;
             // 
             // kolKomoditas
             // 
             kolKomoditas.HeaderText = "Komoditas";
-            kolKomoditas.MinimumWidth = 120;
+            kolKomoditas.MinimumWidth = 85;
             kolKomoditas.Name = "kolKomoditas";
             kolKomoditas.ReadOnly = true;
             // 
             // kolTotalPanen
             // 
-            kolTotalPanen.HeaderText = "Total Panen (kg)";
-            kolTotalPanen.MinimumWidth = 110;
+            kolTotalPanen.HeaderText = "Panen (kg)";
+            kolTotalPanen.MinimumWidth = 75;
             kolTotalPanen.Name = "kolTotalPanen";
             kolTotalPanen.ReadOnly = true;
             // 
             // kolTotalDistribusi
             // 
             kolTotalDistribusi.HeaderText = "Distribusi (kg)";
-            kolTotalDistribusi.MinimumWidth = 110;
+            kolTotalDistribusi.MinimumWidth = 80;
             kolTotalDistribusi.Name = "kolTotalDistribusi";
             kolTotalDistribusi.ReadOnly = true;
             // 
             // kolTotalFoodLoss
             // 
-            kolTotalFoodLoss.HeaderText = "Food Loss (kg)";
-            kolTotalFoodLoss.MinimumWidth = 100;
+            kolTotalFoodLoss.HeaderText = "Loss (kg)";
+            kolTotalFoodLoss.MinimumWidth = 70;
             kolTotalFoodLoss.Name = "kolTotalFoodLoss";
             kolTotalFoodLoss.ReadOnly = true;
             // 
             // kolTotalKompos
             // 
             kolTotalKompos.HeaderText = "Kompos (kg)";
-            kolTotalKompos.MinimumWidth = 95;
+            kolTotalKompos.MinimumWidth = 75;
             kolTotalKompos.Name = "kolTotalKompos";
             kolTotalKompos.ReadOnly = true;
             // 
             // kolTotalPakan
             // 
             kolTotalPakan.HeaderText = "Pakan (kg)";
-            kolTotalPakan.MinimumWidth = 95;
+            kolTotalPakan.MinimumWidth = 70;
             kolTotalPakan.Name = "kolTotalPakan";
             kolTotalPakan.ReadOnly = true;
+            // 
+            // kolSisa
+            // 
+            kolSisa.HeaderText = "Sisa (kg)";
+            kolSisa.MinimumWidth = 65;
+            kolSisa.Name = "kolSisa";
+            kolSisa.ReadOnly = true;
             // 
             // kolPersenSusut
             // 
             kolPersenSusut.HeaderText = "Susut (%)";
-            kolPersenSusut.MinimumWidth = 85;
+            kolPersenSusut.MinimumWidth = 65;
             kolPersenSusut.Name = "kolPersenSusut";
             kolPersenSusut.ReadOnly = true;
             // 
+            // kolPenyebab
+            // 
+            kolPenyebab.FillWeight = 120F;
+            kolPenyebab.HeaderText = "Penyebab Dominan";
+            kolPenyebab.MinimumWidth = 110;
+            kolPenyebab.Name = "kolPenyebab";
+            kolPenyebab.ReadOnly = true;
+            // 
+            // kolRugiRp
+            // 
+            kolRugiRp.HeaderText = "Est. Rugi (Rp)";
+            kolRugiRp.MinimumWidth = 90;
+            kolRugiRp.Name = "kolRugiRp";
+            kolRugiRp.ReadOnly = true;
+            // 
+            // kolSelamatRp
+            // 
+            kolSelamatRp.HeaderText = "Nilai Selamat (Rp)";
+            kolSelamatRp.MinimumWidth = 95;
+            kolSelamatRp.Name = "kolSelamatRp";
+            kolSelamatRp.ReadOnly = true;
+            // 
             // kolJumlahTransaksi
             // 
-            kolJumlahTransaksi.HeaderText = "Transaksi";
-            kolJumlahTransaksi.MinimumWidth = 80;
+            kolJumlahTransaksi.FillWeight = 60F;
+            kolJumlahTransaksi.HeaderText = "Trx";
+            kolJumlahTransaksi.MinimumWidth = 48;
             kolJumlahTransaksi.Name = "kolJumlahTransaksi";
             kolJumlahTransaksi.ReadOnly = true;
             // 
             // kolBaris
             // 
-            kolBaris.FillWeight = 140F;
-            kolBaris.HeaderText = "";
-            kolBaris.MinimumWidth = 150;
+            kolBaris.FillWeight = 120F;
+            kolBaris.HeaderText = "Distribusi vs Loss";
+            kolBaris.MinimumWidth = 100;
             kolBaris.Name = "kolBaris";
             kolBaris.ReadOnly = true;
             // 
@@ -211,13 +255,37 @@ namespace FLOSSLOOP.Views
             // 
             lblTabel.Dock = DockStyle.Top;
             lblTabel.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            lblTabel.Location = new Point(24, 298);
+            lblTabel.Location = new Point(24, 342);
             lblTabel.Name = "lblTabel";
             lblTabel.Padding = new Padding(0, 0, 0, 6);
             lblTabel.Size = new Size(708, 34);
             lblTabel.TabIndex = 4;
             lblTabel.Text = "Rekap per Komoditas";
             lblTabel.TextAlign = ContentAlignment.BottomLeft;
+            // 
+            // panelInsight
+            // 
+            panelInsight.BackColor = Color.FromArgb(255, 251, 235);
+            panelInsight.BorderStyle = BorderStyle.FixedSingle;
+            panelInsight.Controls.Add(lblInsight);
+            panelInsight.Dock = DockStyle.Top;
+            panelInsight.Location = new Point(24, 298);
+            panelInsight.Name = "panelInsight";
+            panelInsight.Padding = new Padding(14, 6, 14, 6);
+            panelInsight.Size = new Size(708, 56);
+            panelInsight.TabIndex = 6;
+            // 
+            // lblInsight
+            // 
+            lblInsight.Dock = DockStyle.Fill;
+            lblInsight.Font = new Font("Segoe UI", 9.5F);
+            lblInsight.ForeColor = Color.FromArgb(146, 64, 14);
+            lblInsight.Location = new Point(14, 6);
+            lblInsight.Name = "lblInsight";
+            lblInsight.Size = new Size(678, 42);
+            lblInsight.TabIndex = 0;
+            lblInsight.Text = "Memuat ringkasan evaluasi...";
+            lblInsight.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // panelRingkasan
             // 
@@ -231,15 +299,17 @@ namespace FLOSSLOOP.Views
             // 
             // tblKartu
             // 
-            tblKartu.ColumnCount = 4;
-            tblKartu.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
-            tblKartu.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
-            tblKartu.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
-            tblKartu.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
+            tblKartu.ColumnCount = 5;
+            tblKartu.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20F));
+            tblKartu.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20F));
+            tblKartu.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20F));
+            tblKartu.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20F));
+            tblKartu.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20F));
             tblKartu.Controls.Add(panelKartu0, 0, 0);
             tblKartu.Controls.Add(panelKartu1, 1, 0);
             tblKartu.Controls.Add(panelKartu2, 2, 0);
             tblKartu.Controls.Add(panelKartu3, 3, 0);
+            tblKartu.Controls.Add(panelKartu4, 4, 0);
             tblKartu.Dock = DockStyle.Fill;
             tblKartu.Location = new Point(0, 4);
             tblKartu.Name = "tblKartu";
@@ -370,10 +440,10 @@ namespace FLOSSLOOP.Views
             panelKartu3.Controls.Add(lblJudulKartu3);
             panelKartu3.Dock = DockStyle.Fill;
             panelKartu3.Location = new Point(537, 0);
-            panelKartu3.Margin = new Padding(6, 0, 0, 0);
+            panelKartu3.Margin = new Padding(6, 0, 6, 0);
             panelKartu3.Name = "panelKartu3";
             panelKartu3.Padding = new Padding(14, 10, 14, 10);
-            panelKartu3.Size = new Size(171, 80);
+            panelKartu3.Size = new Size(135, 80);
             panelKartu3.TabIndex = 3;
             // 
             // lblPersenSusut
@@ -400,6 +470,44 @@ namespace FLOSSLOOP.Views
             lblJudulKartu3.Text = "Persentase Susut (%)";
             lblJudulKartu3.TextAlign = ContentAlignment.MiddleLeft;
             // 
+            // panelKartu4
+            // 
+            panelKartu4.BackColor = Color.White;
+            panelKartu4.BorderStyle = BorderStyle.FixedSingle;
+            panelKartu4.Controls.Add(lblPersenSelamat);
+            panelKartu4.Controls.Add(lblJudulKartu4);
+            panelKartu4.Dock = DockStyle.Fill;
+            panelKartu4.Location = new Point(568, 0);
+            panelKartu4.Margin = new Padding(6, 0, 0, 0);
+            panelKartu4.Name = "panelKartu4";
+            panelKartu4.Padding = new Padding(14, 10, 14, 10);
+            panelKartu4.Size = new Size(140, 80);
+            panelKartu4.TabIndex = 4;
+            // 
+            // lblPersenSelamat
+            // 
+            lblPersenSelamat.Dock = DockStyle.Fill;
+            lblPersenSelamat.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+            lblPersenSelamat.ForeColor = Color.FromArgb(46, 125, 50);
+            lblPersenSelamat.Location = new Point(14, 32);
+            lblPersenSelamat.Name = "lblPersenSelamat";
+            lblPersenSelamat.Size = new Size(110, 36);
+            lblPersenSelamat.TabIndex = 1;
+            lblPersenSelamat.Text = "0.0";
+            lblPersenSelamat.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // lblJudulKartu4
+            // 
+            lblJudulKartu4.Dock = DockStyle.Top;
+            lblJudulKartu4.Font = new Font("Segoe UI", 9F);
+            lblJudulKartu4.ForeColor = Color.Gray;
+            lblJudulKartu4.Location = new Point(14, 10);
+            lblJudulKartu4.Name = "lblJudulKartu4";
+            lblJudulKartu4.Size = new Size(110, 22);
+            lblJudulKartu4.TabIndex = 0;
+            lblJudulKartu4.Text = "Terselamatkan (%)";
+            lblJudulKartu4.TextAlign = ContentAlignment.MiddleLeft;
+            // 
             // grpFilter
             // 
             grpFilter.BackColor = Color.White;
@@ -423,6 +531,7 @@ namespace FLOSSLOOP.Views
             flpFilter.Controls.Add(cmbFilterKomoditas);
             flpFilter.Controls.Add(btnTerapkan);
             flpFilter.Controls.Add(btnResetFilter);
+            flpFilter.Controls.Add(btnExportCsv);
             flpFilter.Dock = DockStyle.Fill;
             flpFilter.Location = new Point(10, 31);
             flpFilter.Name = "flpFilter";
@@ -514,6 +623,20 @@ namespace FLOSSLOOP.Views
             btnResetFilter.UseVisualStyleBackColor = false;
             btnResetFilter.Click += btnResetFilter_Click;
             // 
+            // btnExportCsv
+            // 
+            btnExportCsv.BackColor = Color.FromArgb(30, 64, 175);
+            btnExportCsv.FlatAppearance.BorderSize = 0;
+            btnExportCsv.FlatStyle = FlatStyle.Flat;
+            btnExportCsv.ForeColor = Color.White;
+            btnExportCsv.Location = new Point(494, 39);
+            btnExportCsv.Name = "btnExportCsv";
+            btnExportCsv.Size = new Size(115, 32);
+            btnExportCsv.TabIndex = 8;
+            btnExportCsv.Text = "Export CSV";
+            btnExportCsv.UseVisualStyleBackColor = false;
+            btnExportCsv.Click += btnExportCsv_Click;
+            // 
             // lblSubJudul
             // 
             lblSubJudul.Dock = DockStyle.Top;
@@ -541,7 +664,7 @@ namespace FLOSSLOOP.Views
             AutoScaleDimensions = new SizeF(9F, 23F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(244, 245, 247);
-            ClientSize = new Size(840, 589);
+            ClientSize = new Size(1056, 668);
             Controls.Add(panelKonten);
             Font = new Font("Segoe UI", 10F);
             MinimumSize = new Size(680, 515);
@@ -550,12 +673,14 @@ namespace FLOSSLOOP.Views
             Text = "FLOSSLOOP - Laporan Hasil Panen";
             panelKonten.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dgvRekap).EndInit();
+            panelInsight.ResumeLayout(false);
             panelRingkasan.ResumeLayout(false);
             tblKartu.ResumeLayout(false);
             panelKartu0.ResumeLayout(false);
             panelKartu1.ResumeLayout(false);
             panelKartu2.ResumeLayout(false);
             panelKartu3.ResumeLayout(false);
+            panelKartu4.ResumeLayout(false);
             grpFilter.ResumeLayout(false);
             flpFilter.ResumeLayout(false);
             flpFilter.PerformLayout();
@@ -577,6 +702,9 @@ namespace FLOSSLOOP.Views
         private System.Windows.Forms.ComboBox cmbFilterKomoditas;
         private System.Windows.Forms.Button btnTerapkan;
         private System.Windows.Forms.Button btnResetFilter;
+        private System.Windows.Forms.Button btnExportCsv;
+        private System.Windows.Forms.Panel panelInsight;
+        private System.Windows.Forms.Label lblInsight;
         private System.Windows.Forms.Panel panelRingkasan;
         private System.Windows.Forms.TableLayoutPanel tblKartu;
         private System.Windows.Forms.Panel panelKartu0;
@@ -591,6 +719,9 @@ namespace FLOSSLOOP.Views
         private System.Windows.Forms.Panel panelKartu3;
         private System.Windows.Forms.Label lblJudulKartu3;
         private System.Windows.Forms.Label lblPersenSusut;
+        private System.Windows.Forms.Panel panelKartu4;
+        private System.Windows.Forms.Label lblJudulKartu4;
+        private System.Windows.Forms.Label lblPersenSelamat;
         private System.Windows.Forms.Label lblTabel;
         private System.Windows.Forms.DataGridView dgvRekap;
         private System.Windows.Forms.DataGridViewTextBoxColumn kolNo;
@@ -600,7 +731,11 @@ namespace FLOSSLOOP.Views
         private System.Windows.Forms.DataGridViewTextBoxColumn kolTotalFoodLoss;
         private System.Windows.Forms.DataGridViewTextBoxColumn kolTotalKompos;
         private System.Windows.Forms.DataGridViewTextBoxColumn kolTotalPakan;
+        private System.Windows.Forms.DataGridViewTextBoxColumn kolSisa;
         private System.Windows.Forms.DataGridViewTextBoxColumn kolPersenSusut;
+        private System.Windows.Forms.DataGridViewTextBoxColumn kolPenyebab;
+        private System.Windows.Forms.DataGridViewTextBoxColumn kolRugiRp;
+        private System.Windows.Forms.DataGridViewTextBoxColumn kolSelamatRp;
         private System.Windows.Forms.DataGridViewTextBoxColumn kolJumlahTransaksi;
         private System.Windows.Forms.DataGridViewTextBoxColumn kolBaris;
     }

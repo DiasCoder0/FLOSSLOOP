@@ -21,7 +21,9 @@ namespace FLOSSLOOP.Repositories
             if (_kolomAlokasiSiap) return;
             const string alter = @"ALTER TABLE public.hasil_panen
                                        ADD COLUMN IF NOT EXISTS alokasi_kompos_kg NUMERIC(10,2) NOT NULL DEFAULT 0,
-                                       ADD COLUMN IF NOT EXISTS alokasi_pakan_kg  NUMERIC(10,2) NOT NULL DEFAULT 0;";
+                                       ADD COLUMN IF NOT EXISTS alokasi_pakan_kg  NUMERIC(10,2) NOT NULL DEFAULT 0,
+                                       ADD COLUMN IF NOT EXISTS penyebab_loss     VARCHAR(80)   NOT NULL DEFAULT '',
+                                       ADD COLUMN IF NOT EXISTS harga_per_kg      NUMERIC(12,2) NOT NULL DEFAULT 0;";
             using var cmd = new NpgsqlCommand(alter, conn);
             cmd.ExecuteNonQuery();
             _kolomAlokasiSiap = true;
@@ -42,6 +44,8 @@ namespace FLOSSLOOP.Repositories
             }
             h.AlokasiKomposKg = reader.GetDecimal(7);
             h.AlokasiPakanKg = reader.GetDecimal(8);
+            h.PenyebabLoss = reader.GetString(9);
+            h.HargaPerKg = reader.GetDecimal(10);
             return h;
         }
 
@@ -54,7 +58,7 @@ namespace FLOSSLOOP.Repositories
             PastikanKolomAlokasi(conn);
 
             const string query = @"SELECT id, tanggal, komoditas, lokasi, berat_panen, food_loss_kg, created_by,
-                                          alokasi_kompos_kg, alokasi_pakan_kg
+                                          alokasi_kompos_kg, alokasi_pakan_kg, penyebab_loss, harga_per_kg
                                    FROM hasil_panen
                                    ORDER BY tanggal, id";
             using var cmd = new NpgsqlCommand(query, conn);
@@ -75,7 +79,7 @@ namespace FLOSSLOOP.Repositories
             PastikanKolomAlokasi(conn);
 
             const string query = @"SELECT id, tanggal, komoditas, lokasi, berat_panen, food_loss_kg, created_by,
-                                          alokasi_kompos_kg, alokasi_pakan_kg
+                                          alokasi_kompos_kg, alokasi_pakan_kg, penyebab_loss, harga_per_kg
                                    FROM hasil_panen
                                    WHERE id = @id";
             using var cmd = new NpgsqlCommand(query, conn);
@@ -94,16 +98,19 @@ namespace FLOSSLOOP.Repositories
         {
             using var conn = _db.CreateConnection();
             conn.Open();
+            PastikanKolomAlokasi(conn);
 
             const string query = @"INSERT INTO hasil_panen
-                                       (tanggal, komoditas, lokasi, berat_panen, food_loss_kg, created_by)
-                                   VALUES (@tgl, @kom, @lok, @panen, @loss, @by)";
+                                       (tanggal, komoditas, lokasi, berat_panen, food_loss_kg, penyebab_loss, harga_per_kg, created_by)
+                                   VALUES (@tgl, @kom, @lok, @panen, @loss, @penyebab, @harga, @by)";
             using var cmd = new NpgsqlCommand(query, conn);
             cmd.Parameters.AddWithValue("tgl", NpgsqlDbType.Date, h.Tanggal.Date);
             cmd.Parameters.AddWithValue("kom", h.Komoditas);
             cmd.Parameters.AddWithValue("lok", h.Lokasi);
             cmd.Parameters.AddWithValue("panen", h.BeratPanen);
             cmd.Parameters.AddWithValue("loss", h.FoodLossKg);
+            cmd.Parameters.AddWithValue("penyebab", h.PenyebabLoss);
+            cmd.Parameters.AddWithValue("harga", h.HargaPerKg);
             if (h.CreatedBy == null)
             {
                 cmd.Parameters.AddWithValue("by", DBNull.Value);
@@ -127,6 +134,8 @@ namespace FLOSSLOOP.Repositories
                                        lokasi = @lok,
                                        berat_panen = @panen,
                                        food_loss_kg = @loss,
+                                       penyebab_loss = @penyebab,
+                                       harga_per_kg = @harga,
                                        alokasi_kompos_kg = CASE WHEN alokasi_kompos_kg + alokasi_pakan_kg > @loss THEN 0 ELSE alokasi_kompos_kg END,
                                        alokasi_pakan_kg  = CASE WHEN alokasi_kompos_kg + alokasi_pakan_kg > @loss THEN 0 ELSE alokasi_pakan_kg END
                                    WHERE id = @id";
@@ -136,6 +145,8 @@ namespace FLOSSLOOP.Repositories
             cmd.Parameters.AddWithValue("lok", h.Lokasi);
             cmd.Parameters.AddWithValue("panen", h.BeratPanen);
             cmd.Parameters.AddWithValue("loss", h.FoodLossKg);
+            cmd.Parameters.AddWithValue("penyebab", h.PenyebabLoss);
+            cmd.Parameters.AddWithValue("harga", h.HargaPerKg);
             cmd.Parameters.AddWithValue("id", h.Id);
 
             if (cmd.ExecuteNonQuery() == 0)
@@ -226,7 +237,7 @@ namespace FLOSSLOOP.Repositories
             PastikanKolomAlokasi(conn);
 
             const string query = @"SELECT id, tanggal, komoditas, lokasi, berat_panen, food_loss_kg, created_by,
-                                          alokasi_kompos_kg, alokasi_pakan_kg
+                                          alokasi_kompos_kg, alokasi_pakan_kg, penyebab_loss, harga_per_kg
                                    FROM hasil_panen
                                    WHERE tanggal >= @dari
                                      AND tanggal <= @sampai

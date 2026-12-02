@@ -15,8 +15,11 @@ namespace FLOSSLOOP.Models
         private decimal _totalFoodLoss;
         private decimal _totalKompos;
         private decimal _totalPakan;
+        private decimal _totalRugiRp;
+        private decimal _totalNilaiSelamatRp;
 
         public string Komoditas { get; private set; } = "";
+        public IReadOnlyList<HasilPanen> Data => _data.AsReadOnly();
 
         // Akumulasi dari objek-objek HasilPanen yang ditambahkan lewat Tambah()
         public decimal TotalPanen
@@ -41,6 +44,57 @@ namespace FLOSSLOOP.Models
             {
                 decimal sisa = _totalFoodLoss - _totalKompos - _totalPakan;
                 return sisa < 0 ? 0 : sisa;
+            }
+        }
+
+        public decimal TotalTerselamatkan
+        {
+            get { return _totalKompos + _totalPakan; }
+        }
+
+        public decimal PersenTerselamatkan
+        {
+            get
+            {
+                if (_totalFoodLoss <= 0)
+                    return 0;
+                return Math.Round(TotalTerselamatkan / _totalFoodLoss * 100m, 1);
+            }
+        }
+
+        public decimal TotalRugiRp
+        {
+            get { return _totalRugiRp; }
+        }
+
+        public decimal TotalNilaiSelamatRp
+        {
+            get { return _totalNilaiSelamatRp; }
+        }
+
+        public string PenyebabDominan
+        {
+            get
+            {
+                var hitung = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+                foreach (HasilPanen h in _data)
+                {
+                    if (h.FoodLossKg <= 0 || string.IsNullOrWhiteSpace(h.PenyebabLoss)) continue;
+                    string p = h.PenyebabLoss.Trim();
+                    hitung[p] = hitung.GetValueOrDefault(p) + 1;
+                }
+                if (hitung.Count == 0) return "-";
+                string terbaik = "-";
+                int maks = 0;
+                foreach (KeyValuePair<string, int> kv in hitung)
+                {
+                    if (kv.Value > maks)
+                    {
+                        maks = kv.Value;
+                        terbaik = kv.Key;
+                    }
+                }
+                return $"{terbaik} ({maks}x)";
             }
         }
 
@@ -91,6 +145,8 @@ namespace FLOSSLOOP.Models
             _totalFoodLoss += h.FoodLossKg;
             _totalKompos += h.AlokasiKomposKg;
             _totalPakan += h.AlokasiPakanKg;
+            _totalRugiRp += h.EstimasiRugiRp;
+            _totalNilaiSelamatRp += h.NilaiTerselamatkanRp;
         }
     }
 }

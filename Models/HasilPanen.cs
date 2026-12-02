@@ -7,11 +7,16 @@ namespace FLOSSLOOP.Models
         private decimal foodLossKg;
         private decimal alokasiKomposKg;
         private decimal alokasiPakanKg;
+        private decimal hargaPerKg;
+
+        public const decimal HargaKomposPerKg = 2000m;
+        public const decimal HargaPakanPerKg = 3500m;
 
         public int Id { get; set; }
         public DateTime Tanggal { get; set; }
         public string Komoditas { get; set; } = "";
         public string Lokasi { get; set; } = "";
+        public string PenyebabLoss { get; set; } = "";
         public int? CreatedBy { get; set; }
 
         public decimal BeratPanen
@@ -71,6 +76,53 @@ namespace FLOSSLOOP.Models
                 }
                 alokasiPakanKg = value;
             }
+        }
+
+        public decimal HargaPerKg
+        {
+            get { return hargaPerKg; }
+            set
+            {
+                if (value < 0)
+                {
+                    throw new ArgumentException("Harga per kg tidak boleh negatif.");
+                }
+                hargaPerKg = value;
+            }
+        }
+
+        public decimal HargaEfektif
+        {
+            get { return HargaPerKg > 0 ? HargaPerKg : HargaAcuan(Komoditas); }
+        }
+
+        public decimal PersenSusut
+        {
+            get { return BeratPanen <= 0 ? 0 : Math.Round(FoodLossKg / BeratPanen * 100m, 1); }
+        }
+
+        public decimal EstimasiRugiRp
+        {
+            get { return Math.Round(FoodLossKg * HargaEfektif, 0); }
+        }
+
+        public decimal NilaiTerselamatkanRp
+        {
+            get { return Math.Round(AlokasiKomposKg * HargaKomposPerKg + AlokasiPakanKg * HargaPakanPerKg, 0); }
+        }
+
+        public static decimal HargaAcuan(string komoditas)
+        {
+            return komoditas.Trim().ToLowerInvariant() switch
+            {
+                "bayam" => 8000m,
+                "kangkung" => 7000m,
+                "tomat" => 12000m,
+                "cabai" => 35000m,
+                "wortel" => 14000m,
+                "sawi" => 9000m,
+                _ => 10000m
+            };
         }
 
         public decimal SisaFoodLossKg

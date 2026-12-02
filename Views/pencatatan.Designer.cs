@@ -36,6 +36,12 @@ namespace FLOSSLOOP.Views
             this.fieldDistribusi = new System.Windows.Forms.Panel();
             this.lblDistribusi = new System.Windows.Forms.Label();
             this.txtBeratDistribusi = new System.Windows.Forms.TextBox();
+            this.fieldPenyebab = new System.Windows.Forms.Panel();
+            this.lblPenyebab = new System.Windows.Forms.Label();
+            this.cmbPenyebab = new System.Windows.Forms.ComboBox();
+            this.fieldHarga = new System.Windows.Forms.Panel();
+            this.lblHarga = new System.Windows.Forms.Label();
+            this.txtHargaPerKg = new System.Windows.Forms.TextBox();
             this.panelTombol = new System.Windows.Forms.FlowLayoutPanel();
             this.btnSimpan = new System.Windows.Forms.Button();
             this.btnHapus = new System.Windows.Forms.Button();
@@ -49,6 +55,9 @@ namespace FLOSSLOOP.Views
             this.kolPanen = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.kolDistribusi = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.kolFoodLoss = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.kolSusut = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.kolPenyebab = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.kolRugi = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.panelKonten.SuspendLayout();
             this.grpInput.SuspendLayout();
             this.tblInput.SuspendLayout();
@@ -58,6 +67,8 @@ namespace FLOSSLOOP.Views
             this.fieldBerat.SuspendLayout();
             this.fieldFoodLoss.SuspendLayout();
             this.fieldDistribusi.SuspendLayout();
+            this.fieldPenyebab.SuspendLayout();
+            this.fieldHarga.SuspendLayout();
             this.panelTombol.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvPanen)).BeginInit();
             this.SuspendLayout();
@@ -93,11 +104,11 @@ namespace FLOSSLOOP.Views
             this.grpInput.BackColor = System.Drawing.Color.White;
             this.grpInput.Controls.Add(this.tblInput);
             this.grpInput.Dock = System.Windows.Forms.DockStyle.Top;
-            this.grpInput.Height = 170;
+            this.grpInput.Height = 224;
             this.grpInput.Location = new System.Drawing.Point(24, 64);
             this.grpInput.Name = "grpInput";
             this.grpInput.Padding = new System.Windows.Forms.Padding(10, 8, 10, 8);
-            this.grpInput.Size = new System.Drawing.Size(792, 170);
+            this.grpInput.Size = new System.Drawing.Size(792, 224);
             this.grpInput.TabIndex = 1;
             this.grpInput.TabStop = false;
             this.grpInput.Text = "Input Hasil Panen";
@@ -115,15 +126,18 @@ namespace FLOSSLOOP.Views
             this.tblInput.Controls.Add(this.fieldBerat, 3, 0);
             this.tblInput.Controls.Add(this.fieldFoodLoss, 0, 1);
             this.tblInput.Controls.Add(this.fieldDistribusi, 1, 1);
-            this.tblInput.Controls.Add(this.panelTombol, 2, 1);
-            this.tblInput.SetColumnSpan(this.panelTombol, 2);
+            this.tblInput.Controls.Add(this.fieldPenyebab, 2, 1);
+            this.tblInput.Controls.Add(this.fieldHarga, 3, 1);
+            this.tblInput.Controls.Add(this.panelTombol, 0, 2);
+            this.tblInput.SetColumnSpan(this.panelTombol, 4);
             this.tblInput.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tblInput.Location = new System.Drawing.Point(10, 29);
             this.tblInput.Name = "tblInput";
-            this.tblInput.RowCount = 2;
-            this.tblInput.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tblInput.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tblInput.Size = new System.Drawing.Size(772, 133);
+            this.tblInput.RowCount = 3;
+            this.tblInput.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 35F));
+            this.tblInput.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 35F));
+            this.tblInput.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 30F));
+            this.tblInput.Size = new System.Drawing.Size(772, 187);
             this.tblInput.TabIndex = 0;
             // 
             // fieldTanggal
@@ -315,17 +329,79 @@ namespace FLOSSLOOP.Views
             this.txtBeratDistribusi.TabIndex = 1;
             this.txtBeratDistribusi.Text = "0.0";
             // 
+            // fieldPenyebab
+            // 
+            this.fieldPenyebab.Controls.Add(this.cmbPenyebab);
+            this.fieldPenyebab.Controls.Add(this.lblPenyebab);
+            this.fieldPenyebab.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.fieldPenyebab.Location = new System.Drawing.Point(389, 69);
+            this.fieldPenyebab.Name = "fieldPenyebab";
+            this.fieldPenyebab.Padding = new System.Windows.Forms.Padding(0, 0, 14, 0);
+            this.fieldPenyebab.Size = new System.Drawing.Size(187, 60);
+            this.fieldPenyebab.TabIndex = 6;
+            // 
+            // lblPenyebab
+            // 
+            this.lblPenyebab.Dock = System.Windows.Forms.DockStyle.Top;
+            this.lblPenyebab.Height = 26;
+            this.lblPenyebab.Location = new System.Drawing.Point(0, 0);
+            this.lblPenyebab.Name = "lblPenyebab";
+            this.lblPenyebab.Size = new System.Drawing.Size(173, 26);
+            this.lblPenyebab.TabIndex = 0;
+            this.lblPenyebab.Text = "Penyebab Food Loss";
+            this.lblPenyebab.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
+            // 
+            // cmbPenyebab
+            // 
+            this.cmbPenyebab.Dock = System.Windows.Forms.DockStyle.Top;
+            this.cmbPenyebab.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbPenyebab.Items.AddRange(new object[] { "Tidak Ada", "Hama/Penyakit", "Memar Pascapanen", "Sortasi/Ukuran", "Penyimpanan/Busuk", "Telat Distribusi", "Lainnya" });
+            this.cmbPenyebab.Location = new System.Drawing.Point(0, 26);
+            this.cmbPenyebab.Name = "cmbPenyebab";
+            this.cmbPenyebab.Size = new System.Drawing.Size(173, 28);
+            this.cmbPenyebab.TabIndex = 1;
+            // 
+            // fieldHarga
+            // 
+            this.fieldHarga.Controls.Add(this.txtHargaPerKg);
+            this.fieldHarga.Controls.Add(this.lblHarga);
+            this.fieldHarga.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.fieldHarga.Location = new System.Drawing.Point(582, 69);
+            this.fieldHarga.Name = "fieldHarga";
+            this.fieldHarga.Padding = new System.Windows.Forms.Padding(0, 0, 14, 0);
+            this.fieldHarga.Size = new System.Drawing.Size(187, 60);
+            this.fieldHarga.TabIndex = 7;
+            // 
+            // lblHarga
+            // 
+            this.lblHarga.Dock = System.Windows.Forms.DockStyle.Top;
+            this.lblHarga.Height = 26;
+            this.lblHarga.Location = new System.Drawing.Point(0, 0);
+            this.lblHarga.Name = "lblHarga";
+            this.lblHarga.Size = new System.Drawing.Size(173, 26);
+            this.lblHarga.TabIndex = 0;
+            this.lblHarga.Text = "Harga Jual/kg (Rp)";
+            this.lblHarga.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
+            // 
+            // txtHargaPerKg
+            // 
+            this.txtHargaPerKg.Dock = System.Windows.Forms.DockStyle.Top;
+            this.txtHargaPerKg.Location = new System.Drawing.Point(0, 26);
+            this.txtHargaPerKg.Name = "txtHargaPerKg";
+            this.txtHargaPerKg.Size = new System.Drawing.Size(173, 27);
+            this.txtHargaPerKg.TabIndex = 1;
+            // 
             // panelTombol
             // 
             this.panelTombol.Controls.Add(this.btnSimpan);
             this.panelTombol.Controls.Add(this.btnHapus);
             this.panelTombol.Controls.Add(this.btnReset);
             this.panelTombol.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelTombol.Location = new System.Drawing.Point(389, 69);
+            this.panelTombol.Location = new System.Drawing.Point(3, 132);
             this.panelTombol.Name = "panelTombol";
-            this.panelTombol.Padding = new System.Windows.Forms.Padding(0, 18, 0, 0);
-            this.panelTombol.Size = new System.Drawing.Size(380, 61);
-            this.panelTombol.TabIndex = 6;
+            this.panelTombol.Padding = new System.Windows.Forms.Padding(0, 8, 0, 0);
+            this.panelTombol.Size = new System.Drawing.Size(766, 52);
+            this.panelTombol.TabIndex = 8;
             // 
             // btnSimpan
             // 
@@ -406,7 +482,10 @@ namespace FLOSSLOOP.Views
             this.kolLokasi,
             this.kolPanen,
             this.kolDistribusi,
-            this.kolFoodLoss});
+            this.kolFoodLoss,
+            this.kolSusut,
+            this.kolPenyebab,
+            this.kolRugi});
             this.dgvPanen.DefaultCellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(204, 232, 255);
             this.dgvPanen.DefaultCellStyle.SelectionForeColor = System.Drawing.Color.Black;
             this.dgvPanen.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -464,12 +543,30 @@ namespace FLOSSLOOP.Views
             this.kolFoodLoss.MinimumWidth = 110;
             this.kolFoodLoss.Name = "FoodLossKg";
             // 
+            // kolSusut
+            // 
+            this.kolSusut.HeaderText = "Susut (%)";
+            this.kolSusut.MinimumWidth = 80;
+            this.kolSusut.Name = "SusutPersen";
+            // 
+            // kolPenyebab
+            // 
+            this.kolPenyebab.HeaderText = "Penyebab Loss";
+            this.kolPenyebab.MinimumWidth = 130;
+            this.kolPenyebab.Name = "PenyebabLoss";
+            // 
+            // kolRugi
+            // 
+            this.kolRugi.HeaderText = "Est. Rugi (Rp)";
+            this.kolRugi.MinimumWidth = 110;
+            this.kolRugi.Name = "EstimasiRugiRp";
+            // 
             // FormPencatatan
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(244, 245, 247);
-            this.ClientSize = new System.Drawing.Size(840, 640);
+            this.ClientSize = new System.Drawing.Size(1056, 668);
             this.Controls.Add(this.panelKonten);
             this.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.MinimumSize = new System.Drawing.Size(680, 560);
@@ -485,6 +582,8 @@ namespace FLOSSLOOP.Views
             this.fieldBerat.ResumeLayout(false);
             this.fieldFoodLoss.ResumeLayout(false);
             this.fieldDistribusi.ResumeLayout(false);
+            this.fieldPenyebab.ResumeLayout(false);
+            this.fieldHarga.ResumeLayout(false);
             this.panelTombol.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dgvPanen)).EndInit();
             this.ResumeLayout(false);
@@ -514,6 +613,12 @@ namespace FLOSSLOOP.Views
         private System.Windows.Forms.Panel fieldDistribusi;
         private System.Windows.Forms.Label lblDistribusi;
         private System.Windows.Forms.TextBox txtBeratDistribusi;
+        private System.Windows.Forms.Panel fieldPenyebab;
+        private System.Windows.Forms.Label lblPenyebab;
+        private System.Windows.Forms.ComboBox cmbPenyebab;
+        private System.Windows.Forms.Panel fieldHarga;
+        private System.Windows.Forms.Label lblHarga;
+        private System.Windows.Forms.TextBox txtHargaPerKg;
         private System.Windows.Forms.FlowLayoutPanel panelTombol;
         private System.Windows.Forms.Button btnSimpan;
         private System.Windows.Forms.Button btnHapus;
@@ -527,5 +632,8 @@ namespace FLOSSLOOP.Views
         private System.Windows.Forms.DataGridViewTextBoxColumn kolPanen;
         private System.Windows.Forms.DataGridViewTextBoxColumn kolDistribusi;
         private System.Windows.Forms.DataGridViewTextBoxColumn kolFoodLoss;
+        private System.Windows.Forms.DataGridViewTextBoxColumn kolSusut;
+        private System.Windows.Forms.DataGridViewTextBoxColumn kolPenyebab;
+        private System.Windows.Forms.DataGridViewTextBoxColumn kolRugi;
     }
 }

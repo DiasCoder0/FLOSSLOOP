@@ -41,11 +41,22 @@ namespace FLOSSLOOP.Views
 
             TerapkanHakAkses();
 
+            cmbKomoditas.SelectedIndexChanged += delegate
+            {
+                if (_selectedId == 0 && !string.IsNullOrWhiteSpace(cmbKomoditas.Text))
+                {
+                    txtHargaPerKg.Text = HasilPanen.HargaAcuan(cmbKomoditas.Text).ToString("F0", CultureInfo.InvariantCulture);
+                }
+            };
+            cmbPenyebab.SelectedIndex = 0;
+
             this.Load += FormPencatatan_Load;
         }
 
         private void FormPencatatan_Load(object? sender, EventArgs e)
         {
+            if (cmbKomoditas.SelectedIndex < 0 && cmbKomoditas.Items.Count > 0)
+                cmbKomoditas.SelectedIndex = 0;
             MuatData();
         }
 
@@ -64,6 +75,8 @@ namespace FLOSSLOOP.Views
             txtLokasi.ReadOnly = true;
             txtBeratPanen.ReadOnly = true;
             txtFoodLossKg.ReadOnly = true;
+            cmbPenyebab.Enabled = false;
+            txtHargaPerKg.ReadOnly = true;
             btnSimpan.Enabled = false;
             btnHapus.Enabled = false;
             btnReset.Enabled = false;
@@ -88,12 +101,12 @@ namespace FLOSSLOOP.Views
                 if (modeEdit)
                 {
                     _controller.Ubah(_user, idDiubah, dtpTanggal.Value, cmbKomoditas.Text, txtLokasi.Text,
-                        txtBeratPanen.Text, txtFoodLossKg.Text);
+                        txtBeratPanen.Text, txtFoodLossKg.Text, cmbPenyebab.Text, txtHargaPerKg.Text);
                 }
                 else
                 {
                     _controller.Simpan(_user, dtpTanggal.Value, cmbKomoditas.Text, txtLokasi.Text,
-                        txtBeratPanen.Text, txtFoodLossKg.Text);
+                        txtBeratPanen.Text, txtFoodLossKg.Text, cmbPenyebab.Text, txtHargaPerKg.Text);
                 }
             }
             catch (ArgumentException ex)
@@ -211,6 +224,11 @@ namespace FLOSSLOOP.Views
                 txtBeratPanen.Text = Fmt(h.BeratPanen);
                 txtFoodLossKg.Text = Fmt(h.FoodLossKg);
                 txtBeratDistribusi.Text = Fmt(h.BeratDistribusi);
+                string penyebab = string.IsNullOrWhiteSpace(h.PenyebabLoss) ? "Tidak Ada" : h.PenyebabLoss;
+                if (!cmbPenyebab.Items.Contains(penyebab))
+                    cmbPenyebab.Items.Add(penyebab);
+                cmbPenyebab.SelectedItem = penyebab;
+                txtHargaPerKg.Text = h.HargaEfektif.ToString("F0", CultureInfo.InvariantCulture);
 
                 grpInput.Text = "Edit Hasil Panen (ID #" + h.Id + ")";
                 btnSimpan.Text = "Update";
@@ -241,8 +259,29 @@ namespace FLOSSLOOP.Views
                         h.Lokasi,
                         Fmt(h.BeratPanen),
                         Fmt(h.BeratDistribusi),
-                        Fmt(h.FoodLossKg));
-                    dgvPanen.Rows[idx].Tag = h;
+                        Fmt(h.FoodLossKg),
+                        h.PersenSusut.ToString("F1", CultureInfo.InvariantCulture),
+                        string.IsNullOrWhiteSpace(h.PenyebabLoss) ? "-" : h.PenyebabLoss,
+                        FmtRp(h.EstimasiRugiRp));
+
+                    DataGridViewRow row = dgvPanen.Rows[idx];
+                    row.Tag = h;
+
+                    DataGridViewCell selSusut = row.Cells[kolSusut.Index];
+                    if (h.PersenSusut >= 15m)
+                    {
+                        selSusut.Style.ForeColor = Color.FromArgb(198, 40, 40);
+                        selSusut.Style.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+                    }
+                    else if (h.PersenSusut >= 10m)
+                    {
+                        selSusut.Style.ForeColor = Color.FromArgb(180, 83, 9);
+                        selSusut.Style.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+                    }
+                    else
+                    {
+                        selSusut.Style.ForeColor = Color.FromArgb(46, 125, 50);
+                    }
                 }
                 dgvPanen.ClearSelection();
             }
@@ -270,6 +309,8 @@ namespace FLOSSLOOP.Views
 
             dtpTanggal.Value = DateTime.Today;
             cmbKomoditas.SelectedIndex = 0;
+            cmbPenyebab.SelectedIndex = 0;
+            txtHargaPerKg.Text = HasilPanen.HargaAcuan(cmbKomoditas.Text).ToString("F0", CultureInfo.InvariantCulture);
             txtLokasi.Clear();
             txtBeratPanen.Clear();
             txtFoodLossKg.Clear();
@@ -282,6 +323,11 @@ namespace FLOSSLOOP.Views
         private static string Fmt(decimal nilai)
         {
             return nilai.ToString("F1", CultureInfo.InvariantCulture);
+        }
+
+        private static string FmtRp(decimal nilai)
+        {
+            return "Rp " + nilai.ToString("N0", CultureInfo.GetCultureInfo("id-ID"));
         }
     }
 }

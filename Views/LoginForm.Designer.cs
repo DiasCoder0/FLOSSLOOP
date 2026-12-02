@@ -56,7 +56,7 @@
             this.panelKiri.Location = new System.Drawing.Point(0, 0);
             this.panelKiri.Margin = new System.Windows.Forms.Padding(0);
             this.panelKiri.Name = "panelKiri";
-            this.panelKiri.Size = new System.Drawing.Size(1060, 640);
+            this.panelKiri.Size = new System.Drawing.Size(1280, 720);
             this.panelKiri.TabIndex = 1;
 
             //
@@ -66,10 +66,10 @@
             this.panelKanan.BackColor = System.Drawing.Color.White;
             this.panelKanan.Controls.Add(this.lblBrand);
             this.panelKanan.Controls.Add(this.panelCard);
-            this.panelKanan.Location = new System.Drawing.Point(530, 0);
+            this.panelKanan.Location = new System.Drawing.Point(640, 0);
             this.panelKanan.Margin = new System.Windows.Forms.Padding(0);
             this.panelKanan.Name = "panelKanan";
-            this.panelKanan.Size = new System.Drawing.Size(530, 640);
+            this.panelKanan.Size = new System.Drawing.Size(640, 720);
             this.panelKanan.TabIndex = 0;
 
             //
@@ -79,7 +79,7 @@
             this.lblBrand.AutoSize = true;
             this.lblBrand.Font = new System.Drawing.Font("Segoe UI", 15F, System.Drawing.FontStyle.Bold);
             this.lblBrand.ForeColor = System.Drawing.Color.FromArgb(78, 102, 62);
-            this.lblBrand.Location = new System.Drawing.Point(400, 22);
+            this.lblBrand.Location = new System.Drawing.Point(510, 22);
             this.lblBrand.Name = "lblBrand";
             this.lblBrand.Size = new System.Drawing.Size(102, 28);
             this.lblBrand.TabIndex = 1;
@@ -97,7 +97,7 @@
             this.panelCard.Controls.Add(this.txtEmail);
             this.panelCard.Controls.Add(this.lblEmail);
             this.panelCard.Controls.Add(this.lblJudul);
-            this.panelCard.Location = new System.Drawing.Point(85, 150);
+            this.panelCard.Location = new System.Drawing.Point(140, 190);
             this.panelCard.Name = "panelCard";
             this.panelCard.Size = new System.Drawing.Size(360, 340);
             this.panelCard.TabIndex = 0;
@@ -204,7 +204,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(1060, 640);
+            this.ClientSize = new System.Drawing.Size(1280, 720);
             this.Controls.Add(this.panelKanan);
             this.Controls.Add(this.panelKiri);
             this.DoubleBuffered = true;

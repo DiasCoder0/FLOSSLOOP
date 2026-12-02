@@ -55,6 +55,8 @@ CREATE TABLE IF NOT EXISTS public.hasil_panen (
 	food_loss_kg      NUMERIC(10,2)  NOT NULL CHECK (food_loss_kg >= 0),
 	alokasi_kompos_kg NUMERIC(10,2)  NOT NULL DEFAULT 0 CHECK (alokasi_kompos_kg >= 0),
 	alokasi_pakan_kg  NUMERIC(10,2)  NOT NULL DEFAULT 0 CHECK (alokasi_pakan_kg >= 0),
+	penyebab_loss     VARCHAR(80)    NOT NULL DEFAULT '',
+	harga_per_kg      NUMERIC(12,2)  NOT NULL DEFAULT 0 CHECK (harga_per_kg >= 0),
 	created_by        INT REFERENCES public.users(id) ON DELETE SET NULL,
 	created_at        TIMESTAMP      NOT NULL DEFAULT NOW(),
 	CHECK (food_loss_kg <= berat_panen),
@@ -63,16 +65,26 @@ CREATE TABLE IF NOT EXISTS public.hasil_panen (
 
 ALTER TABLE public.hasil_panen
 	ADD COLUMN IF NOT EXISTS alokasi_kompos_kg NUMERIC(10,2) NOT NULL DEFAULT 0 CHECK (alokasi_kompos_kg >= 0),
-	ADD COLUMN IF NOT EXISTS alokasi_pakan_kg  NUMERIC(10,2) NOT NULL DEFAULT 0 CHECK (alokasi_pakan_kg >= 0);
+	ADD COLUMN IF NOT EXISTS alokasi_pakan_kg  NUMERIC(10,2) NOT NULL DEFAULT 0 CHECK (alokasi_pakan_kg >= 0),
+	ADD COLUMN IF NOT EXISTS penyebab_loss     VARCHAR(80)   NOT NULL DEFAULT '',
+	ADD COLUMN IF NOT EXISTS harga_per_kg      NUMERIC(12,2) NOT NULL DEFAULT 0 CHECK (harga_per_kg >= 0);
 
 -- Insert data contoh (hanya jika tabel masih kosong, supaya tidak dobel saat dijalankan ulang)
-INSERT INTO public.hasil_panen (tanggal, komoditas, lokasi, berat_panen, food_loss_kg, created_by)
+INSERT INTO public.hasil_panen (tanggal, komoditas, lokasi, berat_panen, food_loss_kg, alokasi_kompos_kg, alokasi_pakan_kg, penyebab_loss, harga_per_kg, created_by)
 SELECT * FROM (VALUES
-	(DATE '2026-11-10', 'Bayam',    'Blok A1', 120.0, 12.0, 2),
-	(DATE '2026-11-11', 'Kangkung', 'Blok B2',  85.0,  8.5, 2),
-	(DATE '2026-11-12', 'Tomat',    'Blok C1', 200.0, 22.0, 2),
-	(DATE '2026-11-13', 'Cabai',    'Blok D3',  60.0,  6.0, 2)
-) AS contoh(tanggal, komoditas, lokasi, berat_panen, food_loss_kg, created_by)
+	(DATE '2026-11-10', 'Bayam',    'Blok A1', 125.0, 10.0,  6.0, 4.0, 'Memar Pascapanen',   8000.0, 2),
+	(DATE '2026-11-11', 'Kangkung', 'Blok B2',  90.0,  8.0,  5.0, 0.0, 'Penyimpanan/Busuk',  7000.0, 2),
+	(DATE '2026-11-12', 'Tomat',    'Blok C1', 200.0, 24.0, 12.0, 6.0, 'Hama/Penyakit',     12000.0, 2),
+	(DATE '2026-11-13', 'Cabai',    'Blok D3',  80.0, 10.0,  0.0, 0.0, 'Sortasi/Ukuran',    35000.0, 2),
+	(DATE '2026-11-16', 'Wortel',   'Blok B1', 150.0, 10.0,  7.0, 3.0, 'Sortasi/Ukuran',    14000.0, 2),
+	(DATE '2026-11-18', 'Sawi',     'Blok A2', 150.0, 25.0, 10.0, 5.0, 'Penyimpanan/Busuk',  9000.0, 2),
+	(DATE '2026-11-20', 'Tomat',    'Blok C1', 180.0, 32.0,  0.0, 0.0, 'Hama/Penyakit',     12000.0, 2),
+	(DATE '2026-11-22', 'Bayam',    'Blok A1', 110.0,  0.0,  0.0, 0.0, '',                   8000.0, 2),
+	(DATE '2026-11-24', 'Cabai',    'Blok D3',  70.0,  9.0,  6.0, 0.0, 'Telat Distribusi',  35000.0, 2),
+	(DATE '2026-11-26', 'Kangkung', 'Blok B2', 100.0, 11.0,  0.0, 0.0, 'Memar Pascapanen',   7000.0, 2),
+	(DATE '2026-11-29', 'Wortel',   'Blok B1', 140.0,  8.0,  4.0, 4.0, 'Sortasi/Ukuran',    14000.0, 2),
+	(DATE '2026-12-01', 'Sawi',     'Blok A2', 120.0, 18.0,  8.0, 4.0, 'Telat Distribusi',   9000.0, 2)
+) AS contoh(tanggal, komoditas, lokasi, berat_panen, food_loss_kg, alokasi_kompos_kg, alokasi_pakan_kg, penyebab_loss, harga_per_kg, created_by)
 WHERE NOT EXISTS (SELECT 1 FROM public.hasil_panen);
 
 -- =====================================================
