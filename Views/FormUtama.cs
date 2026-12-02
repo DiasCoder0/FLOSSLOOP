@@ -3,41 +3,49 @@ using FLOSSLOOP.Models;
 namespace FLOSSLOOP.Views
 {
     /// <summary>
-    /// Jendela induk: menyimpan satu sidebar tunggal dan menukar form konten di dalam PanelUtama.
+    /// Jendela induk: menyimpan sidebar gelap tunggal, top bar putih, dan menukar form konten di dalam PanelUtama.
     /// </summary>
     public partial class FormUtama : Form
     {
         private User? _user;
-        private readonly Color _hijau = Color.FromArgb(46, 125, 50);
-        private readonly Color _hijauMuda = Color.FromArgb(232, 245, 233);
-        private readonly Color _abuTerkunci = Color.FromArgb(71, 85, 105);
+        private readonly Color _sidebarBg = Color.FromArgb(38, 46, 53);
+        private readonly Color _sidebarAktifBg = Color.FromArgb(31, 38, 44);
+        private readonly Color _aksenHijau = Color.FromArgb(46, 204, 113);
+        private readonly Color _teksMenu = Color.FromArgb(154, 165, 175);
+        private readonly Color _teksTerkunci = Color.FromArgb(95, 106, 116);
+        private readonly Color _aksenKeluar = Color.FromArgb(224, 90, 43);
 
         public FormUtama()
         {
             InitializeComponent();
+            UiHelper.TerapkanPill(btnKeluar, _aksenKeluar);
             TampilkanLogin();
         }
 
-        /// <summary>Mulai sesi user setelah login berhasil dan tampilkan sidebar.</summary>
+        /// <summary>Mulai sesi user setelah login berhasil dan tampilkan sidebar + top bar.</summary>
         public void MulaiSesi(User user)
         {
             _user = user;
             PerbaruiInfoUser();
             TerapkanHakAksesSidebar();
             panelSidebar.Visible = true;
+            panelTopBar.Visible = true;
             BukaPencatatan();
         }
 
-        /// <summary>Perbarui nama & role user di sidebar (mis. setelah edit profil sendiri).</summary>
+        /// <summary>Perbarui nama & role user di sidebar dan top bar.</summary>
         public void PerbaruiInfoUser()
         {
             if (_user == null) return;
-            lblUser.Text = _user.Nama + Environment.NewLine + "(" + _user.Role + ")";
+            lblUserNama.Text = _user.Nama;
+            lblUserRole.Text = _user.Role;
+            lblRingkasRole.Text = _user.Nama + "  •  " + _user.Role;
         }
 
         public void BukaPencatatan()
         {
             if (_user == null) return;
+            lblHalamanAktif.Text = "Pencatatan Hasil Panen";
             TandaiMenuAktif(btnPencatatan);
             BukaFormDiPanel(new FormPencatatan(_user, this));
         }
@@ -45,6 +53,7 @@ namespace FLOSSLOOP.Views
         public void BukaAlokasi()
         {
             if (_user == null) return;
+            lblHalamanAktif.Text = "Alokasi Food Loss";
             TandaiMenuAktif(btnAlokasi);
             BukaFormDiPanel(new FormAlokasiFoodLoss(_user, this));
         }
@@ -58,6 +67,7 @@ namespace FLOSSLOOP.Views
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
+            lblHalamanAktif.Text = "Laporan Hasil Panen";
             TandaiMenuAktif(btnLaporan);
             BukaFormDiPanel(new FormLaporan(_user, this));
         }
@@ -65,6 +75,9 @@ namespace FLOSSLOOP.Views
         public void BukaManajemenAkun()
         {
             if (_user == null) return;
+            lblHalamanAktif.Text = _user.CanAccess("CRUD_User")
+                ? "Manajemen Akun Pengguna"
+                : "Profil Akun Saya";
             TandaiMenuAktif(btnManajemen);
             BukaFormDiPanel(new FormManajemenAkun(_user, this));
         }
@@ -103,6 +116,7 @@ namespace FLOSSLOOP.Views
         private void TampilkanLogin()
         {
             panelSidebar.Visible = false;
+            panelTopBar.Visible = false;
             BukaFormDiPanel(new LoginForm(this));
         }
 
@@ -112,11 +126,11 @@ namespace FLOSSLOOP.Views
 
             if (_user.CanAccess("View_Laporan"))
             {
-                btnLaporan.Text = "Laporan Hasil Panen";
+                btnLaporan.Text = "Laporan Panen";
             }
             else
             {
-                btnLaporan.Text = "Laporan Hasil Panen\n(terkunci)";
+                btnLaporan.Text = "Laporan (terkunci)";
             }
 
             btnManajemen.Text = _user.CanAccess("CRUD_User")
@@ -129,19 +143,23 @@ namespace FLOSSLOOP.Views
             Button[] semuaMenu = { btnPencatatan, btnAlokasi, btnLaporan, btnManajemen };
             foreach (Button menu in semuaMenu)
             {
-                menu.BackColor = Color.White;
-                menu.ForeColor = Color.Black;
+                menu.BackColor = _sidebarBg;
+                menu.ForeColor = _teksMenu;
                 menu.Font = new Font("Segoe UI", 10F);
             }
 
             if (_user != null && !_user.CanAccess("View_Laporan"))
             {
-                btnLaporan.ForeColor = _abuTerkunci;
+                btnLaporan.ForeColor = _teksTerkunci;
             }
 
-            aktif.BackColor = _hijauMuda;
-            aktif.ForeColor = _hijau;
+            aktif.BackColor = _sidebarAktifBg;
+            aktif.ForeColor = _aksenHijau;
             aktif.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+
+            panelIndikator.Top = aktif.Top;
+            panelIndikator.Height = aktif.Height;
+            panelIndikator.BringToFront();
         }
 
         private void btnPencatatan_Click(object? sender, EventArgs e)
@@ -167,19 +185,6 @@ namespace FLOSSLOOP.Views
         private void btnKeluar_Click(object? sender, EventArgs e)
         {
             Keluar();
-        }
-
-        /// <summary>Garis hijau saat tombol sidebar mendapat fokus, supaya terlihat saat pakai keyboard.</summary>
-        private void TombolSidebar_Enter(object? sender, EventArgs e)
-        {
-            Button tombol = (Button)sender!;
-            tombol.FlatAppearance.BorderSize = 2;
-        }
-
-        private void TombolSidebar_Leave(object? sender, EventArgs e)
-        {
-            Button tombol = (Button)sender!;
-            tombol.FlatAppearance.BorderSize = 0;
         }
     }
 }

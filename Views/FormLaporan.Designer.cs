@@ -85,7 +85,7 @@ namespace FLOSSLOOP.Views
             // 
             // panelKonten
             // 
-            panelKonten.BackColor = Color.FromArgb(240, 240, 240);
+            panelKonten.BackColor = Color.FromArgb(244, 245, 247);
             panelKonten.Controls.Add(dgvRekap);
             panelKonten.Controls.Add(lblTabel);
             panelKonten.Controls.Add(panelRingkasan);
@@ -405,6 +405,7 @@ namespace FLOSSLOOP.Views
             // 
             // grpFilter
             // 
+            grpFilter.BackColor = Color.White;
             grpFilter.Controls.Add(flpFilter);
             grpFilter.Dock = DockStyle.Top;
             grpFilter.Location = new Point(24, 90);
@@ -552,7 +553,7 @@ namespace FLOSSLOOP.Views
             // 
             AutoScaleDimensions = new SizeF(9F, 23F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(240, 240, 240);
+            BackColor = Color.FromArgb(244, 245, 247);
             ClientSize = new Size(840, 589);
             Controls.Add(panelKonten);
             Font = new Font("Segoe UI", 10F);

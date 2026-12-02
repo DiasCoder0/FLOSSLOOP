@@ -33,6 +33,12 @@ namespace FLOSSLOOP.Views
             _controller = new UserController();
             _bisaKelolaSemua = user.CanAccess("CRUD_User");
 
+            btnTambahPegawai.BackColor = Color.White;
+            UiHelper.TerapkanPill(btnSimpan, Color.FromArgb(46, 125, 50));
+            UiHelper.TerapkanPill(btnTambahPegawai, Color.FromArgb(46, 125, 50));
+            UiHelper.TerapkanPill(btnHapus, Color.FromArgb(220, 38, 38));
+            UiHelper.TerapkanGayaTabelFlat(dgvAkun);
+
             TerapkanHakAkses();
 
             this.Load += FormManajemenAkun_Load;

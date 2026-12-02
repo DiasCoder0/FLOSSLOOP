@@ -34,6 +34,12 @@ namespace FLOSSLOOP.Views
             _controller = new AlokasiFoodLossController();
             _bisaEdit = user.CanAccess("CRUD_Alokasi");
 
+            btnResetAlokasi.BackColor = Color.White;
+            btnResetAlokasi.ForeColor = Color.FromArgb(51, 65, 85);
+            UiHelper.TerapkanPill(btnSimpanAlokasi, Color.FromArgb(46, 125, 50));
+            UiHelper.TerapkanPill(btnResetAlokasi, Color.FromArgb(148, 163, 184));
+            UiHelper.TerapkanGayaTabelFlat(dgvAlokasi);
+
             TerapkanHakAkses();
 
             this.Load += FormAlokasiFoodLoss_Load;

@@ -29,6 +29,13 @@ namespace FLOSSLOOP.Views
             _user = user;
             _formUtama = formUtama;
             _controller = new LaporanController();
+
+            btnResetFilter.BackColor = Color.White;
+            btnResetFilter.ForeColor = Color.FromArgb(51, 65, 85);
+            UiHelper.TerapkanPill(btnTerapkan, Color.FromArgb(46, 125, 50));
+            UiHelper.TerapkanPill(btnResetFilter, Color.FromArgb(148, 163, 184));
+            UiHelper.TerapkanGayaTabelFlat(dgvRekap);
+
             this.Load += FormLaporan_Load;
         }
 

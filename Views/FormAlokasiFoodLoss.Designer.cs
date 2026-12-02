@@ -97,7 +97,7 @@ namespace FLOSSLOOP.Views
             //
             // panelKonten
             //
-            this.panelKonten.BackColor = System.Drawing.Color.FromArgb(240, 240, 240);
+            this.panelKonten.BackColor = System.Drawing.Color.FromArgb(244, 245, 247);
             this.panelKonten.Controls.Add(this.dgvAlokasi);
             this.panelKonten.Controls.Add(this.lblDaftar);
             this.panelKonten.Controls.Add(this.grpAlokasi);
@@ -600,7 +600,7 @@ namespace FLOSSLOOP.Views
             //
             // FormAlokasiFoodLoss
             //
-            this.BackColor = System.Drawing.Color.FromArgb(240, 240, 240);
+            this.BackColor = System.Drawing.Color.FromArgb(244, 245, 247);
             this.ClientSize = new System.Drawing.Size(840, 640);
             this.Controls.Add(this.panelKonten);
             this.Font = new System.Drawing.Font("Segoe UI", 10F);

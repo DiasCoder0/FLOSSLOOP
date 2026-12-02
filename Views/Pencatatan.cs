@@ -32,6 +32,13 @@ namespace FLOSSLOOP.Views
             // Pegawai: CRUD_ -> boleh simpan. Pemilik: hanya View_ -> read-only.
             _bisaEdit = user.CanAccess("CRUD_Panen");
 
+            btnReset.BackColor = Color.White;
+            btnReset.ForeColor = Color.FromArgb(51, 65, 85);
+            UiHelper.TerapkanPill(btnSimpan, Color.FromArgb(46, 125, 50));
+            UiHelper.TerapkanPill(btnHapus, Color.FromArgb(220, 38, 38));
+            UiHelper.TerapkanPill(btnReset, Color.FromArgb(148, 163, 184));
+            UiHelper.TerapkanGayaTabelFlat(dgvPanen);
+
             TerapkanHakAkses();
 
             this.Load += FormPencatatan_Load;
