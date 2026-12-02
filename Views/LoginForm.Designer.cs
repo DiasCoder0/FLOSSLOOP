@@ -57,8 +57,8 @@
             this.tblSplit.ColumnCount = 2;
             this.tblSplit.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tblSplit.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tblSplit.Controls.Add(this.panelKiri, 0, 0);
-            this.tblSplit.Controls.Add(this.panelKanan, 1, 0);
+            this.tblSplit.Controls.Add(this.panelKanan, 0, 0);
+            this.tblSplit.Controls.Add(this.panelKiri, 1, 0);
             this.tblSplit.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tblSplit.Location = new System.Drawing.Point(0, 0);
             this.tblSplit.Margin = new System.Windows.Forms.Padding(0);
@@ -77,11 +77,11 @@
             this.panelKiri.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.panelKiri.Controls.Add(this.lblWelcome);
             this.panelKiri.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelKiri.Location = new System.Drawing.Point(0, 0);
+            this.panelKiri.Location = new System.Drawing.Point(530, 0);
             this.panelKiri.Margin = new System.Windows.Forms.Padding(0);
             this.panelKiri.Name = "panelKiri";
             this.panelKiri.Size = new System.Drawing.Size(530, 640);
-            this.panelKiri.TabIndex = 0;
+            this.panelKiri.TabIndex = 1;
 
             //
             // lblWelcome
@@ -103,11 +103,11 @@
             this.panelKanan.Controls.Add(this.panelCard);
             this.panelKanan.Controls.Add(this.lblFooter);
             this.panelKanan.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelKanan.Location = new System.Drawing.Point(530, 0);
+            this.panelKanan.Location = new System.Drawing.Point(0, 0);
             this.panelKanan.Margin = new System.Windows.Forms.Padding(0);
             this.panelKanan.Name = "panelKanan";
             this.panelKanan.Size = new System.Drawing.Size(530, 640);
-            this.panelKanan.TabIndex = 1;
+            this.panelKanan.TabIndex = 0;
 
             //
             // panelCard

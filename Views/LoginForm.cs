@@ -105,7 +105,7 @@ namespace FLOSSLOOP.Views
             panelKiri.Invalidate();
         }
 
-        /// <summary>Gambar ilustrasi di panelKiri secara proporsional (aspect-fill / cover) tanpa gepeng.</summary>
+        /// <summary>Gambar ilustrasi di panelKiri secara proporsional penuh dan ter-crop di sisi kanan.</summary>
         private void panelKiri_Paint(object? sender, PaintEventArgs e)
         {
             Image? img = panelKiri.BackgroundImage;
@@ -117,7 +117,7 @@ namespace FLOSSLOOP.Views
 
             int drawW = (int)Math.Ceiling(img.Width * scale);
             int drawH = (int)Math.Ceiling(img.Height * scale);
-            int drawX = (panelKiri.Width - drawW) / 2;
+            int drawX = panelKiri.Width - drawW;
             int drawY = (panelKiri.Height - drawH) / 2;
 
             e.Graphics.InterpolationMode = InterpolationMode.HighQualityBicubic;
