@@ -15,8 +15,10 @@ namespace FLOSSLOOP.Models
         private decimal _totalFoodLoss;
         private decimal _totalKompos;
         private decimal _totalPakan;
+        private decimal _totalPoc;
+        private decimal _totalEcoenzyme;
 
-        public string Komoditas { get; private set; } = "";
+        public Komoditas? Komoditas { get; private set; }
 
         // Akumulasi dari objek-objek HasilPanen yang ditambahkan lewat Tambah()
         public decimal TotalPanen
@@ -35,11 +37,19 @@ namespace FLOSSLOOP.Models
         {
             get { return _totalPakan; }
         }
+        public decimal TotalPoc
+        {
+            get { return _totalPoc; }
+        }
+        public decimal TotalEcoenzyme
+        {
+            get { return _totalEcoenzyme; }
+        }
         public decimal TotalSisaFoodLoss
         {
             get
             {
-                decimal sisa = _totalFoodLoss - _totalKompos - _totalPakan;
+                decimal sisa = _totalFoodLoss - _totalKompos - _totalPakan - _totalPoc - _totalEcoenzyme;
                 return sisa < 0 ? 0 : sisa;
             }
         }
@@ -75,15 +85,17 @@ namespace FLOSSLOOP.Models
         {
             if (h == null)
                 throw new ArgumentNullException(nameof(h));
+            if (h.Komoditas == null)
+                throw new ArgumentException("Komoditas hasil panen belum ditentukan.");
 
             if (_data.Count == 0)
             {
                 Komoditas = h.Komoditas;
             }
-            else if (Komoditas != h.Komoditas)
+            else if (!string.Equals(Komoditas?.Nama, h.Komoditas.Nama, StringComparison.Ordinal))
             {
                 throw new ArgumentException(
-                    "Rekap " + Komoditas + " tidak bisa menerima komoditas " + h.Komoditas + ".");
+                    "Rekap " + Komoditas?.Nama + " tidak bisa menerima komoditas " + h.Komoditas.Nama + ".");
             }
 
             _data.Add(h);
@@ -91,6 +103,8 @@ namespace FLOSSLOOP.Models
             _totalFoodLoss += h.FoodLossKg;
             _totalKompos += h.AlokasiKomposKg;
             _totalPakan += h.AlokasiPakanKg;
+            _totalPoc += h.AlokasiPocKg;
+            _totalEcoenzyme += h.AlokasiEcoenzymeKg;
         }
     }
 }

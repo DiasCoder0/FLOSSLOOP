@@ -20,8 +20,10 @@ namespace FLOSSLOOP.Repositories
         {
             if (_kolomAlokasiSiap) return;
             const string alter = @"ALTER TABLE public.hasil_panen
-                                       ADD COLUMN IF NOT EXISTS alokasi_kompos_kg NUMERIC(10,2) NOT NULL DEFAULT 0,
-                                       ADD COLUMN IF NOT EXISTS alokasi_pakan_kg  NUMERIC(10,2) NOT NULL DEFAULT 0;";
+                                       ADD COLUMN IF NOT EXISTS alokasi_kompos_kg    NUMERIC(10,2) NOT NULL DEFAULT 0,
+                                       ADD COLUMN IF NOT EXISTS alokasi_pakan_kg     NUMERIC(10,2) NOT NULL DEFAULT 0,
+                                       ADD COLUMN IF NOT EXISTS alokasi_poc_kg       NUMERIC(10,2) NOT NULL DEFAULT 0,
+                                       ADD COLUMN IF NOT EXISTS alokasi_ecoenzyme_kg NUMERIC(10,2) NOT NULL DEFAULT 0;";
             using var cmd = new NpgsqlCommand(alter, conn);
             cmd.ExecuteNonQuery();
             _kolomAlokasiSiap = true;
@@ -32,7 +34,7 @@ namespace FLOSSLOOP.Repositories
             HasilPanen h = new HasilPanen();
             h.Id = reader.GetInt32(0);
             h.Tanggal = reader.GetDateTime(1);
-            h.Komoditas = reader.GetString(2);
+            h.Komoditas = Komoditas.DariNama(reader.GetString(2));
             h.Lokasi = reader.GetString(3);
             h.BeratPanen = reader.GetDecimal(4);
             h.FoodLossKg = reader.GetDecimal(5);
@@ -42,6 +44,8 @@ namespace FLOSSLOOP.Repositories
             }
             h.AlokasiKomposKg = reader.GetDecimal(7);
             h.AlokasiPakanKg = reader.GetDecimal(8);
+            h.AlokasiPocKg = reader.GetDecimal(9);
+            h.AlokasiEcoenzymeKg = reader.GetDecimal(10);
             return h;
         }
 
@@ -54,7 +58,7 @@ namespace FLOSSLOOP.Repositories
             PastikanKolomAlokasi(conn);
 
             const string query = @"SELECT id, tanggal, komoditas, lokasi, berat_panen, food_loss_kg, created_by,
-                                          alokasi_kompos_kg, alokasi_pakan_kg
+                                          alokasi_kompos_kg, alokasi_pakan_kg, alokasi_poc_kg, alokasi_ecoenzyme_kg
                                    FROM hasil_panen
                                    ORDER BY tanggal, id";
             using var cmd = new NpgsqlCommand(query, conn);
@@ -75,7 +79,7 @@ namespace FLOSSLOOP.Repositories
             PastikanKolomAlokasi(conn);
 
             const string query = @"SELECT id, tanggal, komoditas, lokasi, berat_panen, food_loss_kg, created_by,
-                                          alokasi_kompos_kg, alokasi_pakan_kg
+                                          alokasi_kompos_kg, alokasi_pakan_kg, alokasi_poc_kg, alokasi_ecoenzyme_kg
                                    FROM hasil_panen
                                    WHERE id = @id";
             using var cmd = new NpgsqlCommand(query, conn);
@@ -100,7 +104,7 @@ namespace FLOSSLOOP.Repositories
                                    VALUES (@tgl, @kom, @lok, @panen, @loss, @by)";
             using var cmd = new NpgsqlCommand(query, conn);
             cmd.Parameters.AddWithValue("tgl", NpgsqlDbType.Date, h.Tanggal.Date);
-            cmd.Parameters.AddWithValue("kom", h.Komoditas);
+            cmd.Parameters.AddWithValue("kom", h.Komoditas?.Nama ?? throw new InvalidOperationException("Komoditas wajib diisi."));
             cmd.Parameters.AddWithValue("lok", h.Lokasi);
             cmd.Parameters.AddWithValue("panen", h.BeratPanen);
             cmd.Parameters.AddWithValue("loss", h.FoodLossKg);
@@ -127,12 +131,14 @@ namespace FLOSSLOOP.Repositories
                                        lokasi = @lok,
                                        berat_panen = @panen,
                                        food_loss_kg = @loss,
-                                       alokasi_kompos_kg = CASE WHEN alokasi_kompos_kg + alokasi_pakan_kg > @loss THEN 0 ELSE alokasi_kompos_kg END,
-                                       alokasi_pakan_kg  = CASE WHEN alokasi_kompos_kg + alokasi_pakan_kg > @loss THEN 0 ELSE alokasi_pakan_kg END
+                                       alokasi_kompos_kg    = CASE WHEN alokasi_kompos_kg + alokasi_pakan_kg + alokasi_poc_kg + alokasi_ecoenzyme_kg > @loss THEN 0 ELSE alokasi_kompos_kg END,
+                                       alokasi_pakan_kg     = CASE WHEN alokasi_kompos_kg + alokasi_pakan_kg + alokasi_poc_kg + alokasi_ecoenzyme_kg > @loss THEN 0 ELSE alokasi_pakan_kg END,
+                                       alokasi_poc_kg       = CASE WHEN alokasi_kompos_kg + alokasi_pakan_kg + alokasi_poc_kg + alokasi_ecoenzyme_kg > @loss THEN 0 ELSE alokasi_poc_kg END,
+                                       alokasi_ecoenzyme_kg = CASE WHEN alokasi_kompos_kg + alokasi_pakan_kg + alokasi_poc_kg + alokasi_ecoenzyme_kg > @loss THEN 0 ELSE alokasi_ecoenzyme_kg END
                                    WHERE id = @id";
             using var cmd = new NpgsqlCommand(query, conn);
             cmd.Parameters.AddWithValue("tgl", NpgsqlDbType.Date, h.Tanggal.Date);
-            cmd.Parameters.AddWithValue("kom", h.Komoditas);
+            cmd.Parameters.AddWithValue("kom", h.Komoditas?.Nama ?? throw new InvalidOperationException("Komoditas wajib diisi."));
             cmd.Parameters.AddWithValue("lok", h.Lokasi);
             cmd.Parameters.AddWithValue("panen", h.BeratPanen);
             cmd.Parameters.AddWithValue("loss", h.FoodLossKg);
@@ -144,7 +150,8 @@ namespace FLOSSLOOP.Repositories
             }
         }
 
-        public void UpdateAlokasi(int id, decimal alokasiKomposKg, decimal alokasiPakanKg)
+        public void UpdateAlokasi(int id, decimal alokasiKomposKg, decimal alokasiPakanKg,
+            decimal alokasiPocKg, decimal alokasiEcoenzymeKg)
         {
             using var conn = _db.CreateConnection();
             conn.Open();
@@ -152,11 +159,15 @@ namespace FLOSSLOOP.Repositories
 
             const string query = @"UPDATE hasil_panen
                                    SET alokasi_kompos_kg = @kompos,
-                                       alokasi_pakan_kg = @pakan
+                                       alokasi_pakan_kg = @pakan,
+                                       alokasi_poc_kg = @poc,
+                                       alokasi_ecoenzyme_kg = @ecoenzyme
                                    WHERE id = @id";
             using var cmd = new NpgsqlCommand(query, conn);
             cmd.Parameters.AddWithValue("kompos", alokasiKomposKg);
             cmd.Parameters.AddWithValue("pakan", alokasiPakanKg);
+            cmd.Parameters.AddWithValue("poc", alokasiPocKg);
+            cmd.Parameters.AddWithValue("ecoenzyme", alokasiEcoenzymeKg);
             cmd.Parameters.AddWithValue("id", id);
 
             if (cmd.ExecuteNonQuery() == 0)
@@ -226,7 +237,7 @@ namespace FLOSSLOOP.Repositories
             PastikanKolomAlokasi(conn);
 
             const string query = @"SELECT id, tanggal, komoditas, lokasi, berat_panen, food_loss_kg, created_by,
-                                          alokasi_kompos_kg, alokasi_pakan_kg
+                                          alokasi_kompos_kg, alokasi_pakan_kg, alokasi_poc_kg, alokasi_ecoenzyme_kg
                                    FROM hasil_panen
                                    WHERE tanggal >= @dari
                                      AND tanggal <= @sampai
@@ -242,14 +253,15 @@ namespace FLOSSLOOP.Repositories
             while (reader.Read())
             {
                 HasilPanen h = BacaBaris(reader);
+                string namaKomoditas = h.Komoditas?.Nama ?? "";
 
-                if (!grup.ContainsKey(h.Komoditas))
+                if (!grup.ContainsKey(namaKomoditas))
                 {
-                    grup[h.Komoditas] = new LaporanPanen();
-                    urutan.Add(h.Komoditas);
+                    grup[namaKomoditas] = new LaporanPanen();
+                    urutan.Add(namaKomoditas);
                 }
 
-                grup[h.Komoditas].Tambah(h);
+                grup[namaKomoditas].Tambah(h);
             }
 
             List<LaporanPanen> rekap = new List<LaporanPanen>();

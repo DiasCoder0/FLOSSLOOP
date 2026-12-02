@@ -202,11 +202,12 @@ namespace FLOSSLOOP.Views
                 HasilPanen h = (HasilPanen)dgvPanen.Rows[e.RowIndex].Tag!;
                 _selectedId = h.Id;
                 dtpTanggal.Value = h.Tanggal;
-                if (!cmbKomoditas.Items.Contains(h.Komoditas))
+                string namaKomoditas = h.Komoditas?.Nama ?? "";
+                if (!string.IsNullOrEmpty(namaKomoditas) && !cmbKomoditas.Items.Contains(namaKomoditas))
                 {
-                    cmbKomoditas.Items.Add(h.Komoditas);
+                    cmbKomoditas.Items.Add(namaKomoditas);
                 }
-                cmbKomoditas.SelectedItem = h.Komoditas;
+                cmbKomoditas.SelectedItem = namaKomoditas;
                 txtLokasi.Text = h.Lokasi;
                 txtBeratPanen.Text = Fmt(h.BeratPanen);
                 txtFoodLossKg.Text = Fmt(h.FoodLossKg);
@@ -237,7 +238,7 @@ namespace FLOSSLOOP.Views
                     int idx = dgvPanen.Rows.Add(
                         no++,
                         h.Tanggal.ToString("dd/MM/yyyy"),
-                        h.Komoditas,
+                        h.Komoditas?.Nama ?? "",
                         h.Lokasi,
                         Fmt(h.BeratPanen),
                         Fmt(h.BeratDistribusi),

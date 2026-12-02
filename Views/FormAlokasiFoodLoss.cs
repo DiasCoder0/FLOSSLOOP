@@ -61,6 +61,8 @@ namespace FLOSSLOOP.Views
             grpAlokasi.Text = "Kalkulasi Alokasi Food Loss (hanya lihat - role " + _user.Role + ")";
             txtPersenKompos.ReadOnly = true;
             txtPersenPakan.ReadOnly = true;
+            txtPersenPoc.ReadOnly = true;
+            txtPersenEcoenzyme.ReadOnly = true;
             btnSimpanAlokasi.Enabled = false;
             btnResetAlokasi.Enabled = false;
         }
@@ -78,6 +80,8 @@ namespace FLOSSLOOP.Views
                 decimal totalLoss = 0;
                 decimal totalKompos = 0;
                 decimal totalPakan = 0;
+                decimal totalPoc = 0;
+                decimal totalEcoenzyme = 0;
                 int no = 1;
                 int barisDipilih = 0;
 
@@ -86,6 +90,8 @@ namespace FLOSSLOOP.Views
                     totalLoss += h.FoodLossKg;
                     totalKompos += h.AlokasiKomposKg;
                     totalPakan += h.AlokasiPakanKg;
+                    totalPoc += h.AlokasiPocKg;
+                    totalEcoenzyme += h.AlokasiEcoenzymeKg;
 
                     string status;
                     if (!h.SudahDialokasi)
@@ -104,11 +110,13 @@ namespace FLOSSLOOP.Views
                     int idx = dgvAlokasi.Rows.Add(
                         no++,
                         h.Tanggal.ToString("dd/MM/yyyy"),
-                        h.Komoditas,
+                        h.Komoditas?.Nama ?? "",
                         h.Lokasi,
                         Fmt(h.FoodLossKg),
                         Fmt(h.AlokasiKomposKg),
                         Fmt(h.AlokasiPakanKg),
+                        Fmt(h.AlokasiPocKg),
+                        Fmt(h.AlokasiEcoenzymeKg),
                         Fmt(h.SisaFoodLossKg),
                         status);
                     dgvAlokasi.Rows[idx].Tag = h;
@@ -122,6 +130,8 @@ namespace FLOSSLOOP.Views
                 lblTotalFoodLoss.Text = Fmt(totalLoss);
                 lblTotalKompos.Text = Fmt(totalKompos);
                 lblTotalPakan.Text = Fmt(totalPakan);
+                lblTotalPoc.Text = Fmt(totalPoc);
+                lblTotalEcoenzyme.Text = Fmt(totalEcoenzyme);
 
                 if (dgvAlokasi.Rows.Count > 0)
                 {
@@ -134,6 +144,8 @@ namespace FLOSSLOOP.Views
                     lblInfoPanen.Text = "Belum ada data panen yang memiliki food loss (> 0 kg).";
                     txtPersenKompos.Text = "0";
                     txtPersenPakan.Text = "0";
+                    txtPersenPoc.Text = "0";
+                    txtPersenEcoenzyme.Text = "0";
                     PerbaruiPreview();
                 }
             }
@@ -160,9 +172,12 @@ namespace FLOSSLOOP.Views
         private void PilihBaris(HasilPanen h)
         {
             _selectedPanen = h;
-            lblInfoPanen.Text = $"{h.Komoditas} - {h.Lokasi} ({h.Tanggal:dd/MM/yyyy}) | Food Loss: {Fmt(h.FoodLossKg)} kg";
+            string kategori = h.Komoditas?.Kategori ?? "-";
+            lblInfoPanen.Text = $"{h.Komoditas?.Nama} ({kategori}) - {h.Lokasi} ({h.Tanggal:dd/MM/yyyy}) | Food Loss: {Fmt(h.FoodLossKg)} kg";
             txtPersenKompos.Text = h.PersenKompos.ToString("F1", CultureInfo.InvariantCulture);
             txtPersenPakan.Text = h.PersenPakan.ToString("F1", CultureInfo.InvariantCulture);
+            txtPersenPoc.Text = h.PersenPoc.ToString("F1", CultureInfo.InvariantCulture);
+            txtPersenEcoenzyme.Text = h.PersenEcoenzyme.ToString("F1", CultureInfo.InvariantCulture);
             PerbaruiPreview();
         }
 
@@ -174,22 +189,24 @@ namespace FLOSSLOOP.Views
         private void PerbaruiPreview()
         {
             decimal foodLoss = _selectedPanen != null ? _selectedPanen.FoodLossKg : 0m;
-            decimal komposKg;
-            decimal pakanKg;
-            decimal sisaKg;
-            decimal totalPersen;
 
             bool valid = _controller.HitungPreview(
                 foodLoss,
                 txtPersenKompos.Text,
                 txtPersenPakan.Text,
-                out komposKg,
-                out pakanKg,
-                out sisaKg,
-                out totalPersen);
+                txtPersenPoc.Text,
+                txtPersenEcoenzyme.Text,
+                out decimal komposKg,
+                out decimal pakanKg,
+                out decimal pocKg,
+                out decimal ecoenzymeKg,
+                out decimal sisaKg,
+                out decimal totalPersen);
 
             txtKomposKg.Text = Fmt(komposKg);
             txtPakanKg.Text = Fmt(pakanKg);
+            txtPocKg.Text = Fmt(pocKg);
+            txtEcoenzymeKg.Text = Fmt(ecoenzymeKg);
             txtSisaKg.Text = Fmt(sisaKg);
 
             if (!valid || totalPersen > 100)
@@ -221,7 +238,8 @@ namespace FLOSSLOOP.Views
 
             try
             {
-                _controller.SimpanAlokasi(_user, idDipilih, txtPersenKompos.Text, txtPersenPakan.Text);
+                _controller.SimpanAlokasi(_user, idDipilih, txtPersenKompos.Text, txtPersenPakan.Text,
+                    txtPersenPoc.Text, txtPersenEcoenzyme.Text);
                 MessageBox.Show("Alokasi food loss berhasil disimpan.", "Berhasil",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
                 MuatData(idDipilih);
@@ -251,7 +269,7 @@ namespace FLOSSLOOP.Views
             }
 
             DialogResult konfirmasi = MessageBox.Show(
-                $"Reset alokasi kompos dan pakan untuk '{_selectedPanen.Komoditas}' ({_selectedPanen.Tanggal:dd/MM/yyyy}) ke 0%?",
+                $"Reset seluruh alokasi (kompos, pakan, POC, dan ecoenzyme) untuk '{_selectedPanen.Komoditas?.Nama}' ({_selectedPanen.Tanggal:dd/MM/yyyy}) ke 0%?",
                 "Konfirmasi Reset",
                 MessageBoxButtons.YesNo,
                 MessageBoxIcon.Question);

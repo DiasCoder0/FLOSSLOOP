@@ -184,7 +184,7 @@ namespace FLOSSLOOP.Views
             // 
             this.cmbKomoditas.Dock = System.Windows.Forms.DockStyle.Top;
             this.cmbKomoditas.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cmbKomoditas.Items.AddRange(new object[] { "Bayam", "Kangkung", "Tomat", "Cabai", "Wortel", "Sawi" });
+            this.cmbKomoditas.Items.AddRange(new object[] { "Bayam", "Kangkung", "Tomat", "Cabai", "Wortel", "Sawi", "Apel", "Jeruk", "Mangga", "Nanas" });
             this.cmbKomoditas.Location = new System.Drawing.Point(0, 26);
             this.cmbKomoditas.Name = "cmbKomoditas";
             this.cmbKomoditas.Size = new System.Drawing.Size(173, 28);

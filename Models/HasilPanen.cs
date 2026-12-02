@@ -7,10 +7,12 @@ namespace FLOSSLOOP.Models
         private decimal foodLossKg;
         private decimal alokasiKomposKg;
         private decimal alokasiPakanKg;
+        private decimal alokasiPocKg;
+        private decimal alokasiEcoenzymeKg;
 
         public int Id { get; set; }
         public DateTime Tanggal { get; set; }
-        public string Komoditas { get; set; } = "";
+        public Komoditas? Komoditas { get; set; }
         public string Lokasi { get; set; } = "";
         public int? CreatedBy { get; set; }
 
@@ -73,49 +75,115 @@ namespace FLOSSLOOP.Models
             }
         }
 
+        public decimal AlokasiPocKg
+        {
+            get { return alokasiPocKg; }
+            set
+            {
+                if (value < 0)
+                {
+                    throw new ArgumentException("Alokasi pupuk organik cair tidak boleh negatif.");
+                }
+                alokasiPocKg = value;
+            }
+        }
+
+        public decimal AlokasiEcoenzymeKg
+        {
+            get { return alokasiEcoenzymeKg; }
+            set
+            {
+                if (value < 0)
+                {
+                    throw new ArgumentException("Alokasi ecoenzyme tidak boleh negatif.");
+                }
+                alokasiEcoenzymeKg = value;
+            }
+        }
+
         public decimal SisaFoodLossKg
         {
             get
             {
-                decimal sisa = FoodLossKg - AlokasiKomposKg - AlokasiPakanKg;
+                decimal sisa = FoodLossKg - AlokasiKomposKg - AlokasiPakanKg - AlokasiPocKg - AlokasiEcoenzymeKg;
                 return sisa < 0 ? 0 : sisa;
             }
         }
 
         public decimal PersenKompos
         {
-            get { return FoodLossKg <= 0 ? 0 : Math.Round(AlokasiKomposKg / FoodLossKg * 100m, 1); }
+            get { return HitungPersen(AlokasiKomposKg); }
         }
 
         public decimal PersenPakan
         {
-            get { return FoodLossKg <= 0 ? 0 : Math.Round(AlokasiPakanKg / FoodLossKg * 100m, 1); }
+            get { return HitungPersen(AlokasiPakanKg); }
+        }
+
+        public decimal PersenPoc
+        {
+            get { return HitungPersen(AlokasiPocKg); }
+        }
+
+        public decimal PersenEcoenzyme
+        {
+            get { return HitungPersen(AlokasiEcoenzymeKg); }
         }
 
         public bool SudahDialokasi
         {
-            get { return AlokasiKomposKg > 0 || AlokasiPakanKg > 0; }
+            get { return AlokasiKomposKg > 0 || AlokasiPakanKg > 0 || AlokasiPocKg > 0 || AlokasiEcoenzymeKg > 0; }
         }
 
-        /// <summary>Hitung dan tetapkan berat alokasi kompos dan pakan berdasarkan persentase (total <= 100%).</summary>
+        private decimal HitungPersen(decimal bagianKg)
+        {
+            return FoodLossKg <= 0 ? 0 : Math.Round(bagianKg / FoodLossKg * 100m, 1);
+        }
+
+        /// <summary>Overloading: atur alokasi kompos dan pakan saja (POC dan ecoenzyme = 0%).</summary>
         public void AturAlokasi(decimal persenKompos, decimal persenPakan)
         {
-            if (persenKompos < 0 || persenKompos > 100)
-                throw new ArgumentException("Persentase kompos harus antara 0% sampai 100%.");
-            if (persenPakan < 0 || persenPakan > 100)
-                throw new ArgumentException("Persentase pakan ternak harus antara 0% sampai 100%.");
-            if (persenKompos + persenPakan > 100)
-                throw new ArgumentException("Total persentase kompos dan pakan tidak boleh melebihi 100%.");
+            AturAlokasi(persenKompos, persenPakan, 0m, 0m);
+        }
 
-            decimal kompos = Math.Round(FoodLossKg * persenKompos / 100m, 2);
-            decimal pakan = Math.Round(FoodLossKg * persenPakan / 100m, 2);
-            if (kompos + pakan > FoodLossKg)
-            {
-                pakan = Math.Max(0, FoodLossKg - kompos);
-            }
+        /// <summary>Hitung dan tetapkan berat alokasi kompos, pakan, POC, dan ecoenzyme berdasarkan persentase (total <= 100%).</summary>
+        public void AturAlokasi(decimal persenKompos, decimal persenPakan, decimal persenPoc, decimal persenEcoenzyme)
+        {
+            ValidasiPersen(persenKompos, "pupuk kompos");
+            ValidasiPersen(persenPakan, "pakan ternak");
+            ValidasiPersen(persenPoc, "pupuk organik cair");
+            ValidasiPersen(persenEcoenzyme, "ecoenzyme");
+
+            if (persenKompos + persenPakan + persenPoc + persenEcoenzyme > 100)
+                throw new ArgumentException("Total seluruh persentase alokasi tidak boleh melebihi 100%.");
+
+            decimal sisa = FoodLossKg;
+            decimal kompos = HitungBagianTerbatas(persenKompos, ref sisa);
+            decimal pakan = HitungBagianTerbatas(persenPakan, ref sisa);
+            decimal poc = HitungBagianTerbatas(persenPoc, ref sisa);
+            decimal ecoenzyme = HitungBagianTerbatas(persenEcoenzyme, ref sisa);
 
             AlokasiKomposKg = kompos;
             AlokasiPakanKg = pakan;
+            AlokasiPocKg = poc;
+            AlokasiEcoenzymeKg = ecoenzyme;
+        }
+
+        private static void ValidasiPersen(decimal nilai, string namaAlokasi)
+        {
+            if (nilai < 0 || nilai > 100)
+                throw new ArgumentException($"Persentase {namaAlokasi} harus antara 0% sampai 100%.");
+        }
+
+        private decimal HitungBagianTerbatas(decimal persen, ref decimal sisa)
+        {
+            decimal hasil = Math.Round(FoodLossKg * persen / 100m, 2);
+            if (hasil > sisa)
+            {
+                hasil = Math.Max(0, sisa);
+            }
+            sisa -= hasil;
+            return hasil;
         }
     }
 }
