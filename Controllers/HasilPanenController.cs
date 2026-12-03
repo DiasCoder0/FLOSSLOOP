@@ -103,7 +103,7 @@ namespace FLOSSLOOP.Controllers
 
             HasilPanen h = new HasilPanen();
             h.Tanggal = tanggal.Date;
-            h.Komoditas = komoditas;
+            h.Komoditas = Komoditas.DariNama(komoditas);
             h.Lokasi = lokasi.Trim();
             h.BeratPanen = beratPanen;     // property menolak nilai 0 atau negatif
             h.FoodLossKg = foodLoss;       // property menolak nilai negatif

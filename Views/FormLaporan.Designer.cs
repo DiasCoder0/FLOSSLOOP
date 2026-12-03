@@ -39,7 +39,8 @@ namespace FLOSSLOOP.Views
             kolTotalFoodLoss = new DataGridViewTextBoxColumn();
             kolTotalKompos = new DataGridViewTextBoxColumn();
             kolTotalPakan = new DataGridViewTextBoxColumn();
-            kolSisa = new DataGridViewTextBoxColumn();
+            kolTotalPoc = new DataGridViewTextBoxColumn();
+            kolTotalEcoenzyme = new DataGridViewTextBoxColumn();
             kolPersenSusut = new DataGridViewTextBoxColumn();
             kolPenyebab = new DataGridViewTextBoxColumn();
             kolRugiRp = new DataGridViewTextBoxColumn();
@@ -127,7 +128,7 @@ namespace FLOSSLOOP.Views
             dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
             dgvRekap.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvRekap.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvRekap.Columns.AddRange(new DataGridViewColumn[] { kolNo, kolKomoditas, kolTotalPanen, kolTotalDistribusi, kolTotalFoodLoss, kolTotalKompos, kolTotalPakan, kolSisa, kolPersenSusut, kolPenyebab, kolRugiRp, kolSelamatRp, kolJumlahTransaksi, kolBaris });
+            dgvRekap.Columns.AddRange(new DataGridViewColumn[] { kolNo, kolKomoditas, kolTotalPanen, kolTotalDistribusi, kolTotalFoodLoss, kolTotalKompos, kolTotalPakan, kolTotalPoc, kolTotalEcoenzyme, kolPersenSusut, kolJumlahTransaksi, kolBaris });
             dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle3.BackColor = SystemColors.Window;
             dataGridViewCellStyle3.Font = new Font("Segoe UI", 10F);
@@ -199,12 +200,19 @@ namespace FLOSSLOOP.Views
             kolTotalPakan.Name = "kolTotalPakan";
             kolTotalPakan.ReadOnly = true;
             // 
-            // kolSisa
+            // kolTotalPoc
             // 
-            kolSisa.HeaderText = "Sisa (kg)";
-            kolSisa.MinimumWidth = 65;
-            kolSisa.Name = "kolSisa";
-            kolSisa.ReadOnly = true;
+            kolTotalPoc.HeaderText = "POC (kg)";
+            kolTotalPoc.MinimumWidth = 90;
+            kolTotalPoc.Name = "kolTotalPoc";
+            kolTotalPoc.ReadOnly = true;
+            // 
+            // kolTotalEcoenzyme
+            // 
+            kolTotalEcoenzyme.HeaderText = "Ecoenzyme (kg)";
+            kolTotalEcoenzyme.MinimumWidth = 105;
+            kolTotalEcoenzyme.Name = "kolTotalEcoenzyme";
+            kolTotalEcoenzyme.ReadOnly = true;
             // 
             // kolPersenSusut
             // 
@@ -731,7 +739,8 @@ namespace FLOSSLOOP.Views
         private System.Windows.Forms.DataGridViewTextBoxColumn kolTotalFoodLoss;
         private System.Windows.Forms.DataGridViewTextBoxColumn kolTotalKompos;
         private System.Windows.Forms.DataGridViewTextBoxColumn kolTotalPakan;
-        private System.Windows.Forms.DataGridViewTextBoxColumn kolSisa;
+        private System.Windows.Forms.DataGridViewTextBoxColumn kolTotalPoc;
+        private System.Windows.Forms.DataGridViewTextBoxColumn kolTotalEcoenzyme;
         private System.Windows.Forms.DataGridViewTextBoxColumn kolPersenSusut;
         private System.Windows.Forms.DataGridViewTextBoxColumn kolPenyebab;
         private System.Windows.Forms.DataGridViewTextBoxColumn kolRugiRp;

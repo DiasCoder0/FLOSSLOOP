@@ -133,13 +133,14 @@ namespace FLOSSLOOP.Views
 
                     int idx = dgvRekap.Rows.Add(
                         no++,
-                        r.Komoditas,
+                        r.Komoditas?.Nama ?? "",
                         Fmt(r.TotalPanen),
                         Fmt(r.TotalDistribusi),
                         Fmt(r.TotalFoodLoss),
                         Fmt(r.TotalKompos),
                         Fmt(r.TotalPakan),
-                        Fmt(r.TotalSisaFoodLoss),
+                        Fmt(r.TotalPoc),
+                        Fmt(r.TotalEcoenzyme),
                         r.PersenSusut.ToString("F1", CultureInfo.InvariantCulture),
                         r.PenyebabDominan,
                         FmtRp(r.TotalRugiRp),

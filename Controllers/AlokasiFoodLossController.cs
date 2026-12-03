@@ -33,27 +33,28 @@ namespace FLOSSLOOP.Controllers
             return hasil;
         }
 
-        /// <summary>Hitung preview berat kompos, pakan, dan sisa secara real-time saat pengguna mengetik persentase.</summary>
+        /// <summary>Hitung preview berat kompos, pakan, POC, ecoenzyme, dan sisa secara real-time saat pengguna mengetik persentase.</summary>
         public bool HitungPreview(decimal foodLossKg, string persenKomposTeks, string persenPakanTeks,
-            out decimal komposKg, out decimal pakanKg, out decimal sisaKg, out decimal totalPersen)
+            string persenPocTeks, string persenEcoenzymeTeks,
+            out decimal komposKg, out decimal pakanKg, out decimal pocKg, out decimal ecoenzymeKg,
+            out decimal sisaKg, out decimal totalPersen)
         {
-            decimal pKompos;
-            decimal pPakan;
-            bool okKompos = UbahKeAngka(persenKomposTeks, out pKompos);
-            bool okPakan = UbahKeAngka(persenPakanTeks, out pPakan);
+            bool okKompos = UbahKeAngka(persenKomposTeks, out decimal pKompos);
+            bool okPakan = UbahKeAngka(persenPakanTeks, out decimal pPakan);
+            bool okPoc = UbahKeAngka(persenPocTeks, out decimal pPoc);
+            bool okEcoenzyme = UbahKeAngka(persenEcoenzymeTeks, out decimal pEcoenzyme);
 
-            if (okKompos && okPakan)
+            if (okKompos && okPakan && okPoc && okEcoenzyme)
             {
-                totalPersen = pKompos + pPakan;
-                if (pKompos >= 0 && pPakan >= 0 && totalPersen <= 100)
+                totalPersen = pKompos + pPakan + pPoc + pEcoenzyme;
+                if (pKompos >= 0 && pPakan >= 0 && pPoc >= 0 && pEcoenzyme >= 0 && totalPersen <= 100)
                 {
-                    komposKg = Math.Round(foodLossKg * pKompos / 100m, 2);
-                    pakanKg = Math.Round(foodLossKg * pPakan / 100m, 2);
-                    if (komposKg + pakanKg > foodLossKg)
-                    {
-                        pakanKg = Math.Max(0, foodLossKg - komposKg);
-                    }
-                    sisaKg = Math.Max(0, foodLossKg - komposKg - pakanKg);
+                    decimal sisa = foodLossKg;
+                    komposKg = HitungBagianTerbatas(foodLossKg, pKompos, ref sisa);
+                    pakanKg = HitungBagianTerbatas(foodLossKg, pPakan, ref sisa);
+                    pocKg = HitungBagianTerbatas(foodLossKg, pPoc, ref sisa);
+                    ecoenzymeKg = HitungBagianTerbatas(foodLossKg, pEcoenzyme, ref sisa);
+                    sisaKg = Math.Max(0, sisa);
                     return true;
                 }
             }
@@ -64,24 +65,28 @@ namespace FLOSSLOOP.Controllers
 
             komposKg = 0;
             pakanKg = 0;
+            pocKg = 0;
+            ecoenzymeKg = 0;
             sisaKg = foodLossKg;
             return false;
         }
 
-        public void SimpanAlokasi(User user, int panenId, string persenKomposTeks, string persenPakanTeks)
+        public void SimpanAlokasi(User user, int panenId, string persenKomposTeks, string persenPakanTeks,
+            string persenPocTeks, string persenEcoenzymeTeks)
         {
             if (!user.CanAccess("CRUD_Alokasi"))
                 throw new UnauthorizedAccessException("Role " + user.Role + " tidak diizinkan mengubah alokasi food loss.");
             if (panenId <= 0)
                 throw new ArgumentException("Pilih data hasil panen pada tabel terlebih dahulu.");
 
-            decimal persenKompos;
-            if (!UbahKeAngka(persenKomposTeks, out persenKompos))
+            if (!UbahKeAngka(persenKomposTeks, out decimal persenKompos))
                 throw new ArgumentException("Persentase pupuk kompos harus berupa angka.");
-
-            decimal persenPakan;
-            if (!UbahKeAngka(persenPakanTeks, out persenPakan))
+            if (!UbahKeAngka(persenPakanTeks, out decimal persenPakan))
                 throw new ArgumentException("Persentase pakan ternak harus berupa angka.");
+            if (!UbahKeAngka(persenPocTeks, out decimal persenPoc))
+                throw new ArgumentException("Persentase pupuk organik cair harus berupa angka.");
+            if (!UbahKeAngka(persenEcoenzymeTeks, out decimal persenEcoenzyme))
+                throw new ArgumentException("Persentase ecoenzyme harus berupa angka.");
 
             HasilPanen? h = _repo.GetById(panenId);
             if (h == null)
@@ -89,8 +94,8 @@ namespace FLOSSLOOP.Controllers
             if (h.FoodLossKg <= 0)
                 throw new ArgumentException("Data panen ini tidak memiliki food loss untuk dialokasikan.");
 
-            h.AturAlokasi(persenKompos, persenPakan);
-            _repo.UpdateAlokasi(h.Id, h.AlokasiKomposKg, h.AlokasiPakanKg);
+            h.AturAlokasi(persenKompos, persenPakan, persenPoc, persenEcoenzyme);
+            _repo.UpdateAlokasi(h.Id, h.AlokasiKomposKg, h.AlokasiPakanKg, h.AlokasiPocKg, h.AlokasiEcoenzymeKg);
         }
 
         public void ResetAlokasi(User user, int panenId)
@@ -100,7 +105,18 @@ namespace FLOSSLOOP.Controllers
             if (panenId <= 0)
                 throw new ArgumentException("Pilih data hasil panen pada tabel terlebih dahulu.");
 
-            _repo.UpdateAlokasi(panenId, 0m, 0m);
+            _repo.UpdateAlokasi(panenId, 0m, 0m, 0m, 0m);
+        }
+
+        private static decimal HitungBagianTerbatas(decimal foodLossKg, decimal persen, ref decimal sisa)
+        {
+            decimal hasil = Math.Round(foodLossKg * persen / 100m, 2);
+            if (hasil > sisa)
+            {
+                hasil = Math.Max(0, sisa);
+            }
+            sisa -= hasil;
+            return hasil;
         }
 
         /// <summary>Menerima "60", "60.5", "60,5", serta string kosong sebagai 0.</summary>

@@ -51,23 +51,23 @@ CREATE TABLE IF NOT EXISTS public.hasil_panen (
 	tanggal        DATE           NOT NULL,
 	komoditas      VARCHAR(50)    NOT NULL,
 	lokasi         VARCHAR(100)   NOT NULL,
-	berat_panen       NUMERIC(10,2)  NOT NULL CHECK (berat_panen > 0),
-	food_loss_kg      NUMERIC(10,2)  NOT NULL CHECK (food_loss_kg >= 0),
-	alokasi_kompos_kg NUMERIC(10,2)  NOT NULL DEFAULT 0 CHECK (alokasi_kompos_kg >= 0),
-	alokasi_pakan_kg  NUMERIC(10,2)  NOT NULL DEFAULT 0 CHECK (alokasi_pakan_kg >= 0),
-	penyebab_loss     VARCHAR(80)    NOT NULL DEFAULT '',
-	harga_per_kg      NUMERIC(12,2)  NOT NULL DEFAULT 0 CHECK (harga_per_kg >= 0),
-	created_by        INT REFERENCES public.users(id) ON DELETE SET NULL,
-	created_at        TIMESTAMP      NOT NULL DEFAULT NOW(),
+	berat_panen          NUMERIC(10,2)  NOT NULL CHECK (berat_panen > 0),
+	food_loss_kg         NUMERIC(10,2)  NOT NULL CHECK (food_loss_kg >= 0),
+	alokasi_kompos_kg    NUMERIC(10,2)  NOT NULL DEFAULT 0 CHECK (alokasi_kompos_kg >= 0),
+	alokasi_pakan_kg     NUMERIC(10,2)  NOT NULL DEFAULT 0 CHECK (alokasi_pakan_kg >= 0),
+	alokasi_poc_kg       NUMERIC(10,2)  NOT NULL DEFAULT 0 CHECK (alokasi_poc_kg >= 0),
+	alokasi_ecoenzyme_kg NUMERIC(10,2)  NOT NULL DEFAULT 0 CHECK (alokasi_ecoenzyme_kg >= 0),
+	created_by           INT REFERENCES public.users(id) ON DELETE SET NULL,
+	created_at           TIMESTAMP      NOT NULL DEFAULT NOW(),
 	CHECK (food_loss_kg <= berat_panen),
-	CHECK (alokasi_kompos_kg + alokasi_pakan_kg <= food_loss_kg)
+	CHECK (alokasi_kompos_kg + alokasi_pakan_kg + alokasi_poc_kg + alokasi_ecoenzyme_kg <= food_loss_kg)
 );
 
 ALTER TABLE public.hasil_panen
-	ADD COLUMN IF NOT EXISTS alokasi_kompos_kg NUMERIC(10,2) NOT NULL DEFAULT 0 CHECK (alokasi_kompos_kg >= 0),
-	ADD COLUMN IF NOT EXISTS alokasi_pakan_kg  NUMERIC(10,2) NOT NULL DEFAULT 0 CHECK (alokasi_pakan_kg >= 0),
-	ADD COLUMN IF NOT EXISTS penyebab_loss     VARCHAR(80)   NOT NULL DEFAULT '',
-	ADD COLUMN IF NOT EXISTS harga_per_kg      NUMERIC(12,2) NOT NULL DEFAULT 0 CHECK (harga_per_kg >= 0);
+	ADD COLUMN IF NOT EXISTS alokasi_kompos_kg    NUMERIC(10,2) NOT NULL DEFAULT 0 CHECK (alokasi_kompos_kg >= 0),
+	ADD COLUMN IF NOT EXISTS alokasi_pakan_kg     NUMERIC(10,2) NOT NULL DEFAULT 0 CHECK (alokasi_pakan_kg >= 0),
+	ADD COLUMN IF NOT EXISTS alokasi_poc_kg       NUMERIC(10,2) NOT NULL DEFAULT 0 CHECK (alokasi_poc_kg >= 0),
+	ADD COLUMN IF NOT EXISTS alokasi_ecoenzyme_kg NUMERIC(10,2) NOT NULL DEFAULT 0 CHECK (alokasi_ecoenzyme_kg >= 0);
 
 -- Insert data contoh (hanya jika tabel masih kosong, supaya tidak dobel saat dijalankan ulang)
 INSERT INTO public.hasil_panen (tanggal, komoditas, lokasi, berat_panen, food_loss_kg, alokasi_kompos_kg, alokasi_pakan_kg, penyebab_loss, harga_per_kg, created_by)
