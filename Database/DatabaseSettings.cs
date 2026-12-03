@@ -24,7 +24,7 @@ namespace FLOSSLOOP.Database
             settings.Port = port;
             settings.Database = Baca("DB_NAME", "FLOSSLOOP_db");
             settings.Username = Baca("DB_USERNAME", "postgres");
-            settings.Password = Baca("DB_PASSWORD", "admin");
+            settings.Password = Baca("DB_PASSWORD", "Dias020905");
             return settings;
         }
 
