@@ -13,6 +13,8 @@ namespace FLOSSLOOP.Models
 
         public const decimal HargaKomposPerKg = 2000m;
         public const decimal HargaPakanPerKg = 3500m;
+        public const decimal HargaPocPerKg = 3000m;
+        public const decimal HargaEcoenzymePerKg = 4000m;
 
         public int Id { get; set; }
         public DateTime Tanggal { get; set; }
@@ -221,7 +223,14 @@ namespace FLOSSLOOP.Models
 
         public decimal NilaiTerselamatkanRp
         {
-            get { return Math.Round(AlokasiKomposKg * HargaKomposPerKg + AlokasiPakanKg * HargaPakanPerKg, 0); }
+            get
+            {
+                return Math.Round(
+                    AlokasiKomposKg * HargaKomposPerKg +
+                    AlokasiPakanKg * HargaPakanPerKg +
+                    AlokasiPocKg * HargaPocPerKg +
+                    AlokasiEcoenzymeKg * HargaEcoenzymePerKg, 0);
+            }
         }
 
         public static decimal HargaAcuan(string komoditas)

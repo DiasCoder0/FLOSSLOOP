@@ -116,8 +116,7 @@ namespace FLOSSLOOP.Views
 
                 decimal totalPanen = 0;
                 decimal totalLoss = 0;
-                decimal totalKompos = 0;
-                decimal totalPakan = 0;
+                decimal totalSelamat = 0;
                 decimal totalRugiRp = 0;
                 decimal totalSelamatRp = 0;
                 int no = 1;
@@ -126,8 +125,7 @@ namespace FLOSSLOOP.Views
                 {
                     totalPanen += r.TotalPanen;
                     totalLoss += r.TotalFoodLoss;
-                    totalKompos += r.TotalKompos;
-                    totalPakan += r.TotalPakan;
+                    totalSelamat += r.TotalTerselamatkan;
                     totalRugiRp += r.TotalRugiRp;
                     totalSelamatRp += r.TotalNilaiSelamatRp;
 
@@ -178,12 +176,11 @@ namespace FLOSSLOOP.Views
                 lblPersenSusut.Text = persenSusut.ToString("F1", CultureInfo.InvariantCulture);
                 lblPersenSusut.ForeColor = persenSusut >= 15m ? _merah : (persenSusut >= 10m ? _kuning : _hijau);
 
-                decimal totalSelamat = totalKompos + totalPakan;
                 decimal persenSelamat = totalLoss > 0 ? Math.Round(totalSelamat / totalLoss * 100m, 1) : 0m;
                 lblPersenSelamat.Text = persenSelamat.ToString("F1", CultureInfo.InvariantCulture);
                 lblPersenSelamat.ForeColor = totalLoss == 0 || persenSelamat >= 70m ? _hijau : (persenSelamat > 0m ? _kuning : _merah);
 
-                PerbaruiInsight(rekap, totalLoss, totalKompos, totalPakan, totalRugiRp, totalSelamatRp);
+                PerbaruiInsight(rekap, totalLoss, totalSelamat, totalRugiRp, totalSelamatRp);
 
                 dgvRekap.ClearSelection();
 
@@ -209,7 +206,7 @@ namespace FLOSSLOOP.Views
             }
         }
 
-        private void PerbaruiInsight(List<LaporanPanen> rekap, decimal totalLoss, decimal totalKompos, decimal totalPakan,
+        private void PerbaruiInsight(List<LaporanPanen> rekap, decimal totalLoss, decimal totalSelamat,
             decimal totalRugiRp, decimal totalSelamatRp)
         {
             if (rekap.Count == 0)
@@ -264,7 +261,6 @@ namespace FLOSSLOOP.Views
                 }
             }
 
-            decimal totalSelamat = totalKompos + totalPakan;
             decimal sisaLoss = Math.Max(0, totalLoss - totalSelamat);
             decimal persenSelamat = totalLoss > 0 ? Math.Round(totalSelamat / totalLoss * 100m, 1) : 100m;
 

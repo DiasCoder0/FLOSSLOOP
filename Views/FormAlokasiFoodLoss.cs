@@ -197,8 +197,8 @@ namespace FLOSSLOOP.Views
             var saran = RekomendasiEngine.SaranAlokasi(_selectedPanen);
             txtPersenKompos.Text = saran.PersenKompos.ToString("F1", CultureInfo.InvariantCulture);
             txtPersenPakan.Text = saran.PersenPakan.ToString("F1", CultureInfo.InvariantCulture);
-            txtPersenPoc.Text = "0.0";
-            txtPersenEcoenzyme.Text = "0.0";
+            txtPersenPoc.Text = saran.PersenPoc.ToString("F1", CultureInfo.InvariantCulture);
+            txtPersenEcoenzyme.Text = saran.PersenEcoenzyme.ToString("F1", CultureInfo.InvariantCulture);
         }
 
         private void InputPersen_TextChanged(object? sender, EventArgs e)

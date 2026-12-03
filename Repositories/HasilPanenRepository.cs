@@ -23,7 +23,9 @@ namespace FLOSSLOOP.Repositories
                                        ADD COLUMN IF NOT EXISTS alokasi_kompos_kg    NUMERIC(10,2) NOT NULL DEFAULT 0,
                                        ADD COLUMN IF NOT EXISTS alokasi_pakan_kg     NUMERIC(10,2) NOT NULL DEFAULT 0,
                                        ADD COLUMN IF NOT EXISTS alokasi_poc_kg       NUMERIC(10,2) NOT NULL DEFAULT 0,
-                                       ADD COLUMN IF NOT EXISTS alokasi_ecoenzyme_kg NUMERIC(10,2) NOT NULL DEFAULT 0;";
+                                       ADD COLUMN IF NOT EXISTS alokasi_ecoenzyme_kg NUMERIC(10,2) NOT NULL DEFAULT 0,
+                                       ADD COLUMN IF NOT EXISTS penyebab_loss        VARCHAR(80)   NOT NULL DEFAULT '',
+                                       ADD COLUMN IF NOT EXISTS harga_per_kg         NUMERIC(12,2) NOT NULL DEFAULT 0;";
             using var cmd = new NpgsqlCommand(alter, conn);
             cmd.ExecuteNonQuery();
             _kolomAlokasiSiap = true;
@@ -46,6 +48,8 @@ namespace FLOSSLOOP.Repositories
             h.AlokasiPakanKg = reader.GetDecimal(8);
             h.AlokasiPocKg = reader.GetDecimal(9);
             h.AlokasiEcoenzymeKg = reader.GetDecimal(10);
+            h.PenyebabLoss = reader.GetString(11);
+            h.HargaPerKg = reader.GetDecimal(12);
             return h;
         }
 
@@ -58,7 +62,8 @@ namespace FLOSSLOOP.Repositories
             PastikanKolomAlokasi(conn);
 
             const string query = @"SELECT id, tanggal, komoditas, lokasi, berat_panen, food_loss_kg, created_by,
-                                          alokasi_kompos_kg, alokasi_pakan_kg, alokasi_poc_kg, alokasi_ecoenzyme_kg
+                                          alokasi_kompos_kg, alokasi_pakan_kg, alokasi_poc_kg, alokasi_ecoenzyme_kg,
+                                          penyebab_loss, harga_per_kg
                                    FROM hasil_panen
                                    ORDER BY tanggal, id";
             using var cmd = new NpgsqlCommand(query, conn);
@@ -79,7 +84,8 @@ namespace FLOSSLOOP.Repositories
             PastikanKolomAlokasi(conn);
 
             const string query = @"SELECT id, tanggal, komoditas, lokasi, berat_panen, food_loss_kg, created_by,
-                                          alokasi_kompos_kg, alokasi_pakan_kg, alokasi_poc_kg, alokasi_ecoenzyme_kg
+                                          alokasi_kompos_kg, alokasi_pakan_kg, alokasi_poc_kg, alokasi_ecoenzyme_kg,
+                                          penyebab_loss, harga_per_kg
                                    FROM hasil_panen
                                    WHERE id = @id";
             using var cmd = new NpgsqlCommand(query, conn);
@@ -135,6 +141,8 @@ namespace FLOSSLOOP.Repositories
                                        lokasi = @lok,
                                        berat_panen = @panen,
                                        food_loss_kg = @loss,
+                                       penyebab_loss = @penyebab,
+                                       harga_per_kg = @harga,
                                        alokasi_kompos_kg    = CASE WHEN alokasi_kompos_kg + alokasi_pakan_kg + alokasi_poc_kg + alokasi_ecoenzyme_kg > @loss THEN 0 ELSE alokasi_kompos_kg END,
                                        alokasi_pakan_kg     = CASE WHEN alokasi_kompos_kg + alokasi_pakan_kg + alokasi_poc_kg + alokasi_ecoenzyme_kg > @loss THEN 0 ELSE alokasi_pakan_kg END,
                                        alokasi_poc_kg       = CASE WHEN alokasi_kompos_kg + alokasi_pakan_kg + alokasi_poc_kg + alokasi_ecoenzyme_kg > @loss THEN 0 ELSE alokasi_poc_kg END,
@@ -243,7 +251,8 @@ namespace FLOSSLOOP.Repositories
             PastikanKolomAlokasi(conn);
 
             const string query = @"SELECT id, tanggal, komoditas, lokasi, berat_panen, food_loss_kg, created_by,
-                                          alokasi_kompos_kg, alokasi_pakan_kg, alokasi_poc_kg, alokasi_ecoenzyme_kg
+                                          alokasi_kompos_kg, alokasi_pakan_kg, alokasi_poc_kg, alokasi_ecoenzyme_kg,
+                                          penyebab_loss, harga_per_kg
                                    FROM hasil_panen
                                    WHERE tanggal >= @dari
                                      AND tanggal <= @sampai

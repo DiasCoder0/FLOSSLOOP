@@ -59,7 +59,7 @@ namespace FLOSSLOOP.Models
 
         public decimal TotalTerselamatkan
         {
-            get { return _totalKompos + _totalPakan; }
+            get { return _totalKompos + _totalPakan + _totalPoc + _totalEcoenzyme; }
         }
 
         public decimal PersenTerselamatkan

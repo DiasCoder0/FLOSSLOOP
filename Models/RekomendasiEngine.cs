@@ -45,9 +45,9 @@ namespace FLOSSLOOP.Models
         }
 
         /// <summary>
-        /// Memberikan saran rasio Kompos (%) vs Pakan (%) berdasarkan penyebab food loss dan jenis komoditas.
+        /// Memberikan saran rasio Kompos, Pakan, POC, dan Ecoenzyme (%) berdasarkan penyebab food loss dan kategori komoditas.
         /// </summary>
-        public static (decimal PersenKompos, decimal PersenPakan, string Alasan) SaranAlokasi(HasilPanen h)
+        public static (decimal PersenKompos, decimal PersenPakan, decimal PersenPoc, decimal PersenEcoenzyme, string Alasan) SaranAlokasi(HasilPanen h)
         {
             if (h == null) throw new ArgumentNullException(nameof(h));
 
@@ -55,23 +55,17 @@ namespace FLOSSLOOP.Models
             if (penyebab.Equals("Hama/Penyakit", StringComparison.OrdinalIgnoreCase) ||
                 penyebab.Equals("Penyimpanan/Busuk", StringComparison.OrdinalIgnoreCase))
             {
-                return (100m, 0m, "Bahan terindikasi hama/busuk tidak aman untuk pakan ternak; olah 100% jadi kompos.");
+                return (100m, 0m, 0m, 0m, "Bahan terindikasi hama/busuk tidak aman untuk pakan; olah 100% jadi kompos.");
             }
 
-            string namaKom = (h.Komoditas?.Nama ?? "").Trim();
-            string kom = namaKom.ToLowerInvariant();
-            string kategori = (h.Komoditas?.Kategori ?? "").Trim().ToLowerInvariant();
-            if (kom == "bayam" || kom == "kangkung" || kom == "sawi" || kategori.Contains("daun"))
+            if (h.Komoditas != null)
             {
-                return (40m, 60m, $"Sayuran daun ({namaKom}) segar bernilai tinggi untuk pakan ternak (40% kompos, 60% pakan).");
+                var (pKompos, pPakan, pPoc, pEco) = h.Komoditas.RekomendasiAlokasi();
+                return (pKompos, pPakan, pPoc, pEco,
+                    $"Kategori {h.Komoditas.Kategori} ({h.Komoditas.Nama}): {pKompos:F0}% Kompos, {pPakan:F0}% Pakan, {pPoc:F0}% POC, {pEco:F0}% Ecoenzyme.");
             }
 
-            if (kom == "tomat" || kom == "cabai" || kom == "wortel" || kategori.Contains("buah") || kategori.Contains("umbi"))
-            {
-                return (70m, 30m, $"Komoditas {namaKom} berkadar air/biji tinggi lebih optimal diolah jadi kompos (70% kompos, 30% pakan).");
-            }
-
-            return (60m, 40m, "Komposisi seimbang standar untuk sisa panen layak olah (60% kompos, 40% pakan).");
+            return (50m, 20m, 20m, 10m, "Komposisi standar: 50% Kompos, 20% Pakan, 20% POC, 10% Ecoenzyme.");
         }
     }
 }
