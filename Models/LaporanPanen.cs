@@ -17,8 +17,11 @@ namespace FLOSSLOOP.Models
         private decimal _totalPakan;
         private decimal _totalPoc;
         private decimal _totalEcoenzyme;
+        private decimal _totalRugiRp;
+        private decimal _totalNilaiSelamatRp;
 
         public Komoditas? Komoditas { get; private set; }
+        public IReadOnlyList<HasilPanen> Data => _data.AsReadOnly();
 
         // Akumulasi dari objek-objek HasilPanen yang ditambahkan lewat Tambah()
         public decimal TotalPanen
@@ -156,6 +159,8 @@ namespace FLOSSLOOP.Models
             _totalPakan += h.AlokasiPakanKg;
             _totalPoc += h.AlokasiPocKg;
             _totalEcoenzyme += h.AlokasiEcoenzymeKg;
+            _totalRugiRp += h.EstimasiRugiRp;
+            _totalNilaiSelamatRp += h.NilaiTerselamatkanRp;
         }
     }
 }

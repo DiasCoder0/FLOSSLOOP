@@ -146,7 +146,8 @@ namespace FLOSSLOOP.Views
                         FmtRp(r.TotalRugiRp),
                         FmtRp(r.TotalNilaiSelamatRp),
                         r.JumlahTransaksi,
-                        "");
+                        "",
+                        RekomendasiEngine.EvaluasiKomoditas(r));
 
                     DataGridViewRow row = dgvRekap.Rows[idx];
                     row.Tag = r;
@@ -165,12 +166,6 @@ namespace FLOSSLOOP.Views
                     else
                     {
                         selSusut.Style.ForeColor = _hijau;
-                    }
-
-                    if (r.TotalSisaFoodLoss > 0)
-                    {
-                        row.Cells[kolSisa.Index].Style.ForeColor = _kuning;
-                        row.Cells[kolSisa.Index].Style.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
                     }
                 }
 
@@ -354,26 +349,31 @@ namespace FLOSSLOOP.Views
                 sb.AppendLine($"\"Filter Komoditas\",\"{cmbFilterKomoditas.Text}\"");
                 sb.AppendLine($"\"Ringkasan\",\"{lblInsight.Text.Replace("\r\n", " | ").Replace("\"", "\"\"")}\"");
                 sb.AppendLine();
-                sb.AppendLine("No,Komoditas,Total Panen (kg),Distribusi (kg),Food Loss (kg),Kompos (kg),Pakan (kg),Sisa Loss (kg),Susut (%),Penyebab Dominan,Est. Rugi (Rp),Nilai Selamat (Rp),Terselamatkan (%),Transaksi");
+                sb.AppendLine("No,Komoditas,Total Panen (kg),Distribusi (kg),Food Loss (kg),Kompos (kg),Pakan (kg),POC (kg),Ecoenzyme (kg),Sisa Loss (kg),Susut (%),Penyebab Dominan,Est. Rugi (Rp),Nilai Selamat (Rp),Terselamatkan (%),Jml Panen,Rekomendasi");
 
                 int no = 1;
                 foreach (LaporanPanen r in _rekapTerakhir)
                 {
+                    string rekom = RekomendasiEngine.EvaluasiKomoditas(r).Replace("\"", "\"\"");
+                    string namaKom = (r.Komoditas?.Nama ?? "").Replace("\"", "\"\"");
                     sb.AppendLine(string.Join(",",
                         no++,
-                        $"\"{r.Komoditas.Replace("\"", "\"\"")}\"",
+                        $"\"{namaKom}\"",
                         Fmt(r.TotalPanen),
                         Fmt(r.TotalDistribusi),
                         Fmt(r.TotalFoodLoss),
                         Fmt(r.TotalKompos),
                         Fmt(r.TotalPakan),
+                        Fmt(r.TotalPoc),
+                        Fmt(r.TotalEcoenzyme),
                         Fmt(r.TotalSisaFoodLoss),
                         r.PersenSusut.ToString("F1", CultureInfo.InvariantCulture),
                         $"\"{r.PenyebabDominan.Replace("\"", "\"\"")}\"",
                         r.TotalRugiRp.ToString("F0", CultureInfo.InvariantCulture),
                         r.TotalNilaiSelamatRp.ToString("F0", CultureInfo.InvariantCulture),
                         r.PersenTerselamatkan.ToString("F1", CultureInfo.InvariantCulture),
-                        r.JumlahTransaksi));
+                        r.JumlahTransaksi,
+                        $"\"{rekom}\""));
                 }
 
                 File.WriteAllText(sfd.FileName, sb.ToString(), new UTF8Encoding(true));

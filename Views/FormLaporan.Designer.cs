@@ -47,6 +47,7 @@ namespace FLOSSLOOP.Views
             kolSelamatRp = new DataGridViewTextBoxColumn();
             kolJumlahTransaksi = new DataGridViewTextBoxColumn();
             kolBaris = new DataGridViewTextBoxColumn();
+            kolRekomendasi = new DataGridViewTextBoxColumn();
             lblTabel = new Label();
             panelInsight = new Panel();
             lblInsight = new Label();
@@ -118,6 +119,7 @@ namespace FLOSSLOOP.Views
             dataGridViewCellStyle1.BackColor = Color.FromArgb(247, 247, 247);
             dgvRekap.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             dgvRekap.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvRekap.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
             dgvRekap.BackgroundColor = Color.White;
             dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle2.BackColor = Color.White;
@@ -128,7 +130,7 @@ namespace FLOSSLOOP.Views
             dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
             dgvRekap.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvRekap.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvRekap.Columns.AddRange(new DataGridViewColumn[] { kolNo, kolKomoditas, kolTotalPanen, kolTotalDistribusi, kolTotalFoodLoss, kolTotalKompos, kolTotalPakan, kolTotalPoc, kolTotalEcoenzyme, kolPersenSusut, kolJumlahTransaksi, kolBaris });
+            dgvRekap.Columns.AddRange(new DataGridViewColumn[] { kolNo, kolKomoditas, kolTotalPanen, kolTotalDistribusi, kolTotalFoodLoss, kolTotalKompos, kolTotalPakan, kolTotalPoc, kolTotalEcoenzyme, kolPersenSusut, kolPenyebab, kolRugiRp, kolSelamatRp, kolJumlahTransaksi, kolBaris, kolRekomendasi });
             dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle3.BackColor = SystemColors.Window;
             dataGridViewCellStyle3.Font = new Font("Segoe UI", 10F);
@@ -246,18 +248,27 @@ namespace FLOSSLOOP.Views
             // kolJumlahTransaksi
             // 
             kolJumlahTransaksi.FillWeight = 60F;
-            kolJumlahTransaksi.HeaderText = "Trx";
-            kolJumlahTransaksi.MinimumWidth = 48;
+            kolJumlahTransaksi.HeaderText = "Jml Panen";
+            kolJumlahTransaksi.MinimumWidth = 65;
             kolJumlahTransaksi.Name = "kolJumlahTransaksi";
             kolJumlahTransaksi.ReadOnly = true;
             // 
             // kolBaris
             // 
-            kolBaris.FillWeight = 120F;
+            kolBaris.FillWeight = 110F;
             kolBaris.HeaderText = "Distribusi vs Loss";
-            kolBaris.MinimumWidth = 100;
+            kolBaris.MinimumWidth = 95;
             kolBaris.Name = "kolBaris";
             kolBaris.ReadOnly = true;
+            // 
+            // kolRekomendasi
+            // 
+            kolRekomendasi.DefaultCellStyle.WrapMode = DataGridViewTriState.True;
+            kolRekomendasi.FillWeight = 220F;
+            kolRekomendasi.HeaderText = "Rekomendasi Tindakan";
+            kolRekomendasi.MinimumWidth = 180;
+            kolRekomendasi.Name = "kolRekomendasi";
+            kolRekomendasi.ReadOnly = true;
             // 
             // lblTabel
             // 
@@ -747,5 +758,6 @@ namespace FLOSSLOOP.Views
         private System.Windows.Forms.DataGridViewTextBoxColumn kolSelamatRp;
         private System.Windows.Forms.DataGridViewTextBoxColumn kolJumlahTransaksi;
         private System.Windows.Forms.DataGridViewTextBoxColumn kolBaris;
+        private System.Windows.Forms.DataGridViewTextBoxColumn kolRekomendasi;
     }
 }
