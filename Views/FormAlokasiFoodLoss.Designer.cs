@@ -781,7 +781,7 @@ namespace FLOSSLOOP.Views
             // FormAlokasiFoodLoss
             //
             this.BackColor = System.Drawing.Color.FromArgb(244, 245, 247);
-            this.ClientSize = new System.Drawing.Size(840, 640);
+            this.ClientSize = new System.Drawing.Size(1056, 668);
             this.Controls.Add(this.panelKonten);
             this.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.MinimumSize = new System.Drawing.Size(680, 560);

@@ -13,12 +13,18 @@ namespace FLOSSLOOP.Views
         private readonly FormUtama _formUtama = null!;
         private readonly Color _garisNormal = Color.FromArgb(75, 85, 99);
         private readonly Color _garisFokus = Color.FromArgb(78, 102, 62);
+        private readonly Image? _bgImage;
 
         // Constructor untuk WinForms Designer (mode [Design] butuh tanpa parameter).
         public LoginForm()
         {
             InitializeComponent();
             this.AcceptButton = btnLogin;
+
+            _bgImage = panelKiri.BackgroundImage;
+            panelKiri.BackgroundImage = null;
+            typeof(Panel).GetProperty("DoubleBuffered", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
+                ?.SetValue(panelKiri, true);
 
             UiHelper.TerapkanRounded(btnLogin, _garisFokus, 8);
             UiHelper.TerapkanRoundedKiri(panelKanan, 28);
@@ -97,18 +103,21 @@ namespace FLOSSLOOP.Views
 
         private void PusatkanKartu()
         {
+            if (ClientSize.Width <= 0 || ClientSize.Height <= 0) return;
+
             int lebarKanan = Math.Max(400, ClientSize.Width / 2);
+            panelKanan.SuspendLayout();
             panelKanan.Width = lebarKanan;
             panelKanan.Height = ClientSize.Height;
             panelKanan.Left = Math.Max(0, ClientSize.Width - lebarKanan);
             panelKanan.Top = 0;
-            panelKanan.BringToFront();
 
             lblBrand.Left = panelKanan.ClientSize.Width - lblBrand.Width - 28;
             lblBrand.Top = 22;
 
             panelCard.Left = Math.Max(0, (panelKanan.ClientSize.Width - panelCard.Width) / 2);
             panelCard.Top = Math.Max(0, (panelKanan.ClientSize.Height - panelCard.Height) / 2);
+            panelKanan.ResumeLayout(true);
 
             panelKiri.Invalidate();
         }
@@ -116,7 +125,7 @@ namespace FLOSSLOOP.Views
         /// <summary>Gambar ilustrasi di area kiri secara proporsional (cover) termasuk di balik lengkungan kiri panelKanan.</summary>
         private void panelKiri_Paint(object? sender, PaintEventArgs e)
         {
-            Image? img = panelKiri.BackgroundImage;
+            Image? img = _bgImage;
             if (img == null || panelKiri.Width <= 0 || panelKiri.Height <= 0) return;
 
             int targetW = Math.Min(panelKiri.Width, panelKanan.Left + 36);

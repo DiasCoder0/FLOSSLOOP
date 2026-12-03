@@ -70,7 +70,7 @@ namespace FLOSSLOOP.Views
             this.panelSidebar.Dock = System.Windows.Forms.DockStyle.Left;
             this.panelSidebar.Location = new System.Drawing.Point(0, 0);
             this.panelSidebar.Name = "panelSidebar";
-            this.panelSidebar.Size = new System.Drawing.Size(224, 640);
+            this.panelSidebar.Size = new System.Drawing.Size(224, 720);
             this.panelSidebar.TabIndex = 0;
             this.panelSidebar.Visible = false;
 
@@ -281,7 +281,7 @@ namespace FLOSSLOOP.Views
             this.panelTopBar.Location = new System.Drawing.Point(224, 0);
             this.panelTopBar.Name = "panelTopBar";
             this.panelTopBar.Padding = new System.Windows.Forms.Padding(24, 0, 24, 0);
-            this.panelTopBar.Size = new System.Drawing.Size(836, 52);
+            this.panelTopBar.Size = new System.Drawing.Size(1056, 52);
             this.panelTopBar.TabIndex = 1;
             this.panelTopBar.Visible = false;
 
@@ -328,7 +328,7 @@ namespace FLOSSLOOP.Views
             this.PanelUtama.Dock = System.Windows.Forms.DockStyle.Fill;
             this.PanelUtama.Location = new System.Drawing.Point(224, 52);
             this.PanelUtama.Name = "PanelUtama";
-            this.PanelUtama.Size = new System.Drawing.Size(836, 588);
+            this.PanelUtama.Size = new System.Drawing.Size(1056, 668);
             this.PanelUtama.TabIndex = 2;
 
             //
@@ -337,7 +337,7 @@ namespace FLOSSLOOP.Views
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(244, 245, 247);
-            this.ClientSize = new System.Drawing.Size(1060, 640);
+            this.ClientSize = new System.Drawing.Size(1280, 720);
             this.Controls.Add(this.PanelUtama);
             this.Controls.Add(this.panelTopBar);
             this.Controls.Add(this.panelSidebar);

@@ -14,6 +14,7 @@ namespace FLOSSLOOP.Models
         public DateTime Tanggal { get; set; }
         public Komoditas? Komoditas { get; set; }
         public string Lokasi { get; set; } = "";
+        public string PenyebabLoss { get; set; } = "";
         public int? CreatedBy { get; set; }
 
         public decimal BeratPanen

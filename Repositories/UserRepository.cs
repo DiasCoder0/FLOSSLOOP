@@ -21,7 +21,7 @@ namespace FLOSSLOOP.Repositories
             using var conn = _db.CreateConnection();
             conn.Open();
 
-            string query = "SELECT id, nama, email, password, role FROM users WHERE email = @e";
+            string query = "SELECT id, nama, email, password, role FROM users WHERE LOWER(email) = LOWER(@e)";
             using var cmd = new NpgsqlCommand(query, conn);
             cmd.Parameters.AddWithValue("e", email);
 

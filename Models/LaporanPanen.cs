@@ -54,6 +54,57 @@ namespace FLOSSLOOP.Models
             }
         }
 
+        public decimal TotalTerselamatkan
+        {
+            get { return _totalKompos + _totalPakan; }
+        }
+
+        public decimal PersenTerselamatkan
+        {
+            get
+            {
+                if (_totalFoodLoss <= 0)
+                    return 0;
+                return Math.Round(TotalTerselamatkan / _totalFoodLoss * 100m, 1);
+            }
+        }
+
+        public decimal TotalRugiRp
+        {
+            get { return _totalRugiRp; }
+        }
+
+        public decimal TotalNilaiSelamatRp
+        {
+            get { return _totalNilaiSelamatRp; }
+        }
+
+        public string PenyebabDominan
+        {
+            get
+            {
+                var hitung = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+                foreach (HasilPanen h in _data)
+                {
+                    if (h.FoodLossKg <= 0 || string.IsNullOrWhiteSpace(h.PenyebabLoss)) continue;
+                    string p = h.PenyebabLoss.Trim();
+                    hitung[p] = hitung.GetValueOrDefault(p) + 1;
+                }
+                if (hitung.Count == 0) return "-";
+                string terbaik = "-";
+                int maks = 0;
+                foreach (KeyValuePair<string, int> kv in hitung)
+                {
+                    if (kv.Value > maks)
+                    {
+                        maks = kv.Value;
+                        terbaik = kv.Key;
+                    }
+                }
+                return $"{terbaik} ({maks}x)";
+            }
+        }
+
         // Dihitung otomatis, tidak disimpan di database
         public decimal TotalDistribusi
         {

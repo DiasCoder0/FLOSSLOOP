@@ -22,15 +22,33 @@ namespace FLOSSLOOP.Views
             TampilkanLogin();
         }
 
+        protected override CreateParams CreateParams
+        {
+            get
+            {
+                CreateParams cp = base.CreateParams;
+                cp.ExStyle |= 0x02000000; // WS_EX_COMPOSITED: render panel dalam satu frame tanpa flicker
+                return cp;
+            }
+        }
+
         /// <summary>Mulai sesi user setelah login berhasil dan tampilkan sidebar + top bar.</summary>
         public void MulaiSesi(User user)
         {
             _user = user;
-            PerbaruiInfoUser();
-            TerapkanHakAksesSidebar();
-            panelSidebar.Visible = true;
-            panelTopBar.Visible = true;
-            BukaPencatatan();
+            SuspendLayout();
+            try
+            {
+                PerbaruiInfoUser();
+                TerapkanHakAksesSidebar();
+                panelSidebar.Visible = true;
+                panelTopBar.Visible = true;
+                BukaPencatatan();
+            }
+            finally
+            {
+                ResumeLayout(true);
+            }
         }
 
         /// <summary>Perbarui nama & role user di sidebar dan top bar.</summary>
@@ -91,33 +109,46 @@ namespace FLOSSLOOP.Views
         /// <summary>Ganti isi panel utama tanpa membuka jendela baru.</summary>
         public void BukaFormDiPanel(Form formAnak)
         {
-            Control? lama = null;
-            if (PanelUtama.Controls.Count > 0)
+            Control? lama = PanelUtama.Controls.Count > 0 ? PanelUtama.Controls[0] : null;
+
+            PanelUtama.SuspendLayout();
+            try
             {
-                lama = PanelUtama.Controls[0];
+                formAnak.TopLevel = false;
+                formAnak.WindowState = FormWindowState.Normal;
+                formAnak.FormBorderStyle = FormBorderStyle.None;
+                formAnak.MinimumSize = Size.Empty;   // ukuran mengikuti panel
+                formAnak.Dock = DockStyle.Fill;
+
+                PanelUtama.Controls.Add(formAnak);
+                AcceptButton = formAnak.AcceptButton;
+                formAnak.Show();
+
+                if (lama != null)
+                {
+                    PanelUtama.Controls.Remove(lama);
+                    lama.Dispose();   // bersihkan form sebelumnya
+                }
             }
-
-            formAnak.TopLevel = false;
-            formAnak.WindowState = FormWindowState.Normal;
-            formAnak.FormBorderStyle = FormBorderStyle.None;
-            formAnak.MinimumSize = Size.Empty;   // ukuran mengikuti panel
-            formAnak.Dock = DockStyle.Fill;
-
-            PanelUtama.Controls.Add(formAnak);
-            AcceptButton = formAnak.AcceptButton;
-            formAnak.Show();
-
-            if (lama != null)
+            finally
             {
-                lama.Dispose();   // bersihkan form sebelumnya
+                PanelUtama.ResumeLayout(true);
             }
         }
 
         private void TampilkanLogin()
         {
-            panelSidebar.Visible = false;
-            panelTopBar.Visible = false;
-            BukaFormDiPanel(new LoginForm(this));
+            SuspendLayout();
+            try
+            {
+                panelSidebar.Visible = false;
+                panelTopBar.Visible = false;
+                BukaFormDiPanel(new LoginForm(this));
+            }
+            finally
+            {
+                ResumeLayout(true);
+            }
         }
 
         private void TerapkanHakAksesSidebar()
