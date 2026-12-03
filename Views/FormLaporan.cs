@@ -145,7 +145,7 @@ namespace FLOSSLOOP.Views
                         FmtRp(r.TotalNilaiSelamatRp),
                         r.JumlahTransaksi,
                         "",
-                        RekomendasiEngine.EvaluasiKomoditas(r));
+                        _controller.GetRekomendasiKomoditas(r));
 
                     DataGridViewRow row = dgvRekap.Rows[idx];
                     row.Tag = r;
@@ -350,7 +350,7 @@ namespace FLOSSLOOP.Views
                 int no = 1;
                 foreach (LaporanPanen r in _rekapTerakhir)
                 {
-                    string rekom = RekomendasiEngine.EvaluasiKomoditas(r).Replace("\"", "\"\"");
+                    string rekom = _controller.GetRekomendasiKomoditas(r).Replace("\"", "\"\"");
                     string namaKom = (r.Komoditas?.Nama ?? "").Replace("\"", "\"\"");
                     sb.AppendLine(string.Join(",",
                         no++,

@@ -176,7 +176,7 @@ namespace FLOSSLOOP.Views
             _selectedPanen = h;
             string kategori = h.Komoditas?.Kategori ?? "-";
             lblInfoPanen.Text = $"{h.Komoditas?.Nama} ({kategori}) - {h.Lokasi} ({h.Tanggal:dd/MM/yyyy}) | Food Loss: {Fmt(h.FoodLossKg)} kg";
-            var saran = RekomendasiEngine.SaranAlokasi(h);
+            var saran = _controller.GetSaranAlokasi(h);
             lblSaranAlokasi.Text = $"Saran Rule-Based: {saran.Alasan}";
             txtPersenKompos.Text = h.PersenKompos.ToString("F1", CultureInfo.InvariantCulture);
             txtPersenPakan.Text = h.PersenPakan.ToString("F1", CultureInfo.InvariantCulture);
@@ -194,7 +194,7 @@ namespace FLOSSLOOP.Views
                 return;
             }
 
-            var saran = RekomendasiEngine.SaranAlokasi(_selectedPanen);
+            var saran = _controller.GetSaranAlokasi(_selectedPanen);
             txtPersenKompos.Text = saran.PersenKompos.ToString("F1", CultureInfo.InvariantCulture);
             txtPersenPakan.Text = saran.PersenPakan.ToString("F1", CultureInfo.InvariantCulture);
             txtPersenPoc.Text = saran.PersenPoc.ToString("F1", CultureInfo.InvariantCulture);

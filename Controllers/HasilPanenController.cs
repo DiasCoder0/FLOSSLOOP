@@ -36,6 +36,11 @@ namespace FLOSSLOOP.Controllers
             return 0;
         }
 
+        public decimal GetHargaAcuan(string komoditas)
+        {
+            return HasilPanen.HargaAcuan(komoditas);
+        }
+
         public int Simpan(User user, DateTime tanggal, string komoditas, string lokasi,
             string beratPanenTeks, string foodLossTeks, string penyebabLoss = "", string hargaPerKgTeks = "0")
         {

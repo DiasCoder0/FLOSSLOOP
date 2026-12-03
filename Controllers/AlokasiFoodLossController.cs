@@ -108,6 +108,11 @@ namespace FLOSSLOOP.Controllers
             _repo.UpdateAlokasi(panenId, 0m, 0m, 0m, 0m);
         }
 
+        public (decimal PersenKompos, decimal PersenPakan, decimal PersenPoc, decimal PersenEcoenzyme, string Alasan) GetSaranAlokasi(HasilPanen h)
+        {
+            return RekomendasiEngine.SaranAlokasi(h);
+        }
+
         private static decimal HitungBagianTerbatas(decimal foodLossKg, decimal persen, ref decimal sisa)
         {
             decimal hasil = Math.Round(foodLossKg * persen / 100m, 2);

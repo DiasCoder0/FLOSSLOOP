@@ -45,7 +45,7 @@ namespace FLOSSLOOP.Views
             {
                 if (_selectedId == 0 && !string.IsNullOrWhiteSpace(cmbKomoditas.Text))
                 {
-                    txtHargaPerKg.Text = HasilPanen.HargaAcuan(cmbKomoditas.Text).ToString("F0", CultureInfo.InvariantCulture);
+                    txtHargaPerKg.Text = _controller.GetHargaAcuan(cmbKomoditas.Text).ToString("F0", CultureInfo.InvariantCulture);
                 }
             };
             cmbPenyebab.SelectedIndex = 0;
@@ -304,7 +304,7 @@ namespace FLOSSLOOP.Views
             dtpTanggal.Value = DateTime.Today;
             cmbKomoditas.SelectedIndex = 0;
             cmbPenyebab.SelectedIndex = 0;
-            txtHargaPerKg.Text = HasilPanen.HargaAcuan(cmbKomoditas.Text).ToString("F0", CultureInfo.InvariantCulture);
+            txtHargaPerKg.Text = _controller.GetHargaAcuan(cmbKomoditas.Text).ToString("F0", CultureInfo.InvariantCulture);
             txtLokasi.Clear();
             txtBeratPanen.Clear();
             txtFoodLossKg.Clear();

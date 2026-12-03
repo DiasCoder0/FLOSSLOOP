@@ -52,5 +52,10 @@ namespace FLOSSLOOP.Controllers
 
             return _repo.GetRekap(dari, sampai, semuaKomoditas, komoditas);
         }
+
+        public string GetRekomendasiKomoditas(LaporanPanen rekap)
+        {
+            return RekomendasiEngine.EvaluasiKomoditas(rekap);
+        }
     }
 }
